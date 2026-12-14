@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/roboto";
+
+@theme inline {
+  --font-*: initial;
+  --font-body: "Roboto Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-body);
+}
+
+/* Text sizes by role, each with its line height. Tailwind's own sizes are off, so `text-sm` and friends don't exist. */
+@theme {
+  --text-*: initial;
+
+  --text-display: 3rem;
+  --text-display--line-height: 3.25rem;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-title: 1.875rem;
+  --text-title--line-height: 2.25rem;
+  --text-title--font-weight: 700;
+  --text-title--letter-spacing: -0.01em;
+
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.75rem;
+  --text-heading--font-weight: 600;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+}
+
+/* Tailwind's built-in colours are off; the only colour classes are the roles below. */
+@theme {
+  --color-*: initial;
+}
+
+/* The palette, then the roles built from it. Components only use the roles, so light and dark mode come for free. */
+:root {
+  color-scheme: light dark;
+
+  --white: #ffffff;
+
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #343d48;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  --red-50: #fef2f2;
+  --red-300: #fca5a5;
+  --red-700: #b91c1c;
+  --red-900: #7f1d1d;
+
+  --green-50: #edfaf0;
+  --green-300: #97cea2;
+  --green-800: #376e42;
+  --green-900: #285f33;
+
+  --orange-400: #ffa569;
+  --orange-700: #bf5f1f;
+
+  --indigo-50: #eef2ff;
+  --indigo-200: #c7d2fe;
+  --indigo-300: #a5b4fc;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+  --indigo-900: #312e81;
+
+  --page: light-dark(var(--gray-50), var(--gray-900));
+  --surface: light-dark(var(--white), var(--gray-800));
+  --surface-raised: light-dark(var(--gray-100), var(--gray-700));
+  --line: light-dark(var(--gray-200), var(--gray-700));
+  --foreground: light-dark(var(--gray-900), var(--gray-50));
+  --muted: light-dark(var(--gray-600), var(--gray-300));
+  --accent: light-dark(var(--indigo-600), var(--indigo-300));
+  --accent-hover: light-dark(var(--indigo-700), var(--indigo-200));
+  --accent-subtle: light-dark(var(--indigo-50), var(--indigo-900));
+  --on-accent: light-dark(var(--white), var(--gray-900));
+  --success: light-dark(var(--green-800), var(--green-300));
+  --success-subtle: light-dark(var(--green-50), var(--green-900));
+  --danger: light-dark(var(--red-700), var(--red-300));
+  --danger-subtle: light-dark(var(--red-50), var(--red-900));
+  --streak: light-dark(var(--orange-700), var(--orange-400));
+  --map-water: light-dark(var(--indigo-50), var(--gray-800));
+  --map-land: light-dark(var(--gray-300), var(--gray-600));
+  /* Warm, so the country stands out against the cool water and grey land. 3:1 against both in either mode. */
+  --map-highlight: light-dark(var(--orange-700), var(--orange-400));
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-streak: var(--streak);
+  --color-map-water: var(--map-water);
+  --color-map-land: var(--map-land);
+  --color-map-highlight: var(--map-highlight);
+}
+
+@layer base {
+  body {
+    @apply bg-page text-body text-foreground antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Tailwind v4 draws a bare `border` in the text colour; give every border the divider colour instead. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-line);
+  }
+}

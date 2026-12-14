@@ -1,0 +1,8 @@
+# Point every package that imports `vite` or `vitest` at Vite+'s own copies, as Vite+'s docs require.
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000 # Match `vp toolchain`
+  vitest@*: 5.1.2 # Match `vp toolchain`
+
+# Install scripts pnpm should skip. Both get their binaries from platform-specific packages instead.
+allowBuilds:
+  esbuild: false

@@ -22,7 +22,8 @@ export const FullViewDialog = ({
   <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
     <Dialog.Portal>
       <Dialog.Backdrop className="fixed inset-0 z-20 bg-backdrop backdrop-blur-sm" />
-      <Dialog.Popup className="fixed top-1/2 left-1/2 z-30 flex w-[min(94vw,1400px)] -translate-x-1/2 -translate-y-1/2 justify-center">
+      {/* As big as its content, so a click anywhere beside the content counts as outside and closes the dialog. */}
+      <Dialog.Popup className="fixed inset-0 z-30 m-auto size-fit">
         <Dialog.Title className="sr-only">{title}</Dialog.Title>
         {children}
         <Dialog.Close

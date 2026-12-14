@@ -1,10 +1,9 @@
-import { isNil } from "lodash-es";
+import { isEmpty, isNil } from "lodash-es";
 import { useMemo, useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
 import { COUNTRIES } from "../countries/countries";
-import { getCountryOptions } from "../countries/countryUtil";
-import { CountryFacts } from "../game/CountryFacts";
-import { Flag } from "../game/Flag";
+import { formatCapitals, getCountryOptions } from "../countries/countryUtil";
+import { CountryPictures } from "../game/CountryPictures";
 import type { RoundProps } from "../game/GamePage";
 import { GuessPanel } from "../game/GuessPanel";
 import { RoundResult } from "../game/RoundResult";
@@ -53,19 +52,17 @@ export const FlagRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.
     return texts.nextRevealCost(getNextRevealCost(reveals.length), MAX_REVEALS - reveals.length);
   };
 
-  const revealStatus = isNil(guesses.outcome) ? getRevealStatus() : null;
-
   return (
     <>
-      <div className="flex flex-col items-center gap-2">
-        {isNil(guesses.outcome) ? (
+      {isNil(guesses.outcome) ? (
+        <div className="flex flex-col items-center gap-2">
           <RevealableFlag country={country} reveals={reveals} onReveal={handleReveal} />
-        ) : (
-          <Flag country={country} size="large" />
-        )}
-        {/* Always there, empty once the round is over, so the page below doesn't move when the text changes. */}
-        <p className="min-h-10 text-center text-small text-muted sm:min-h-5">{revealStatus}</p>
-      </div>
+          {/* Kept the same height whatever it says, so the page below doesn't move while uncovering. */}
+          <p className="min-h-10 text-center text-small text-muted sm:min-h-5">{getRevealStatus()}</p>
+        </div>
+      ) : (
+        <CountryPictures country={country} />
+      )}
       {isNil(guesses.outcome) ? (
         <GuessPanel
           label={texts.countryLabel}
@@ -83,9 +80,14 @@ export const FlagRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.
           message={getOutcomeMessage(messages, guesses.outcome, countryName)}
           points={guesses.outcome === "solved" ? points : 0}
           onNext={onNext}
-        >
-          <CountryFacts country={country} />
-        </RoundResult>
+          details={
+            !isEmpty(country.capitals) && (
+              <p className="text-small">
+                {messages.game.capitalLabel(country.capitals.length)}: {formatCapitals(country.capitals, language)}
+              </p>
+            )
+          }
+        />
       )}
     </>
   );

@@ -8,15 +8,15 @@ type RoundResultProps = {
   message: string;
   points: number;
   onNext: () => void;
-  /** Facts about the country, shown under the result. */
-  children?: ReactNode;
+  /** More about the country, shown under the message. */
+  details?: ReactNode;
 };
 
-export const RoundResult = ({ isSuccess, message, points, onNext, children }: RoundResultProps): React.JSX.Element => {
+export const RoundResult = ({ isSuccess, message, points, onNext, details }: RoundResultProps): React.JSX.Element => {
   const { messages } = useLanguage();
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 motion-safe:animate-appear">
       <div
         role="status"
         className={clsx(
@@ -24,7 +24,10 @@ export const RoundResult = ({ isSuccess, message, points, onNext, children }: Ro
           isSuccess ? "bg-success-subtle" : "bg-danger-subtle",
         )}
       >
-        <p className={clsx("font-medium", isSuccess ? "text-success" : "text-danger")}>{message}</p>
+        <div className="flex flex-col gap-1">
+          <p className="font-medium">{message}</p>
+          {details}
+        </div>
         <p className="font-heading text-heading whitespace-nowrap">{messages.game.pointsEarned(points)}</p>
       </div>
       {/* Focused so Enter moves on to the next round. */}
@@ -32,7 +35,6 @@ export const RoundResult = ({ isSuccess, message, points, onNext, children }: Ro
       <Button onClick={onNext} autoFocus className="self-start">
         {messages.game.next}
       </Button>
-      {children}
     </div>
   );
 };

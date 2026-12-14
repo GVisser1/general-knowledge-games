@@ -8,8 +8,8 @@ the [Vite+](https://viteplus.dev) toolchain.
 Every game is an endless series of rounds, one country each. A round is worth up to 100 points, and your total keeps
 growing until you start over. Each game keeps its own best total on this device.
 
-- **Flag guesser** (`/flags`): the flag is hidden. Click it up to six times to uncover a bigger part each time; the first
-  click is free, the others cost 10 points, and the sixth shows the whole flag. Then name the country: you get five
+- **Flag guesser** (`/flags`): the flag is hidden. Click it up to nine times to uncover a bigger part each time; the first
+  click is free, the others cost 5 points, and the ninth shows the whole flag. Then name the country: you get five
   guesses, and each wrong one costs 20 points. Skipping scores nothing. Afterwards you see the capital and the map.
 - **Capital guesser** (`/capitals`): see the country's name, flag and location, and name its capital. Five guesses, 20
   points per wrong one.

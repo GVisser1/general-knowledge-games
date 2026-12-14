@@ -69,4 +69,17 @@ describe("WorldMap", () => {
     expect(Math.abs(point.longitude)).toBeLessThan(5);
     expect(Math.abs(point.latitude)).toBeLessThan(15);
   });
+
+  it("opens the larger view on a click only when it can't be zoomed in place", async () => {
+    const onExpand = vi.fn();
+    const { unmount } = renderWithLanguage(<WorldMap label="Map" onExpand={onExpand} isZoomable />);
+
+    await userEvent.click(screen.getByRole("img", { name: "Map" }));
+    expect(onExpand).not.toHaveBeenCalled();
+
+    unmount();
+    renderWithLanguage(<WorldMap label="Map" onExpand={onExpand} />);
+    await userEvent.click(screen.getByRole("img", { name: "Map" }));
+    expect(onExpand).toHaveBeenCalledOnce();
+  });
 });

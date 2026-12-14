@@ -39,7 +39,7 @@ export const MapView = (props: MapViewProps): React.JSX.Element => {
         title={props.label}
         closeLabel={messages.game.close}
       >
-        <div className="w-full">
+        <div className="w-[min(94vw,1400px)]">
           <WorldMap
             {...props}
             viewport={viewport}

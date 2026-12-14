@@ -42,6 +42,7 @@ export type Messages = {
     nextRevealCost: (cost: number, revealsLeft: number) => string;
     revealButtonLabel: (cost: number) => string;
     fullyRevealed: string;
+    hiddenFlagAlt: string;
   };
   capitalGuesser: GameTexts & {
     capitalLabel: (country: string) => string;
@@ -98,6 +99,7 @@ export const MESSAGES: Record<Language, Messages> = {
       revealButtonLabel: (cost) =>
         cost === 0 ? "Uncover part of the flag, free" : `Uncover more of the flag, ${cost} points`,
       fullyRevealed: "The whole flag is uncovered.",
+      hiddenFlagAlt: "The flag to guess",
     },
     capitalGuesser: {
       title: "Capital guesser",
@@ -158,6 +160,7 @@ export const MESSAGES: Record<Language, Messages> = {
       revealButtonLabel: (cost) =>
         cost === 0 ? "Onthul een deel van de vlag, gratis" : `Onthul meer van de vlag, ${cost} punten`,
       fullyRevealed: "De hele vlag is onthuld.",
+      hiddenFlagAlt: "De vlag om te raden",
     },
     capitalGuesser: {
       title: "Hoofdsteden raden",

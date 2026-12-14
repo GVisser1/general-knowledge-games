@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { renderWithLanguage } from "../../../test/renderWithLanguage";
 import type { Country } from "../../countries/countries";
 import { FlagRound } from "../FlagRound";
+import { MAX_REVEALS } from "../utils/revealUtil";
 
 const NETHERLANDS: Country = {
   code: "nl",
@@ -23,13 +24,26 @@ describe("FlagRound", () => {
     renderWithLanguage(<FlagRound country={NETHERLANDS} onFinish={onFinish} onNext={vi.fn()} />);
 
     await userEvent.click(screen.getByRole("button", { name: "Uncover part of the flag, free" }));
-    await userEvent.click(screen.getByRole("button", { name: "Uncover more of the flag, 10 points" }));
-    expect(screen.getByText(/worth 90 points/)).toBeDefined();
+    await userEvent.click(screen.getByRole("button", { name: "Uncover more of the flag, 5 points" }));
+    expect(screen.getByText(/worth 95 points/)).toBeDefined();
 
     await userEvent.type(screen.getByRole("combobox", { name: "Country" }), "Netherlands");
     await userEvent.keyboard("{Enter}");
 
-    expect(onFinish).toHaveBeenCalledWith(90);
+    expect(onFinish).toHaveBeenCalledWith(95);
     expect(screen.getByRole("img", { name: "Flag of Netherlands" })).toBeDefined();
+  });
+
+  it("opens the fully uncovered flag larger without naming the country", async () => {
+    renderWithLanguage(<FlagRound country={NETHERLANDS} onFinish={vi.fn()} onNext={vi.fn()} />);
+    for (const _ of Array.from({ length: MAX_REVEALS })) {
+      await userEvent.click(screen.getByRole("button", { name: /^Uncover/ }));
+    }
+
+    await userEvent.click(screen.getByRole("button", { name: "View larger" }));
+
+    expect(screen.getByRole("dialog")).toBeDefined();
+    expect(screen.getByRole("img", { name: "The flag to guess" })).toBeDefined();
+    expect(screen.queryByText(/Netherlands/)).toBeNull();
   });
 });

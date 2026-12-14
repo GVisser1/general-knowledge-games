@@ -148,6 +148,16 @@ export const WorldMap = ({
     );
   };
 
+  const getCursorClassName = (): string | undefined => {
+    if (onSelectPoint) {
+      return "cursor-crosshair";
+    }
+    if (isZoomable) {
+      return "cursor-grab active:cursor-grabbing";
+    }
+    return onExpand && "cursor-zoom-in";
+  };
+
   const handlePointerUp = (event: PointerEvent<SVGSVGElement>): void => {
     const gesture = gestureRef.current;
     const wasClick = gesture.pointers.size === 1 && !gesture.hasMoved;
@@ -156,7 +166,10 @@ export const WorldMap = ({
       return;
     }
     if (isNil(onSelectPoint)) {
-      onExpand?.();
+      // On a map that can be zoomed, a click is part of moving around it, so it doesn't open the larger view.
+      if (!isZoomable) {
+        onExpand?.();
+      }
       return;
     }
     const point = unprojectPoint(
@@ -205,8 +218,9 @@ export const WorldMap = ({
         onPointerCancel={handlePointerCancel}
         className={clsx(
           "block w-full rounded-lg border bg-map-water select-none",
-          isZoomable && "touch-none",
-          onSelectPoint ? "cursor-crosshair" : onExpand && "cursor-zoom-in",
+          // Zoomed out, a swipe over the map still scrolls the page on a phone; zoomed in, it moves the map.
+          isZoomable && (zoom > 1 ? "touch-none" : "touch-pan-x touch-pan-y"),
+          getCursorClassName(),
         )}
       >
         {land}

@@ -9,6 +9,18 @@
   --default-font-family: var(--font-body);
 }
 
+/* A short animation, used with `motion-safe:` so it's skipped for people who prefer less motion. */
+@theme {
+  --animate-appear: appear 300ms ease-out;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+}
+
 /* Text sizes by role, each with its line height. Tailwind's own sizes are off, so `text-sm` and friends don't exist. */
 @theme {
   --text-*: initial;

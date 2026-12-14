@@ -4,8 +4,7 @@ import { useLanguage } from "../../i18n/languageContext";
 import { Heading } from "../../shared/Heading";
 import { COUNTRIES } from "../countries/countries";
 import { formatCapitals, getCapitalOptions, isCapitalOf } from "../countries/countryUtil";
-import { LazyWorldMap } from "../countries/LazyWorldMap";
-import { Flag } from "../game/Flag";
+import { CountryPictures } from "../game/CountryPictures";
 import type { RoundProps } from "../game/GamePage";
 import { GuessPanel } from "../game/GuessPanel";
 import { RoundResult } from "../game/RoundResult";
@@ -37,12 +36,11 @@ export const CapitalRound = ({ country, onFinish, onNext }: RoundProps): React.J
 
   return (
     <>
-      <Heading as="h2" className="text-center text-title">
-        {countryName}
-      </Heading>
-      <div className="grid items-center gap-4 sm:grid-cols-[2fr_3fr]">
-        <Flag country={country} />
-        <LazyWorldMap label={messages.game.mapLabel(countryName)} highlightedCountry={country} />
+      <div className="flex flex-col gap-3">
+        <Heading as="h2" className="text-title">
+          {countryName}
+        </Heading>
+        <CountryPictures country={country} />
       </div>
       {isNil(guesses.outcome) ? (
         <GuessPanel

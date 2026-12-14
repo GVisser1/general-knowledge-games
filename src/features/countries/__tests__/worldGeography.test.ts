@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vite-plus/test";
+import type { Country } from "../countries";
+import { COUNTRIES } from "../countries";
+import { getDistanceToCountry, isSmallCountry, projectPoint, unprojectPoint } from "../worldGeography";
+
+const findCountry = (code: string): Country => {
+  const country = COUNTRIES.find((candidate) => candidate.code === code);
+  if (!country) {
+    throw new Error(`No country ${code}`);
+  }
+  return country;
+};
+
+describe("worldGeography", () => {
+  it("measures no distance for a point inside the country", () => {
+    const brasilia = { latitude: -15.8, longitude: -47.9 };
+
+    expect(getDistanceToCountry(brasilia, findCountry("br")).distanceKm).toBe(0);
+  });
+
+  it("measures to the country's nearest border, not its middle", () => {
+    const lisbon = { latitude: 38.7, longitude: -9.1 };
+
+    const { distanceKm } = getDistanceToCountry(lisbon, findCountry("es"));
+
+    // Spain's border is about 150 km from Lisbon; its middle is about 500 km away.
+    expect(distanceKm).toBeGreaterThan(50);
+    expect(distanceKm).toBeLessThan(250);
+  });
+
+  it("measures to the location of a country too small for the map", () => {
+    const malta = findCountry("mt");
+
+    expect(getDistanceToCountry(malta.location, malta).distanceKm).toBe(0);
+  });
+
+  it("knows which countries are too small to see", () => {
+    expect(isSmallCountry(findCountry("mt"))).toBe(true);
+    expect(isSmallCountry(findCountry("br"))).toBe(false);
+  });
+
+  it("converts between the globe and the map", () => {
+    const amsterdam = { latitude: 52.4, longitude: 4.9 };
+    const mapPoint = projectPoint(amsterdam);
+
+    expect(mapPoint && unprojectPoint(mapPoint)?.latitude).toBeCloseTo(amsterdam.latitude);
+  });
+});

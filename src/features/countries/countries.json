@@ -1,0 +1,3502 @@
+[
+  {
+    "code": "af",
+    "numericCode": "004",
+    "location": {
+      "latitude": 33,
+      "longitude": 65
+    },
+    "names": {
+      "en": "Afghanistan",
+      "nl": "Afghanistan"
+    },
+    "capitals": [
+      {
+        "en": "Kabul",
+        "nl": "Kaboel"
+      }
+    ]
+  },
+  {
+    "code": "al",
+    "numericCode": "008",
+    "location": {
+      "latitude": 41,
+      "longitude": 20
+    },
+    "names": {
+      "en": "Albania",
+      "nl": "Albanië"
+    },
+    "capitals": [
+      {
+        "en": "Tirana",
+        "nl": "Tirana"
+      }
+    ]
+  },
+  {
+    "code": "dz",
+    "numericCode": "012",
+    "location": {
+      "latitude": 28,
+      "longitude": 3
+    },
+    "names": {
+      "en": "Algeria",
+      "nl": "Algerije"
+    },
+    "capitals": [
+      {
+        "en": "Algiers",
+        "nl": "Algiers"
+      }
+    ]
+  },
+  {
+    "code": "ad",
+    "numericCode": "020",
+    "location": {
+      "latitude": 42.5,
+      "longitude": 1.5
+    },
+    "names": {
+      "en": "Andorra",
+      "nl": "Andorra"
+    },
+    "capitals": [
+      {
+        "en": "Andorra la Vella",
+        "nl": "Andorra la Vella"
+      }
+    ]
+  },
+  {
+    "code": "ao",
+    "numericCode": "024",
+    "location": {
+      "latitude": -12.5,
+      "longitude": 18.5
+    },
+    "names": {
+      "en": "Angola",
+      "nl": "Angola"
+    },
+    "capitals": [
+      {
+        "en": "Luanda",
+        "nl": "Luanda"
+      }
+    ]
+  },
+  {
+    "code": "ag",
+    "numericCode": "028",
+    "location": {
+      "latitude": 17.05,
+      "longitude": -61.8
+    },
+    "names": {
+      "en": "Antigua and Barbuda",
+      "nl": "Antigua en Barbuda"
+    },
+    "capitals": [
+      {
+        "en": "Saint John's",
+        "nl": "Saint John's"
+      }
+    ]
+  },
+  {
+    "code": "ar",
+    "numericCode": "032",
+    "location": {
+      "latitude": -34,
+      "longitude": -64
+    },
+    "names": {
+      "en": "Argentina",
+      "nl": "Argentinië"
+    },
+    "capitals": [
+      {
+        "en": "Buenos Aires",
+        "nl": "Buenos Aires"
+      }
+    ]
+  },
+  {
+    "code": "am",
+    "numericCode": "051",
+    "location": {
+      "latitude": 40,
+      "longitude": 45
+    },
+    "names": {
+      "en": "Armenia",
+      "nl": "Armenië"
+    },
+    "capitals": [
+      {
+        "en": "Yerevan",
+        "nl": "Jerevan"
+      }
+    ]
+  },
+  {
+    "code": "au",
+    "numericCode": "036",
+    "location": {
+      "latitude": -27,
+      "longitude": 133
+    },
+    "names": {
+      "en": "Australia",
+      "nl": "Australië"
+    },
+    "capitals": [
+      {
+        "en": "Canberra",
+        "nl": "Canberra"
+      }
+    ]
+  },
+  {
+    "code": "at",
+    "numericCode": "040",
+    "location": {
+      "latitude": 47.33333333,
+      "longitude": 13.33333333
+    },
+    "names": {
+      "en": "Austria",
+      "nl": "Oostenrijk"
+    },
+    "capitals": [
+      {
+        "en": "Vienna",
+        "nl": "Wenen"
+      }
+    ]
+  },
+  {
+    "code": "az",
+    "numericCode": "031",
+    "location": {
+      "latitude": 40.5,
+      "longitude": 47.5
+    },
+    "names": {
+      "en": "Azerbaijan",
+      "nl": "Azerbeidzjan"
+    },
+    "capitals": [
+      {
+        "en": "Baku",
+        "nl": "Bakoe"
+      }
+    ]
+  },
+  {
+    "code": "bs",
+    "numericCode": "044",
+    "location": {
+      "latitude": 24.25,
+      "longitude": -76
+    },
+    "names": {
+      "en": "Bahamas",
+      "nl": "Bahama’s"
+    },
+    "capitals": [
+      {
+        "en": "Nassau",
+        "nl": "Nassau"
+      }
+    ]
+  },
+  {
+    "code": "bh",
+    "numericCode": "048",
+    "location": {
+      "latitude": 26,
+      "longitude": 50.55
+    },
+    "names": {
+      "en": "Bahrain",
+      "nl": "Bahrein"
+    },
+    "capitals": [
+      {
+        "en": "Manama",
+        "nl": "Manama"
+      }
+    ]
+  },
+  {
+    "code": "bd",
+    "numericCode": "050",
+    "location": {
+      "latitude": 24,
+      "longitude": 90
+    },
+    "names": {
+      "en": "Bangladesh",
+      "nl": "Bangladesh"
+    },
+    "capitals": [
+      {
+        "en": "Dhaka",
+        "nl": "Dhaka"
+      }
+    ]
+  },
+  {
+    "code": "bb",
+    "numericCode": "052",
+    "location": {
+      "latitude": 13.16666666,
+      "longitude": -59.53333333
+    },
+    "names": {
+      "en": "Barbados",
+      "nl": "Barbados"
+    },
+    "capitals": [
+      {
+        "en": "Bridgetown",
+        "nl": "Bridgetown"
+      }
+    ]
+  },
+  {
+    "code": "by",
+    "numericCode": "112",
+    "location": {
+      "latitude": 53,
+      "longitude": 28
+    },
+    "names": {
+      "en": "Belarus",
+      "nl": "Wit-Rusland"
+    },
+    "capitals": [
+      {
+        "en": "Minsk",
+        "nl": "Minsk"
+      }
+    ]
+  },
+  {
+    "code": "be",
+    "numericCode": "056",
+    "location": {
+      "latitude": 50.83333333,
+      "longitude": 4
+    },
+    "names": {
+      "en": "Belgium",
+      "nl": "België"
+    },
+    "capitals": [
+      {
+        "en": "Brussels",
+        "nl": "Brussel"
+      }
+    ]
+  },
+  {
+    "code": "bz",
+    "numericCode": "084",
+    "location": {
+      "latitude": 17.25,
+      "longitude": -88.75
+    },
+    "names": {
+      "en": "Belize",
+      "nl": "Belize"
+    },
+    "capitals": [
+      {
+        "en": "Belmopan",
+        "nl": "Belmopan"
+      }
+    ]
+  },
+  {
+    "code": "bj",
+    "numericCode": "204",
+    "location": {
+      "latitude": 9.5,
+      "longitude": 2.25
+    },
+    "names": {
+      "en": "Benin",
+      "nl": "Benin"
+    },
+    "capitals": [
+      {
+        "en": "Porto-Novo",
+        "nl": "Porto-Novo"
+      }
+    ]
+  },
+  {
+    "code": "bt",
+    "numericCode": "064",
+    "location": {
+      "latitude": 27.5,
+      "longitude": 90.5
+    },
+    "names": {
+      "en": "Bhutan",
+      "nl": "Bhutan"
+    },
+    "capitals": [
+      {
+        "en": "Thimphu",
+        "nl": "Thimphu"
+      }
+    ]
+  },
+  {
+    "code": "bo",
+    "numericCode": "068",
+    "location": {
+      "latitude": -17,
+      "longitude": -65
+    },
+    "names": {
+      "en": "Bolivia",
+      "nl": "Bolivia"
+    },
+    "capitals": [
+      {
+        "en": "Sucre",
+        "nl": "Sucre"
+      }
+    ]
+  },
+  {
+    "code": "ba",
+    "numericCode": "070",
+    "location": {
+      "latitude": 44,
+      "longitude": 18
+    },
+    "names": {
+      "en": "Bosnia and Herzegovina",
+      "nl": "Bosnië en Herzegovina"
+    },
+    "capitals": [
+      {
+        "en": "Sarajevo",
+        "nl": "Sarajevo"
+      }
+    ]
+  },
+  {
+    "code": "bw",
+    "numericCode": "072",
+    "location": {
+      "latitude": -22,
+      "longitude": 24
+    },
+    "names": {
+      "en": "Botswana",
+      "nl": "Botswana"
+    },
+    "capitals": [
+      {
+        "en": "Gaborone",
+        "nl": "Gaborone"
+      }
+    ]
+  },
+  {
+    "code": "br",
+    "numericCode": "076",
+    "location": {
+      "latitude": -10,
+      "longitude": -55
+    },
+    "names": {
+      "en": "Brazil",
+      "nl": "Brazilië"
+    },
+    "capitals": [
+      {
+        "en": "Brasília",
+        "nl": "Brasilia"
+      }
+    ]
+  },
+  {
+    "code": "bn",
+    "numericCode": "096",
+    "location": {
+      "latitude": 4.5,
+      "longitude": 114.66666666
+    },
+    "names": {
+      "en": "Brunei",
+      "nl": "Brunei"
+    },
+    "capitals": [
+      {
+        "en": "Bandar Seri Begawan",
+        "nl": "Bandar Seri Begawan"
+      }
+    ]
+  },
+  {
+    "code": "bg",
+    "numericCode": "100",
+    "location": {
+      "latitude": 43,
+      "longitude": 25
+    },
+    "names": {
+      "en": "Bulgaria",
+      "nl": "Bulgarije"
+    },
+    "capitals": [
+      {
+        "en": "Sofia",
+        "nl": "Sofia"
+      }
+    ]
+  },
+  {
+    "code": "bf",
+    "numericCode": "854",
+    "location": {
+      "latitude": 13,
+      "longitude": -2
+    },
+    "names": {
+      "en": "Burkina Faso",
+      "nl": "Burkina Faso"
+    },
+    "capitals": [
+      {
+        "en": "Ouagadougou",
+        "nl": "Ouagadougou"
+      }
+    ]
+  },
+  {
+    "code": "bi",
+    "numericCode": "108",
+    "location": {
+      "latitude": -3.5,
+      "longitude": 30
+    },
+    "names": {
+      "en": "Burundi",
+      "nl": "Burundi"
+    },
+    "capitals": [
+      {
+        "en": "Gitega",
+        "nl": "Gitega"
+      }
+    ]
+  },
+  {
+    "code": "kh",
+    "numericCode": "116",
+    "location": {
+      "latitude": 13,
+      "longitude": 105
+    },
+    "names": {
+      "en": "Cambodia",
+      "nl": "Cambodja"
+    },
+    "capitals": [
+      {
+        "en": "Phnom Penh",
+        "nl": "Phnom Penh"
+      }
+    ]
+  },
+  {
+    "code": "cm",
+    "numericCode": "120",
+    "location": {
+      "latitude": 6,
+      "longitude": 12
+    },
+    "names": {
+      "en": "Cameroon",
+      "nl": "Kameroen"
+    },
+    "capitals": [
+      {
+        "en": "Yaoundé",
+        "nl": "Yaoundé"
+      }
+    ]
+  },
+  {
+    "code": "ca",
+    "numericCode": "124",
+    "location": {
+      "latitude": 60,
+      "longitude": -95
+    },
+    "names": {
+      "en": "Canada",
+      "nl": "Canada"
+    },
+    "capitals": [
+      {
+        "en": "Ottawa",
+        "nl": "Ottawa"
+      }
+    ]
+  },
+  {
+    "code": "cv",
+    "numericCode": "132",
+    "location": {
+      "latitude": 16,
+      "longitude": -24
+    },
+    "names": {
+      "en": "Cape Verde",
+      "nl": "Kaapverdië"
+    },
+    "capitals": [
+      {
+        "en": "Praia",
+        "nl": "Praia"
+      }
+    ]
+  },
+  {
+    "code": "cf",
+    "numericCode": "140",
+    "location": {
+      "latitude": 7,
+      "longitude": 21
+    },
+    "names": {
+      "en": "Central African Republic",
+      "nl": "Centraal-Afrikaanse Republiek"
+    },
+    "capitals": [
+      {
+        "en": "Bangui",
+        "nl": "Bangui"
+      }
+    ]
+  },
+  {
+    "code": "td",
+    "numericCode": "148",
+    "location": {
+      "latitude": 15,
+      "longitude": 19
+    },
+    "names": {
+      "en": "Chad",
+      "nl": "Tsjaad"
+    },
+    "capitals": [
+      {
+        "en": "N'Djamena",
+        "nl": "N'Djamena"
+      }
+    ]
+  },
+  {
+    "code": "cl",
+    "numericCode": "152",
+    "location": {
+      "latitude": -30,
+      "longitude": -71
+    },
+    "names": {
+      "en": "Chile",
+      "nl": "Chili"
+    },
+    "capitals": [
+      {
+        "en": "Santiago",
+        "nl": "Santiago"
+      }
+    ]
+  },
+  {
+    "code": "cn",
+    "numericCode": "156",
+    "location": {
+      "latitude": 35,
+      "longitude": 105
+    },
+    "names": {
+      "en": "China",
+      "nl": "China"
+    },
+    "capitals": [
+      {
+        "en": "Beijing",
+        "nl": "Peking"
+      }
+    ]
+  },
+  {
+    "code": "co",
+    "numericCode": "170",
+    "location": {
+      "latitude": 4,
+      "longitude": -72
+    },
+    "names": {
+      "en": "Colombia",
+      "nl": "Colombia"
+    },
+    "capitals": [
+      {
+        "en": "Bogotá",
+        "nl": "Bogotá"
+      }
+    ]
+  },
+  {
+    "code": "km",
+    "numericCode": "174",
+    "location": {
+      "latitude": -12.16666666,
+      "longitude": 44.25
+    },
+    "names": {
+      "en": "Comoros",
+      "nl": "Comoren"
+    },
+    "capitals": [
+      {
+        "en": "Moroni",
+        "nl": "Moroni"
+      }
+    ]
+  },
+  {
+    "code": "cr",
+    "numericCode": "188",
+    "location": {
+      "latitude": 10,
+      "longitude": -84
+    },
+    "names": {
+      "en": "Costa Rica",
+      "nl": "Costa Rica"
+    },
+    "capitals": [
+      {
+        "en": "San José",
+        "nl": "San José"
+      }
+    ]
+  },
+  {
+    "code": "hr",
+    "numericCode": "191",
+    "location": {
+      "latitude": 45.16666666,
+      "longitude": 15.5
+    },
+    "names": {
+      "en": "Croatia",
+      "nl": "Kroatië"
+    },
+    "capitals": [
+      {
+        "en": "Zagreb",
+        "nl": "Zagreb"
+      }
+    ]
+  },
+  {
+    "code": "cu",
+    "numericCode": "192",
+    "location": {
+      "latitude": 21.5,
+      "longitude": -80
+    },
+    "names": {
+      "en": "Cuba",
+      "nl": "Cuba"
+    },
+    "capitals": [
+      {
+        "en": "Havana",
+        "nl": "Havana"
+      }
+    ]
+  },
+  {
+    "code": "cy",
+    "numericCode": "196",
+    "location": {
+      "latitude": 35,
+      "longitude": 33
+    },
+    "names": {
+      "en": "Cyprus",
+      "nl": "Cyprus"
+    },
+    "capitals": [
+      {
+        "en": "Nicosia",
+        "nl": "Nicosia"
+      }
+    ]
+  },
+  {
+    "code": "cz",
+    "numericCode": "203",
+    "location": {
+      "latitude": 49.75,
+      "longitude": 15.5
+    },
+    "names": {
+      "en": "Czechia",
+      "nl": "Tsjechië"
+    },
+    "capitals": [
+      {
+        "en": "Prague",
+        "nl": "Praag"
+      }
+    ]
+  },
+  {
+    "code": "dk",
+    "numericCode": "208",
+    "location": {
+      "latitude": 56,
+      "longitude": 10
+    },
+    "names": {
+      "en": "Denmark",
+      "nl": "Denemarken"
+    },
+    "capitals": [
+      {
+        "en": "Copenhagen",
+        "nl": "Kopenhagen"
+      }
+    ]
+  },
+  {
+    "code": "dj",
+    "numericCode": "262",
+    "location": {
+      "latitude": 11.5,
+      "longitude": 43
+    },
+    "names": {
+      "en": "Djibouti",
+      "nl": "Djibouti"
+    },
+    "capitals": [
+      {
+        "en": "Djibouti",
+        "nl": "Djibouti"
+      }
+    ]
+  },
+  {
+    "code": "dm",
+    "numericCode": "212",
+    "location": {
+      "latitude": 15.41666666,
+      "longitude": -61.33333333
+    },
+    "names": {
+      "en": "Dominica",
+      "nl": "Dominica"
+    },
+    "capitals": [
+      {
+        "en": "Roseau",
+        "nl": "Roseau"
+      }
+    ]
+  },
+  {
+    "code": "do",
+    "numericCode": "214",
+    "location": {
+      "latitude": 19,
+      "longitude": -70.66666666
+    },
+    "names": {
+      "en": "Dominican Republic",
+      "nl": "Dominicaanse Republiek"
+    },
+    "capitals": [
+      {
+        "en": "Santo Domingo",
+        "nl": "Santo Domingo"
+      }
+    ]
+  },
+  {
+    "code": "cd",
+    "numericCode": "180",
+    "location": {
+      "latitude": 0,
+      "longitude": 25
+    },
+    "names": {
+      "en": "DR Congo",
+      "nl": "Congo (DRC)"
+    },
+    "capitals": [
+      {
+        "en": "Kinshasa",
+        "nl": "Kinshasa"
+      }
+    ]
+  },
+  {
+    "code": "ec",
+    "numericCode": "218",
+    "location": {
+      "latitude": -2,
+      "longitude": -77.5
+    },
+    "names": {
+      "en": "Ecuador",
+      "nl": "Ecuador"
+    },
+    "capitals": [
+      {
+        "en": "Quito",
+        "nl": "Quito"
+      }
+    ]
+  },
+  {
+    "code": "eg",
+    "numericCode": "818",
+    "location": {
+      "latitude": 27,
+      "longitude": 30
+    },
+    "names": {
+      "en": "Egypt",
+      "nl": "Egypte"
+    },
+    "capitals": [
+      {
+        "en": "Cairo",
+        "nl": "Caïro"
+      }
+    ]
+  },
+  {
+    "code": "sv",
+    "numericCode": "222",
+    "location": {
+      "latitude": 13.83333333,
+      "longitude": -88.91666666
+    },
+    "names": {
+      "en": "El Salvador",
+      "nl": "El Salvador"
+    },
+    "capitals": [
+      {
+        "en": "San Salvador",
+        "nl": "San Salvador"
+      }
+    ]
+  },
+  {
+    "code": "gq",
+    "numericCode": "226",
+    "location": {
+      "latitude": 2,
+      "longitude": 10
+    },
+    "names": {
+      "en": "Equatorial Guinea",
+      "nl": "Equatoriaal-Guinea"
+    },
+    "capitals": [
+      {
+        "en": "Malabo",
+        "nl": "Malabo"
+      }
+    ]
+  },
+  {
+    "code": "er",
+    "numericCode": "232",
+    "location": {
+      "latitude": 15,
+      "longitude": 39
+    },
+    "names": {
+      "en": "Eritrea",
+      "nl": "Eritrea"
+    },
+    "capitals": [
+      {
+        "en": "Asmara",
+        "nl": "Asmara"
+      }
+    ]
+  },
+  {
+    "code": "ee",
+    "numericCode": "233",
+    "location": {
+      "latitude": 59,
+      "longitude": 26
+    },
+    "names": {
+      "en": "Estonia",
+      "nl": "Estland"
+    },
+    "capitals": [
+      {
+        "en": "Tallinn",
+        "nl": "Tallinn"
+      }
+    ]
+  },
+  {
+    "code": "sz",
+    "numericCode": "748",
+    "location": {
+      "latitude": -26.5,
+      "longitude": 31.5
+    },
+    "names": {
+      "en": "Eswatini",
+      "nl": "Swaziland"
+    },
+    "capitals": [
+      {
+        "en": "Lobamba",
+        "nl": "Lobamba"
+      }
+    ]
+  },
+  {
+    "code": "et",
+    "numericCode": "231",
+    "location": {
+      "latitude": 8,
+      "longitude": 38
+    },
+    "names": {
+      "en": "Ethiopia",
+      "nl": "Ethiopië"
+    },
+    "capitals": [
+      {
+        "en": "Addis Ababa",
+        "nl": "Addis Abeba"
+      }
+    ]
+  },
+  {
+    "code": "fj",
+    "numericCode": "242",
+    "location": {
+      "latitude": -18,
+      "longitude": 175
+    },
+    "names": {
+      "en": "Fiji",
+      "nl": "Fiji"
+    },
+    "capitals": [
+      {
+        "en": "Suva",
+        "nl": "Suva"
+      }
+    ]
+  },
+  {
+    "code": "fi",
+    "numericCode": "246",
+    "location": {
+      "latitude": 64,
+      "longitude": 26
+    },
+    "names": {
+      "en": "Finland",
+      "nl": "Finland"
+    },
+    "capitals": [
+      {
+        "en": "Helsinki",
+        "nl": "Helsinki"
+      }
+    ]
+  },
+  {
+    "code": "fr",
+    "numericCode": "250",
+    "location": {
+      "latitude": 46,
+      "longitude": 2
+    },
+    "names": {
+      "en": "France",
+      "nl": "Frankrijk"
+    },
+    "capitals": [
+      {
+        "en": "Paris",
+        "nl": "Parijs"
+      }
+    ]
+  },
+  {
+    "code": "ga",
+    "numericCode": "266",
+    "location": {
+      "latitude": -1,
+      "longitude": 11.75
+    },
+    "names": {
+      "en": "Gabon",
+      "nl": "Gabon"
+    },
+    "capitals": [
+      {
+        "en": "Libreville",
+        "nl": "Libreville"
+      }
+    ]
+  },
+  {
+    "code": "gm",
+    "numericCode": "270",
+    "location": {
+      "latitude": 13.46666666,
+      "longitude": -16.56666666
+    },
+    "names": {
+      "en": "Gambia",
+      "nl": "Gambia"
+    },
+    "capitals": [
+      {
+        "en": "Banjul",
+        "nl": "Banjul"
+      }
+    ]
+  },
+  {
+    "code": "ge",
+    "numericCode": "268",
+    "location": {
+      "latitude": 42,
+      "longitude": 43.5
+    },
+    "names": {
+      "en": "Georgia",
+      "nl": "Georgië"
+    },
+    "capitals": [
+      {
+        "en": "Tbilisi",
+        "nl": "Tbilisi"
+      }
+    ]
+  },
+  {
+    "code": "de",
+    "numericCode": "276",
+    "location": {
+      "latitude": 51,
+      "longitude": 9
+    },
+    "names": {
+      "en": "Germany",
+      "nl": "Duitsland"
+    },
+    "capitals": [
+      {
+        "en": "Berlin",
+        "nl": "Berlijn"
+      }
+    ]
+  },
+  {
+    "code": "gh",
+    "numericCode": "288",
+    "location": {
+      "latitude": 8,
+      "longitude": -2
+    },
+    "names": {
+      "en": "Ghana",
+      "nl": "Ghana"
+    },
+    "capitals": [
+      {
+        "en": "Accra",
+        "nl": "Accra"
+      }
+    ]
+  },
+  {
+    "code": "gr",
+    "numericCode": "300",
+    "location": {
+      "latitude": 39,
+      "longitude": 22
+    },
+    "names": {
+      "en": "Greece",
+      "nl": "Griekenland"
+    },
+    "capitals": [
+      {
+        "en": "Athens",
+        "nl": "Athene"
+      }
+    ]
+  },
+  {
+    "code": "gd",
+    "numericCode": "308",
+    "location": {
+      "latitude": 12.11666666,
+      "longitude": -61.66666666
+    },
+    "names": {
+      "en": "Grenada",
+      "nl": "Grenada"
+    },
+    "capitals": [
+      {
+        "en": "St. George's",
+        "nl": "St. George's"
+      }
+    ]
+  },
+  {
+    "code": "gt",
+    "numericCode": "320",
+    "location": {
+      "latitude": 15.5,
+      "longitude": -90.25
+    },
+    "names": {
+      "en": "Guatemala",
+      "nl": "Guatemala"
+    },
+    "capitals": [
+      {
+        "en": "Guatemala City",
+        "nl": "Guatemala-Stad"
+      }
+    ]
+  },
+  {
+    "code": "gn",
+    "numericCode": "324",
+    "location": {
+      "latitude": 11,
+      "longitude": -10
+    },
+    "names": {
+      "en": "Guinea",
+      "nl": "Guinee"
+    },
+    "capitals": [
+      {
+        "en": "Conakry",
+        "nl": "Conakry"
+      }
+    ]
+  },
+  {
+    "code": "gw",
+    "numericCode": "624",
+    "location": {
+      "latitude": 12,
+      "longitude": -15
+    },
+    "names": {
+      "en": "Guinea-Bissau",
+      "nl": "Guinee-Bissau"
+    },
+    "capitals": [
+      {
+        "en": "Bissau",
+        "nl": "Bissau"
+      }
+    ]
+  },
+  {
+    "code": "gy",
+    "numericCode": "328",
+    "location": {
+      "latitude": 5,
+      "longitude": -59
+    },
+    "names": {
+      "en": "Guyana",
+      "nl": "Guyana"
+    },
+    "capitals": [
+      {
+        "en": "Georgetown",
+        "nl": "Georgetown"
+      }
+    ]
+  },
+  {
+    "code": "ht",
+    "numericCode": "332",
+    "location": {
+      "latitude": 19,
+      "longitude": -72.41666666
+    },
+    "names": {
+      "en": "Haiti",
+      "nl": "Haïti"
+    },
+    "capitals": [
+      {
+        "en": "Port-au-Prince",
+        "nl": "Port-au-Prince"
+      }
+    ]
+  },
+  {
+    "code": "hn",
+    "numericCode": "340",
+    "location": {
+      "latitude": 15,
+      "longitude": -86.5
+    },
+    "names": {
+      "en": "Honduras",
+      "nl": "Honduras"
+    },
+    "capitals": [
+      {
+        "en": "Tegucigalpa",
+        "nl": "Tegucigalpa"
+      }
+    ]
+  },
+  {
+    "code": "hu",
+    "numericCode": "348",
+    "location": {
+      "latitude": 47,
+      "longitude": 20
+    },
+    "names": {
+      "en": "Hungary",
+      "nl": "Hongarije"
+    },
+    "capitals": [
+      {
+        "en": "Budapest",
+        "nl": "Budapest"
+      }
+    ]
+  },
+  {
+    "code": "is",
+    "numericCode": "352",
+    "location": {
+      "latitude": 65,
+      "longitude": -18
+    },
+    "names": {
+      "en": "Iceland",
+      "nl": "IJsland"
+    },
+    "capitals": [
+      {
+        "en": "Reykjavik",
+        "nl": "Reykjavik"
+      }
+    ]
+  },
+  {
+    "code": "in",
+    "numericCode": "356",
+    "location": {
+      "latitude": 20,
+      "longitude": 77
+    },
+    "names": {
+      "en": "India",
+      "nl": "India"
+    },
+    "capitals": [
+      {
+        "en": "New Delhi",
+        "nl": "New Delhi"
+      }
+    ]
+  },
+  {
+    "code": "id",
+    "numericCode": "360",
+    "location": {
+      "latitude": -5,
+      "longitude": 120
+    },
+    "names": {
+      "en": "Indonesia",
+      "nl": "Indonesië"
+    },
+    "capitals": [
+      {
+        "en": "Jakarta",
+        "nl": "Jakarta"
+      }
+    ]
+  },
+  {
+    "code": "ir",
+    "numericCode": "364",
+    "location": {
+      "latitude": 32,
+      "longitude": 53
+    },
+    "names": {
+      "en": "Iran",
+      "nl": "Iran"
+    },
+    "capitals": [
+      {
+        "en": "Tehran",
+        "nl": "Teheran"
+      }
+    ]
+  },
+  {
+    "code": "iq",
+    "numericCode": "368",
+    "location": {
+      "latitude": 33,
+      "longitude": 44
+    },
+    "names": {
+      "en": "Iraq",
+      "nl": "Irak"
+    },
+    "capitals": [
+      {
+        "en": "Baghdad",
+        "nl": "Bagdad"
+      }
+    ]
+  },
+  {
+    "code": "ie",
+    "numericCode": "372",
+    "location": {
+      "latitude": 53,
+      "longitude": -8
+    },
+    "names": {
+      "en": "Ireland",
+      "nl": "Ierland"
+    },
+    "capitals": [
+      {
+        "en": "Dublin",
+        "nl": "Dublin"
+      }
+    ]
+  },
+  {
+    "code": "il",
+    "numericCode": "376",
+    "location": {
+      "latitude": 31.47,
+      "longitude": 35.13
+    },
+    "names": {
+      "en": "Israel",
+      "nl": "Israël"
+    },
+    "capitals": [
+      {
+        "en": "Jerusalem",
+        "nl": "Jeruzalem"
+      }
+    ]
+  },
+  {
+    "code": "it",
+    "numericCode": "380",
+    "location": {
+      "latitude": 42.83333333,
+      "longitude": 12.83333333
+    },
+    "names": {
+      "en": "Italy",
+      "nl": "Italië"
+    },
+    "capitals": [
+      {
+        "en": "Rome",
+        "nl": "Rome"
+      }
+    ]
+  },
+  {
+    "code": "ci",
+    "numericCode": "384",
+    "location": {
+      "latitude": 8,
+      "longitude": -5
+    },
+    "names": {
+      "en": "Ivory Coast",
+      "nl": "Ivoorkust"
+    },
+    "capitals": [
+      {
+        "en": "Yamoussoukro",
+        "nl": "Yamoussoukro"
+      }
+    ]
+  },
+  {
+    "code": "jm",
+    "numericCode": "388",
+    "location": {
+      "latitude": 18.25,
+      "longitude": -77.5
+    },
+    "names": {
+      "en": "Jamaica",
+      "nl": "Jamaica"
+    },
+    "capitals": [
+      {
+        "en": "Kingston",
+        "nl": "Kingston"
+      }
+    ]
+  },
+  {
+    "code": "jp",
+    "numericCode": "392",
+    "location": {
+      "latitude": 36,
+      "longitude": 138
+    },
+    "names": {
+      "en": "Japan",
+      "nl": "Japan"
+    },
+    "capitals": [
+      {
+        "en": "Tokyo",
+        "nl": "Tokio"
+      }
+    ]
+  },
+  {
+    "code": "jo",
+    "numericCode": "400",
+    "location": {
+      "latitude": 31,
+      "longitude": 36
+    },
+    "names": {
+      "en": "Jordan",
+      "nl": "Jordanië"
+    },
+    "capitals": [
+      {
+        "en": "Amman",
+        "nl": "Amman"
+      }
+    ]
+  },
+  {
+    "code": "kz",
+    "numericCode": "398",
+    "location": {
+      "latitude": 48,
+      "longitude": 68
+    },
+    "names": {
+      "en": "Kazakhstan",
+      "nl": "Kazachstan"
+    },
+    "capitals": [
+      {
+        "en": "Astana",
+        "nl": "Astana"
+      }
+    ]
+  },
+  {
+    "code": "ke",
+    "numericCode": "404",
+    "location": {
+      "latitude": 1,
+      "longitude": 38
+    },
+    "names": {
+      "en": "Kenya",
+      "nl": "Kenia"
+    },
+    "capitals": [
+      {
+        "en": "Nairobi",
+        "nl": "Nairobi"
+      }
+    ]
+  },
+  {
+    "code": "ki",
+    "numericCode": "296",
+    "location": {
+      "latitude": 1.41666666,
+      "longitude": 173
+    },
+    "names": {
+      "en": "Kiribati",
+      "nl": "Kiribati"
+    },
+    "capitals": [
+      {
+        "en": "South Tarawa",
+        "nl": "Zuid-Tarawa"
+      }
+    ]
+  },
+  {
+    "code": "kw",
+    "numericCode": "414",
+    "location": {
+      "latitude": 29.5,
+      "longitude": 45.75
+    },
+    "names": {
+      "en": "Kuwait",
+      "nl": "Koeweit"
+    },
+    "capitals": [
+      {
+        "en": "Kuwait City",
+        "nl": "Koeweit-Stad"
+      }
+    ]
+  },
+  {
+    "code": "kg",
+    "numericCode": "417",
+    "location": {
+      "latitude": 41,
+      "longitude": 75
+    },
+    "names": {
+      "en": "Kyrgyzstan",
+      "nl": "Kirgizië"
+    },
+    "capitals": [
+      {
+        "en": "Bishkek",
+        "nl": "Bisjkek"
+      }
+    ]
+  },
+  {
+    "code": "la",
+    "numericCode": "418",
+    "location": {
+      "latitude": 18,
+      "longitude": 105
+    },
+    "names": {
+      "en": "Laos",
+      "nl": "Laos"
+    },
+    "capitals": [
+      {
+        "en": "Vientiane",
+        "nl": "Vientiane"
+      }
+    ]
+  },
+  {
+    "code": "lv",
+    "numericCode": "428",
+    "location": {
+      "latitude": 57,
+      "longitude": 25
+    },
+    "names": {
+      "en": "Latvia",
+      "nl": "Letland"
+    },
+    "capitals": [
+      {
+        "en": "Riga",
+        "nl": "Riga"
+      }
+    ]
+  },
+  {
+    "code": "lb",
+    "numericCode": "422",
+    "location": {
+      "latitude": 33.83333333,
+      "longitude": 35.83333333
+    },
+    "names": {
+      "en": "Lebanon",
+      "nl": "Libanon"
+    },
+    "capitals": [
+      {
+        "en": "Beirut",
+        "nl": "Beiroet"
+      }
+    ]
+  },
+  {
+    "code": "ls",
+    "numericCode": "426",
+    "location": {
+      "latitude": -29.5,
+      "longitude": 28.5
+    },
+    "names": {
+      "en": "Lesotho",
+      "nl": "Lesotho"
+    },
+    "capitals": [
+      {
+        "en": "Maseru",
+        "nl": "Maseru"
+      }
+    ]
+  },
+  {
+    "code": "lr",
+    "numericCode": "430",
+    "location": {
+      "latitude": 6.5,
+      "longitude": -9.5
+    },
+    "names": {
+      "en": "Liberia",
+      "nl": "Liberia"
+    },
+    "capitals": [
+      {
+        "en": "Monrovia",
+        "nl": "Monrovia"
+      }
+    ]
+  },
+  {
+    "code": "ly",
+    "numericCode": "434",
+    "location": {
+      "latitude": 25,
+      "longitude": 17
+    },
+    "names": {
+      "en": "Libya",
+      "nl": "Libië"
+    },
+    "capitals": [
+      {
+        "en": "Tripoli",
+        "nl": "Tripoli"
+      }
+    ]
+  },
+  {
+    "code": "li",
+    "numericCode": "438",
+    "location": {
+      "latitude": 47.26666666,
+      "longitude": 9.53333333
+    },
+    "names": {
+      "en": "Liechtenstein",
+      "nl": "Liechtenstein"
+    },
+    "capitals": [
+      {
+        "en": "Vaduz",
+        "nl": "Vaduz"
+      }
+    ]
+  },
+  {
+    "code": "lt",
+    "numericCode": "440",
+    "location": {
+      "latitude": 56,
+      "longitude": 24
+    },
+    "names": {
+      "en": "Lithuania",
+      "nl": "Litouwen"
+    },
+    "capitals": [
+      {
+        "en": "Vilnius",
+        "nl": "Vilnius"
+      }
+    ]
+  },
+  {
+    "code": "lu",
+    "numericCode": "442",
+    "location": {
+      "latitude": 49.75,
+      "longitude": 6.16666666
+    },
+    "names": {
+      "en": "Luxembourg",
+      "nl": "Luxemburg"
+    },
+    "capitals": [
+      {
+        "en": "Luxembourg",
+        "nl": "Luxemburg"
+      }
+    ]
+  },
+  {
+    "code": "mg",
+    "numericCode": "450",
+    "location": {
+      "latitude": -20,
+      "longitude": 47
+    },
+    "names": {
+      "en": "Madagascar",
+      "nl": "Madagaskar"
+    },
+    "capitals": [
+      {
+        "en": "Antananarivo",
+        "nl": "Antananarivo"
+      }
+    ]
+  },
+  {
+    "code": "mw",
+    "numericCode": "454",
+    "location": {
+      "latitude": -13.5,
+      "longitude": 34
+    },
+    "names": {
+      "en": "Malawi",
+      "nl": "Malawi"
+    },
+    "capitals": [
+      {
+        "en": "Lilongwe",
+        "nl": "Lilongwe"
+      }
+    ]
+  },
+  {
+    "code": "my",
+    "numericCode": "458",
+    "location": {
+      "latitude": 2.5,
+      "longitude": 112.5
+    },
+    "names": {
+      "en": "Malaysia",
+      "nl": "Maleisië"
+    },
+    "capitals": [
+      {
+        "en": "Kuala Lumpur",
+        "nl": "Kuala Lumpur"
+      }
+    ]
+  },
+  {
+    "code": "mv",
+    "numericCode": "462",
+    "location": {
+      "latitude": 3.25,
+      "longitude": 73
+    },
+    "names": {
+      "en": "Maldives",
+      "nl": "Maldiven"
+    },
+    "capitals": [
+      {
+        "en": "Malé",
+        "nl": "Malé"
+      }
+    ]
+  },
+  {
+    "code": "ml",
+    "numericCode": "466",
+    "location": {
+      "latitude": 17,
+      "longitude": -4
+    },
+    "names": {
+      "en": "Mali",
+      "nl": "Mali"
+    },
+    "capitals": [
+      {
+        "en": "Bamako",
+        "nl": "Bamako"
+      }
+    ]
+  },
+  {
+    "code": "mt",
+    "numericCode": "470",
+    "location": {
+      "latitude": 35.83333333,
+      "longitude": 14.58333333
+    },
+    "names": {
+      "en": "Malta",
+      "nl": "Malta"
+    },
+    "capitals": [
+      {
+        "en": "Valletta",
+        "nl": "Valletta"
+      }
+    ]
+  },
+  {
+    "code": "mh",
+    "numericCode": "584",
+    "location": {
+      "latitude": 9,
+      "longitude": 168
+    },
+    "names": {
+      "en": "Marshall Islands",
+      "nl": "Marshalleilanden"
+    },
+    "capitals": [
+      {
+        "en": "Majuro",
+        "nl": "Majuro"
+      }
+    ]
+  },
+  {
+    "code": "mr",
+    "numericCode": "478",
+    "location": {
+      "latitude": 20,
+      "longitude": -12
+    },
+    "names": {
+      "en": "Mauritania",
+      "nl": "Mauritanië"
+    },
+    "capitals": [
+      {
+        "en": "Nouakchott",
+        "nl": "Nouakchott"
+      }
+    ]
+  },
+  {
+    "code": "mu",
+    "numericCode": "480",
+    "location": {
+      "latitude": -20.28333333,
+      "longitude": 57.55
+    },
+    "names": {
+      "en": "Mauritius",
+      "nl": "Mauritius"
+    },
+    "capitals": [
+      {
+        "en": "Port Louis",
+        "nl": "Port Louis"
+      }
+    ]
+  },
+  {
+    "code": "mx",
+    "numericCode": "484",
+    "location": {
+      "latitude": 23,
+      "longitude": -102
+    },
+    "names": {
+      "en": "Mexico",
+      "nl": "Mexico"
+    },
+    "capitals": [
+      {
+        "en": "Mexico City",
+        "nl": "Mexico-Stad"
+      }
+    ]
+  },
+  {
+    "code": "fm",
+    "numericCode": "583",
+    "location": {
+      "latitude": 6.91666666,
+      "longitude": 158.25
+    },
+    "names": {
+      "en": "Micronesia",
+      "nl": "Micronesië"
+    },
+    "capitals": [
+      {
+        "en": "Palikir",
+        "nl": "Palikir"
+      }
+    ]
+  },
+  {
+    "code": "md",
+    "numericCode": "498",
+    "location": {
+      "latitude": 47,
+      "longitude": 29
+    },
+    "names": {
+      "en": "Moldova",
+      "nl": "Moldavië"
+    },
+    "capitals": [
+      {
+        "en": "Chișinău",
+        "nl": "Chisinau"
+      }
+    ]
+  },
+  {
+    "code": "mc",
+    "numericCode": "492",
+    "location": {
+      "latitude": 43.73333333,
+      "longitude": 7.4
+    },
+    "names": {
+      "en": "Monaco",
+      "nl": "Monaco"
+    },
+    "capitals": [
+      {
+        "en": "Monaco",
+        "nl": "Monaco"
+      }
+    ]
+  },
+  {
+    "code": "mn",
+    "numericCode": "496",
+    "location": {
+      "latitude": 46,
+      "longitude": 105
+    },
+    "names": {
+      "en": "Mongolia",
+      "nl": "Mongolië"
+    },
+    "capitals": [
+      {
+        "en": "Ulan Bator",
+        "nl": "Ulaanbaatar"
+      }
+    ]
+  },
+  {
+    "code": "me",
+    "numericCode": "499",
+    "location": {
+      "latitude": 42.5,
+      "longitude": 19.3
+    },
+    "names": {
+      "en": "Montenegro",
+      "nl": "Montenegro"
+    },
+    "capitals": [
+      {
+        "en": "Podgorica",
+        "nl": "Podgorica"
+      }
+    ]
+  },
+  {
+    "code": "ma",
+    "numericCode": "504",
+    "location": {
+      "latitude": 32,
+      "longitude": -5
+    },
+    "names": {
+      "en": "Morocco",
+      "nl": "Marokko"
+    },
+    "capitals": [
+      {
+        "en": "Rabat",
+        "nl": "Rabat"
+      }
+    ]
+  },
+  {
+    "code": "mz",
+    "numericCode": "508",
+    "location": {
+      "latitude": -18.25,
+      "longitude": 35
+    },
+    "names": {
+      "en": "Mozambique",
+      "nl": "Mozambique"
+    },
+    "capitals": [
+      {
+        "en": "Maputo",
+        "nl": "Maputo"
+      }
+    ]
+  },
+  {
+    "code": "mm",
+    "numericCode": "104",
+    "location": {
+      "latitude": 22,
+      "longitude": 98
+    },
+    "names": {
+      "en": "Myanmar",
+      "nl": "Myanmar"
+    },
+    "capitals": [
+      {
+        "en": "Naypyidaw",
+        "nl": "Naypyidaw"
+      }
+    ]
+  },
+  {
+    "code": "na",
+    "numericCode": "516",
+    "location": {
+      "latitude": -22,
+      "longitude": 17
+    },
+    "names": {
+      "en": "Namibia",
+      "nl": "Namibië"
+    },
+    "capitals": [
+      {
+        "en": "Windhoek",
+        "nl": "Windhoek"
+      }
+    ]
+  },
+  {
+    "code": "nr",
+    "numericCode": "520",
+    "location": {
+      "latitude": -0.53333333,
+      "longitude": 166.91666666
+    },
+    "names": {
+      "en": "Nauru",
+      "nl": "Nauru"
+    },
+    "capitals": [
+      {
+        "en": "Yaren",
+        "nl": "Yaren"
+      }
+    ]
+  },
+  {
+    "code": "np",
+    "numericCode": "524",
+    "location": {
+      "latitude": 28,
+      "longitude": 84
+    },
+    "names": {
+      "en": "Nepal",
+      "nl": "Nepal"
+    },
+    "capitals": [
+      {
+        "en": "Kathmandu",
+        "nl": "Kathmandu"
+      }
+    ]
+  },
+  {
+    "code": "nl",
+    "numericCode": "528",
+    "location": {
+      "latitude": 52.5,
+      "longitude": 5.75
+    },
+    "names": {
+      "en": "Netherlands",
+      "nl": "Nederland"
+    },
+    "capitals": [
+      {
+        "en": "Amsterdam",
+        "nl": "Amsterdam"
+      }
+    ]
+  },
+  {
+    "code": "nz",
+    "numericCode": "554",
+    "location": {
+      "latitude": -41,
+      "longitude": 174
+    },
+    "names": {
+      "en": "New Zealand",
+      "nl": "Nieuw-Zeeland"
+    },
+    "capitals": [
+      {
+        "en": "Wellington",
+        "nl": "Wellington"
+      }
+    ]
+  },
+  {
+    "code": "ni",
+    "numericCode": "558",
+    "location": {
+      "latitude": 13,
+      "longitude": -85
+    },
+    "names": {
+      "en": "Nicaragua",
+      "nl": "Nicaragua"
+    },
+    "capitals": [
+      {
+        "en": "Managua",
+        "nl": "Managua"
+      }
+    ]
+  },
+  {
+    "code": "ne",
+    "numericCode": "562",
+    "location": {
+      "latitude": 16,
+      "longitude": 8
+    },
+    "names": {
+      "en": "Niger",
+      "nl": "Niger"
+    },
+    "capitals": [
+      {
+        "en": "Niamey",
+        "nl": "Niamey"
+      }
+    ]
+  },
+  {
+    "code": "ng",
+    "numericCode": "566",
+    "location": {
+      "latitude": 10,
+      "longitude": 8
+    },
+    "names": {
+      "en": "Nigeria",
+      "nl": "Nigeria"
+    },
+    "capitals": [
+      {
+        "en": "Abuja",
+        "nl": "Abuja"
+      }
+    ]
+  },
+  {
+    "code": "kp",
+    "numericCode": "408",
+    "location": {
+      "latitude": 40,
+      "longitude": 127
+    },
+    "names": {
+      "en": "North Korea",
+      "nl": "Noord-Korea"
+    },
+    "capitals": [
+      {
+        "en": "Pyongyang",
+        "nl": "Pyongyang"
+      }
+    ]
+  },
+  {
+    "code": "mk",
+    "numericCode": "807",
+    "location": {
+      "latitude": 41.83333333,
+      "longitude": 22
+    },
+    "names": {
+      "en": "North Macedonia",
+      "nl": "Noord-Macedonië"
+    },
+    "capitals": [
+      {
+        "en": "Skopje",
+        "nl": "Skopje"
+      }
+    ]
+  },
+  {
+    "code": "no",
+    "numericCode": "578",
+    "location": {
+      "latitude": 62,
+      "longitude": 10
+    },
+    "names": {
+      "en": "Norway",
+      "nl": "Noorwegen"
+    },
+    "capitals": [
+      {
+        "en": "Oslo",
+        "nl": "Oslo"
+      }
+    ]
+  },
+  {
+    "code": "om",
+    "numericCode": "512",
+    "location": {
+      "latitude": 21,
+      "longitude": 57
+    },
+    "names": {
+      "en": "Oman",
+      "nl": "Oman"
+    },
+    "capitals": [
+      {
+        "en": "Muscat",
+        "nl": "Masqat"
+      }
+    ]
+  },
+  {
+    "code": "pk",
+    "numericCode": "586",
+    "location": {
+      "latitude": 30,
+      "longitude": 70
+    },
+    "names": {
+      "en": "Pakistan",
+      "nl": "Pakistan"
+    },
+    "capitals": [
+      {
+        "en": "Islamabad",
+        "nl": "Islamabad"
+      }
+    ]
+  },
+  {
+    "code": "pw",
+    "numericCode": "585",
+    "location": {
+      "latitude": 7.5,
+      "longitude": 134.5
+    },
+    "names": {
+      "en": "Palau",
+      "nl": "Palau"
+    },
+    "capitals": [
+      {
+        "en": "Ngerulmud",
+        "nl": "Ngerulmud"
+      }
+    ]
+  },
+  {
+    "code": "pa",
+    "numericCode": "591",
+    "location": {
+      "latitude": 9,
+      "longitude": -80
+    },
+    "names": {
+      "en": "Panama",
+      "nl": "Panama"
+    },
+    "capitals": [
+      {
+        "en": "Panama City",
+        "nl": "Panama-Stad"
+      }
+    ]
+  },
+  {
+    "code": "pg",
+    "numericCode": "598",
+    "location": {
+      "latitude": -6,
+      "longitude": 147
+    },
+    "names": {
+      "en": "Papua New Guinea",
+      "nl": "Papoea-Nieuw-Guinea"
+    },
+    "capitals": [
+      {
+        "en": "Port Moresby",
+        "nl": "Port Moresby"
+      }
+    ]
+  },
+  {
+    "code": "py",
+    "numericCode": "600",
+    "location": {
+      "latitude": -23,
+      "longitude": -58
+    },
+    "names": {
+      "en": "Paraguay",
+      "nl": "Paraguay"
+    },
+    "capitals": [
+      {
+        "en": "Asunción",
+        "nl": "Asunción"
+      }
+    ]
+  },
+  {
+    "code": "pe",
+    "numericCode": "604",
+    "location": {
+      "latitude": -10,
+      "longitude": -76
+    },
+    "names": {
+      "en": "Peru",
+      "nl": "Peru"
+    },
+    "capitals": [
+      {
+        "en": "Lima",
+        "nl": "Lima"
+      }
+    ]
+  },
+  {
+    "code": "ph",
+    "numericCode": "608",
+    "location": {
+      "latitude": 13,
+      "longitude": 122
+    },
+    "names": {
+      "en": "Philippines",
+      "nl": "Filipijnen"
+    },
+    "capitals": [
+      {
+        "en": "Manila",
+        "nl": "Manila"
+      }
+    ]
+  },
+  {
+    "code": "pl",
+    "numericCode": "616",
+    "location": {
+      "latitude": 52,
+      "longitude": 20
+    },
+    "names": {
+      "en": "Poland",
+      "nl": "Polen"
+    },
+    "capitals": [
+      {
+        "en": "Warsaw",
+        "nl": "Warschau"
+      }
+    ]
+  },
+  {
+    "code": "pt",
+    "numericCode": "620",
+    "location": {
+      "latitude": 39.5,
+      "longitude": -8
+    },
+    "names": {
+      "en": "Portugal",
+      "nl": "Portugal"
+    },
+    "capitals": [
+      {
+        "en": "Lisbon",
+        "nl": "Lissabon"
+      }
+    ]
+  },
+  {
+    "code": "qa",
+    "numericCode": "634",
+    "location": {
+      "latitude": 25.5,
+      "longitude": 51.25
+    },
+    "names": {
+      "en": "Qatar",
+      "nl": "Qatar"
+    },
+    "capitals": [
+      {
+        "en": "Doha",
+        "nl": "Doha"
+      }
+    ]
+  },
+  {
+    "code": "cg",
+    "numericCode": "178",
+    "location": {
+      "latitude": -1,
+      "longitude": 15
+    },
+    "names": {
+      "en": "Republic of the Congo",
+      "nl": "Congo"
+    },
+    "capitals": [
+      {
+        "en": "Brazzaville",
+        "nl": "Brazzaville"
+      }
+    ]
+  },
+  {
+    "code": "ro",
+    "numericCode": "642",
+    "location": {
+      "latitude": 46,
+      "longitude": 25
+    },
+    "names": {
+      "en": "Romania",
+      "nl": "Roemenië"
+    },
+    "capitals": [
+      {
+        "en": "Bucharest",
+        "nl": "Boekarest"
+      }
+    ]
+  },
+  {
+    "code": "ru",
+    "numericCode": "643",
+    "location": {
+      "latitude": 60,
+      "longitude": 100
+    },
+    "names": {
+      "en": "Russia",
+      "nl": "Rusland"
+    },
+    "capitals": [
+      {
+        "en": "Moscow",
+        "nl": "Moskou"
+      }
+    ]
+  },
+  {
+    "code": "rw",
+    "numericCode": "646",
+    "location": {
+      "latitude": -2,
+      "longitude": 30
+    },
+    "names": {
+      "en": "Rwanda",
+      "nl": "Rwanda"
+    },
+    "capitals": [
+      {
+        "en": "Kigali",
+        "nl": "Kigali"
+      }
+    ]
+  },
+  {
+    "code": "kn",
+    "numericCode": "659",
+    "location": {
+      "latitude": 17.33333333,
+      "longitude": -62.75
+    },
+    "names": {
+      "en": "Saint Kitts and Nevis",
+      "nl": "Saint Kitts en Nevis"
+    },
+    "capitals": [
+      {
+        "en": "Basseterre",
+        "nl": "Basseterre"
+      }
+    ]
+  },
+  {
+    "code": "lc",
+    "numericCode": "662",
+    "location": {
+      "latitude": 13.88333333,
+      "longitude": -60.96666666
+    },
+    "names": {
+      "en": "Saint Lucia",
+      "nl": "Saint Lucia"
+    },
+    "capitals": [
+      {
+        "en": "Castries",
+        "nl": "Castries"
+      }
+    ]
+  },
+  {
+    "code": "vc",
+    "numericCode": "670",
+    "location": {
+      "latitude": 13.25,
+      "longitude": -61.2
+    },
+    "names": {
+      "en": "Saint Vincent and the Grenadines",
+      "nl": "Saint Vincent en de Grenadines"
+    },
+    "capitals": [
+      {
+        "en": "Kingstown",
+        "nl": "Kingstown"
+      }
+    ]
+  },
+  {
+    "code": "ws",
+    "numericCode": "882",
+    "location": {
+      "latitude": -13.58333333,
+      "longitude": -172.33333333
+    },
+    "names": {
+      "en": "Samoa",
+      "nl": "Samoa"
+    },
+    "capitals": [
+      {
+        "en": "Apia",
+        "nl": "Apia"
+      }
+    ]
+  },
+  {
+    "code": "sm",
+    "numericCode": "674",
+    "location": {
+      "latitude": 43.76666666,
+      "longitude": 12.41666666
+    },
+    "names": {
+      "en": "San Marino",
+      "nl": "San Marino"
+    },
+    "capitals": [
+      {
+        "en": "City of San Marino",
+        "nl": "San Marino"
+      }
+    ]
+  },
+  {
+    "code": "st",
+    "numericCode": "678",
+    "location": {
+      "latitude": 1,
+      "longitude": 7
+    },
+    "names": {
+      "en": "São Tomé and Príncipe",
+      "nl": "Sao Tomé en Principe"
+    },
+    "capitals": [
+      {
+        "en": "São Tomé",
+        "nl": "São Tomé"
+      }
+    ]
+  },
+  {
+    "code": "sa",
+    "numericCode": "682",
+    "location": {
+      "latitude": 25,
+      "longitude": 45
+    },
+    "names": {
+      "en": "Saudi Arabia",
+      "nl": "Saoedi-Arabië"
+    },
+    "capitals": [
+      {
+        "en": "Riyadh",
+        "nl": "Riyad"
+      }
+    ]
+  },
+  {
+    "code": "sn",
+    "numericCode": "686",
+    "location": {
+      "latitude": 14,
+      "longitude": -14
+    },
+    "names": {
+      "en": "Senegal",
+      "nl": "Senegal"
+    },
+    "capitals": [
+      {
+        "en": "Dakar",
+        "nl": "Dakar"
+      }
+    ]
+  },
+  {
+    "code": "rs",
+    "numericCode": "688",
+    "location": {
+      "latitude": 44,
+      "longitude": 21
+    },
+    "names": {
+      "en": "Serbia",
+      "nl": "Servië"
+    },
+    "capitals": [
+      {
+        "en": "Belgrade",
+        "nl": "Belgrado"
+      }
+    ]
+  },
+  {
+    "code": "sc",
+    "numericCode": "690",
+    "location": {
+      "latitude": -4.58333333,
+      "longitude": 55.66666666
+    },
+    "names": {
+      "en": "Seychelles",
+      "nl": "Seychellen"
+    },
+    "capitals": [
+      {
+        "en": "Victoria",
+        "nl": "Victoria"
+      }
+    ]
+  },
+  {
+    "code": "sl",
+    "numericCode": "694",
+    "location": {
+      "latitude": 8.5,
+      "longitude": -11.5
+    },
+    "names": {
+      "en": "Sierra Leone",
+      "nl": "Sierra Leone"
+    },
+    "capitals": [
+      {
+        "en": "Freetown",
+        "nl": "Freetown"
+      }
+    ]
+  },
+  {
+    "code": "sg",
+    "numericCode": "702",
+    "location": {
+      "latitude": 1.36666666,
+      "longitude": 103.8
+    },
+    "names": {
+      "en": "Singapore",
+      "nl": "Singapore"
+    },
+    "capitals": [
+      {
+        "en": "Singapore",
+        "nl": "Singapore"
+      }
+    ]
+  },
+  {
+    "code": "sk",
+    "numericCode": "703",
+    "location": {
+      "latitude": 48.66666666,
+      "longitude": 19.5
+    },
+    "names": {
+      "en": "Slovakia",
+      "nl": "Slowakije"
+    },
+    "capitals": [
+      {
+        "en": "Bratislava",
+        "nl": "Bratislava"
+      }
+    ]
+  },
+  {
+    "code": "si",
+    "numericCode": "705",
+    "location": {
+      "latitude": 46.11666666,
+      "longitude": 14.81666666
+    },
+    "names": {
+      "en": "Slovenia",
+      "nl": "Slovenië"
+    },
+    "capitals": [
+      {
+        "en": "Ljubljana",
+        "nl": "Ljubljana"
+      }
+    ]
+  },
+  {
+    "code": "sb",
+    "numericCode": "090",
+    "location": {
+      "latitude": -8,
+      "longitude": 159
+    },
+    "names": {
+      "en": "Solomon Islands",
+      "nl": "Salomonseilanden"
+    },
+    "capitals": [
+      {
+        "en": "Honiara",
+        "nl": "Honiara"
+      }
+    ]
+  },
+  {
+    "code": "so",
+    "numericCode": "706",
+    "location": {
+      "latitude": 10,
+      "longitude": 49
+    },
+    "names": {
+      "en": "Somalia",
+      "nl": "Somalië"
+    },
+    "capitals": [
+      {
+        "en": "Mogadishu",
+        "nl": "Mogadishu"
+      }
+    ]
+  },
+  {
+    "code": "za",
+    "numericCode": "710",
+    "location": {
+      "latitude": -29,
+      "longitude": 24
+    },
+    "names": {
+      "en": "South Africa",
+      "nl": "Zuid-Afrika"
+    },
+    "capitals": [
+      {
+        "en": "Pretoria",
+        "nl": "Pretoria"
+      },
+      {
+        "en": "Bloemfontein",
+        "nl": "Bloemfontein"
+      },
+      {
+        "en": "Cape Town",
+        "nl": "Kaapstad"
+      }
+    ]
+  },
+  {
+    "code": "kr",
+    "numericCode": "410",
+    "location": {
+      "latitude": 37,
+      "longitude": 127.5
+    },
+    "names": {
+      "en": "South Korea",
+      "nl": "Zuid-Korea"
+    },
+    "capitals": [
+      {
+        "en": "Seoul",
+        "nl": "Seoel"
+      }
+    ]
+  },
+  {
+    "code": "ss",
+    "numericCode": "728",
+    "location": {
+      "latitude": 7,
+      "longitude": 30
+    },
+    "names": {
+      "en": "South Sudan",
+      "nl": "Zuid-Soedan"
+    },
+    "capitals": [
+      {
+        "en": "Juba",
+        "nl": "Juba"
+      }
+    ]
+  },
+  {
+    "code": "es",
+    "numericCode": "724",
+    "location": {
+      "latitude": 40,
+      "longitude": -4
+    },
+    "names": {
+      "en": "Spain",
+      "nl": "Spanje"
+    },
+    "capitals": [
+      {
+        "en": "Madrid",
+        "nl": "Madrid"
+      }
+    ]
+  },
+  {
+    "code": "lk",
+    "numericCode": "144",
+    "location": {
+      "latitude": 7,
+      "longitude": 81
+    },
+    "names": {
+      "en": "Sri Lanka",
+      "nl": "Sri Lanka"
+    },
+    "capitals": [
+      {
+        "en": "Colombo",
+        "nl": "Colombo"
+      }
+    ]
+  },
+  {
+    "code": "sd",
+    "numericCode": "729",
+    "location": {
+      "latitude": 15,
+      "longitude": 30
+    },
+    "names": {
+      "en": "Sudan",
+      "nl": "Soedan"
+    },
+    "capitals": [
+      {
+        "en": "Khartoum",
+        "nl": "Khartoem"
+      }
+    ]
+  },
+  {
+    "code": "sr",
+    "numericCode": "740",
+    "location": {
+      "latitude": 4,
+      "longitude": -56
+    },
+    "names": {
+      "en": "Suriname",
+      "nl": "Suriname"
+    },
+    "capitals": [
+      {
+        "en": "Paramaribo",
+        "nl": "Paramaribo"
+      }
+    ]
+  },
+  {
+    "code": "se",
+    "numericCode": "752",
+    "location": {
+      "latitude": 62,
+      "longitude": 15
+    },
+    "names": {
+      "en": "Sweden",
+      "nl": "Zweden"
+    },
+    "capitals": [
+      {
+        "en": "Stockholm",
+        "nl": "Stockholm"
+      }
+    ]
+  },
+  {
+    "code": "ch",
+    "numericCode": "756",
+    "location": {
+      "latitude": 47,
+      "longitude": 8
+    },
+    "names": {
+      "en": "Switzerland",
+      "nl": "Zwitserland"
+    },
+    "capitals": [
+      {
+        "en": "Bern",
+        "nl": "Bern"
+      }
+    ]
+  },
+  {
+    "code": "sy",
+    "numericCode": "760",
+    "location": {
+      "latitude": 35,
+      "longitude": 38
+    },
+    "names": {
+      "en": "Syria",
+      "nl": "Syrië"
+    },
+    "capitals": [
+      {
+        "en": "Damascus",
+        "nl": "Damascus"
+      }
+    ]
+  },
+  {
+    "code": "tj",
+    "numericCode": "762",
+    "location": {
+      "latitude": 39,
+      "longitude": 71
+    },
+    "names": {
+      "en": "Tajikistan",
+      "nl": "Tadzjikistan"
+    },
+    "capitals": [
+      {
+        "en": "Dushanbe",
+        "nl": "Doesjanbe"
+      }
+    ]
+  },
+  {
+    "code": "tz",
+    "numericCode": "834",
+    "location": {
+      "latitude": -6,
+      "longitude": 35
+    },
+    "names": {
+      "en": "Tanzania",
+      "nl": "Tanzania"
+    },
+    "capitals": [
+      {
+        "en": "Dodoma",
+        "nl": "Dodoma"
+      }
+    ]
+  },
+  {
+    "code": "th",
+    "numericCode": "764",
+    "location": {
+      "latitude": 15,
+      "longitude": 100
+    },
+    "names": {
+      "en": "Thailand",
+      "nl": "Thailand"
+    },
+    "capitals": [
+      {
+        "en": "Bangkok",
+        "nl": "Bangkok"
+      }
+    ]
+  },
+  {
+    "code": "tl",
+    "numericCode": "626",
+    "location": {
+      "latitude": -8.83333333,
+      "longitude": 125.91666666
+    },
+    "names": {
+      "en": "Timor-Leste",
+      "nl": "Oost-Timor"
+    },
+    "capitals": [
+      {
+        "en": "Dili",
+        "nl": "Dili"
+      }
+    ]
+  },
+  {
+    "code": "tg",
+    "numericCode": "768",
+    "location": {
+      "latitude": 8,
+      "longitude": 1.16666666
+    },
+    "names": {
+      "en": "Togo",
+      "nl": "Togo"
+    },
+    "capitals": [
+      {
+        "en": "Lomé",
+        "nl": "Lomé"
+      }
+    ]
+  },
+  {
+    "code": "to",
+    "numericCode": "776",
+    "location": {
+      "latitude": -20,
+      "longitude": -175
+    },
+    "names": {
+      "en": "Tonga",
+      "nl": "Tonga"
+    },
+    "capitals": [
+      {
+        "en": "Nuku'alofa",
+        "nl": "Nuku'alofa"
+      }
+    ]
+  },
+  {
+    "code": "tt",
+    "numericCode": "780",
+    "location": {
+      "latitude": 11,
+      "longitude": -61
+    },
+    "names": {
+      "en": "Trinidad and Tobago",
+      "nl": "Trinidad en Tobago"
+    },
+    "capitals": [
+      {
+        "en": "Port of Spain",
+        "nl": "Port of Spain"
+      }
+    ]
+  },
+  {
+    "code": "tn",
+    "numericCode": "788",
+    "location": {
+      "latitude": 34,
+      "longitude": 9
+    },
+    "names": {
+      "en": "Tunisia",
+      "nl": "Tunesië"
+    },
+    "capitals": [
+      {
+        "en": "Tunis",
+        "nl": "Tunis"
+      }
+    ]
+  },
+  {
+    "code": "tr",
+    "numericCode": "792",
+    "location": {
+      "latitude": 39,
+      "longitude": 35
+    },
+    "names": {
+      "en": "Türkiye",
+      "nl": "Turkije"
+    },
+    "capitals": [
+      {
+        "en": "Ankara",
+        "nl": "Ankara"
+      }
+    ]
+  },
+  {
+    "code": "tm",
+    "numericCode": "795",
+    "location": {
+      "latitude": 40,
+      "longitude": 60
+    },
+    "names": {
+      "en": "Turkmenistan",
+      "nl": "Turkmenistan"
+    },
+    "capitals": [
+      {
+        "en": "Ashgabat",
+        "nl": "Asjchabad"
+      }
+    ]
+  },
+  {
+    "code": "tv",
+    "numericCode": "798",
+    "location": {
+      "latitude": -8,
+      "longitude": 178
+    },
+    "names": {
+      "en": "Tuvalu",
+      "nl": "Tuvalu"
+    },
+    "capitals": [
+      {
+        "en": "Funafuti",
+        "nl": "Funafuti"
+      }
+    ]
+  },
+  {
+    "code": "ug",
+    "numericCode": "800",
+    "location": {
+      "latitude": 1,
+      "longitude": 32
+    },
+    "names": {
+      "en": "Uganda",
+      "nl": "Oeganda"
+    },
+    "capitals": [
+      {
+        "en": "Kampala",
+        "nl": "Kampala"
+      }
+    ]
+  },
+  {
+    "code": "ua",
+    "numericCode": "804",
+    "location": {
+      "latitude": 49,
+      "longitude": 32
+    },
+    "names": {
+      "en": "Ukraine",
+      "nl": "Oekraïne"
+    },
+    "capitals": [
+      {
+        "en": "Kyiv",
+        "nl": "Kyiv"
+      }
+    ]
+  },
+  {
+    "code": "ae",
+    "numericCode": "784",
+    "location": {
+      "latitude": 24,
+      "longitude": 54
+    },
+    "names": {
+      "en": "United Arab Emirates",
+      "nl": "Verenigde Arabische Emiraten"
+    },
+    "capitals": [
+      {
+        "en": "Abu Dhabi",
+        "nl": "Abu Dhabi"
+      }
+    ]
+  },
+  {
+    "code": "gb",
+    "numericCode": "826",
+    "location": {
+      "latitude": 54,
+      "longitude": -2
+    },
+    "names": {
+      "en": "United Kingdom",
+      "nl": "Verenigd Koninkrijk"
+    },
+    "capitals": [
+      {
+        "en": "London",
+        "nl": "Londen"
+      }
+    ]
+  },
+  {
+    "code": "us",
+    "numericCode": "840",
+    "location": {
+      "latitude": 38,
+      "longitude": -97
+    },
+    "names": {
+      "en": "United States",
+      "nl": "Verenigde Staten"
+    },
+    "capitals": [
+      {
+        "en": "Washington D.C.",
+        "nl": "Washington D.C."
+      }
+    ]
+  },
+  {
+    "code": "uy",
+    "numericCode": "858",
+    "location": {
+      "latitude": -33,
+      "longitude": -56
+    },
+    "names": {
+      "en": "Uruguay",
+      "nl": "Uruguay"
+    },
+    "capitals": [
+      {
+        "en": "Montevideo",
+        "nl": "Montevideo"
+      }
+    ]
+  },
+  {
+    "code": "uz",
+    "numericCode": "860",
+    "location": {
+      "latitude": 41,
+      "longitude": 64
+    },
+    "names": {
+      "en": "Uzbekistan",
+      "nl": "Oezbekistan"
+    },
+    "capitals": [
+      {
+        "en": "Tashkent",
+        "nl": "Tasjkent"
+      }
+    ]
+  },
+  {
+    "code": "vu",
+    "numericCode": "548",
+    "location": {
+      "latitude": -16,
+      "longitude": 167
+    },
+    "names": {
+      "en": "Vanuatu",
+      "nl": "Vanuatu"
+    },
+    "capitals": [
+      {
+        "en": "Port Vila",
+        "nl": "Port Vila"
+      }
+    ]
+  },
+  {
+    "code": "va",
+    "numericCode": "336",
+    "location": {
+      "latitude": 41.9,
+      "longitude": 12.45
+    },
+    "names": {
+      "en": "Vatican City",
+      "nl": "Vaticaanstad"
+    },
+    "capitals": [
+      {
+        "en": "Vatican City",
+        "nl": "Vaticaanstad"
+      }
+    ]
+  },
+  {
+    "code": "ve",
+    "numericCode": "862",
+    "location": {
+      "latitude": 8,
+      "longitude": -66
+    },
+    "names": {
+      "en": "Venezuela",
+      "nl": "Venezuela"
+    },
+    "capitals": [
+      {
+        "en": "Caracas",
+        "nl": "Caracas"
+      }
+    ]
+  },
+  {
+    "code": "vn",
+    "numericCode": "704",
+    "location": {
+      "latitude": 16.16666666,
+      "longitude": 107.83333333
+    },
+    "names": {
+      "en": "Vietnam",
+      "nl": "Vietnam"
+    },
+    "capitals": [
+      {
+        "en": "Hanoi",
+        "nl": "Hanoi"
+      }
+    ]
+  },
+  {
+    "code": "ye",
+    "numericCode": "887",
+    "location": {
+      "latitude": 15,
+      "longitude": 48
+    },
+    "names": {
+      "en": "Yemen",
+      "nl": "Jemen"
+    },
+    "capitals": [
+      {
+        "en": "Sana'a",
+        "nl": "Sanaa"
+      }
+    ]
+  },
+  {
+    "code": "zm",
+    "numericCode": "894",
+    "location": {
+      "latitude": -15,
+      "longitude": 30
+    },
+    "names": {
+      "en": "Zambia",
+      "nl": "Zambia"
+    },
+    "capitals": [
+      {
+        "en": "Lusaka",
+        "nl": "Lusaka"
+      }
+    ]
+  },
+  {
+    "code": "zw",
+    "numericCode": "716",
+    "location": {
+      "latitude": -20,
+      "longitude": 30
+    },
+    "names": {
+      "en": "Zimbabwe",
+      "nl": "Zimbabwe"
+    },
+    "capitals": [
+      {
+        "en": "Harare",
+        "nl": "Harare"
+      }
+    ]
+  }
+]

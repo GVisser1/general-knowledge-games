@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CapitalsRouteImport } from './routes/capitals'
 import { Route as FlagsRouteImport } from './routes/flags'
+import { Route as LocationsRouteImport } from './routes/locations'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CapitalsRoute = CapitalsRouteImport.update({
+  id: '/capitals',
+  path: '/capitals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FlagsRoute = FlagsRouteImport.update({
@@ -22,31 +29,44 @@ const FlagsRoute = FlagsRouteImport.update({
   path: '/flags',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/capitals': typeof CapitalsRoute
   '/flags': typeof FlagsRoute
+  '/locations': typeof LocationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/capitals': typeof CapitalsRoute
   '/flags': typeof FlagsRoute
+  '/locations': typeof LocationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/capitals': typeof CapitalsRoute
   '/flags': typeof FlagsRoute
+  '/locations': typeof LocationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/flags'
+  fullPaths: '/' | '/capitals' | '/flags' | '/locations'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/flags'
-  id: '__root__' | '/' | '/flags'
+  to: '/' | '/capitals' | '/flags' | '/locations'
+  id: '__root__' | '/' | '/capitals' | '/flags' | '/locations'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CapitalsRoute: typeof CapitalsRoute
   FlagsRoute: typeof FlagsRoute
+  LocationsRoute: typeof LocationsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +78,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capitals': {
+      id: '/capitals'
+      path: '/capitals'
+      fullPath: '/capitals'
+      preLoaderRoute: typeof CapitalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flags': {
       id: '/flags'
       path: '/flags'
@@ -65,12 +92,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlagsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CapitalsRoute: CapitalsRoute,
   FlagsRoute: FlagsRoute,
+  LocationsRoute: LocationsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,112 @@
+import { geoContains, geoDistance, geoNaturalEarth1, geoPath } from "d3-geo";
+import type { FeatureCollection, Geometry, Position } from "geojson";
+import { isNil } from "lodash-es";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import topologyData from "world-atlas/countries-110m.json";
+import type { Country, GeoPoint } from "./countries";
+
+export type MapPoint = {
+  x: number;
+  y: number;
+};
+
+export type MapShape = {
+  /** The ISO 3166-1 numeric code of the country, or territory, the shape belongs to. */
+  id: string | undefined;
+  /** Unique, unlike `id`: places without a code of their own, like Kosovo and Northern Cyprus, have none. */
+  key: string;
+  path: string;
+};
+
+export const MAP_WIDTH = 1000;
+
+const ANTARCTICA_ID = "010";
+const EARTH_RADIUS_KM = 6371;
+// Countries smaller than this many square pixels get a circle around them, or nobody would spot them.
+const SMALL_COUNTRY_AREA = 40;
+const COORDINATE_DIGITS = 1;
+
+// The 110m map is 108 KB; the 50m one is 750 KB. Tiny countries missing from it are shown as a circle instead.
+const topology = topologyData as unknown as Topology<{ countries: GeometryCollection }>;
+const allShapes = feature(topology, topology.objects.countries) as FeatureCollection<Geometry>;
+const shapes: FeatureCollection<Geometry> = {
+  type: "FeatureCollection",
+  features: allShapes.features.filter((shape) => shape.id !== ANTARCTICA_ID),
+};
+
+const projection = geoNaturalEarth1().fitWidth(MAP_WIDTH, shapes);
+const pathGenerator = geoPath(projection).digits(COORDINATE_DIGITS);
+
+export const MAP_HEIGHT = Math.ceil(pathGenerator.bounds(shapes)[1][1]);
+
+export const MAP_SHAPES: MapShape[] = shapes.features.map((shape, index) => ({
+  id: isNil(shape.id) ? undefined : String(shape.id),
+  key: `${shape.id ?? "no-code"}-${index}`,
+  path: pathGenerator(shape) ?? "",
+}));
+
+const toPosition = (point: GeoPoint): [number, number] => [point.longitude, point.latitude];
+const toGeoPoint = ([longitude, latitude]: Position): GeoPoint => ({ latitude, longitude });
+
+const findShape = (country: Country): FeatureCollection<Geometry>["features"][number] | undefined =>
+  shapes.features.find((shape) => shape.id === country.numericCode);
+
+export const projectPoint = (point: GeoPoint): MapPoint | undefined => {
+  const projected = projection(toPosition(point));
+  return projected ? { x: projected[0], y: projected[1] } : undefined;
+};
+
+export const unprojectPoint = (point: MapPoint): GeoPoint | undefined => {
+  const position = projection.invert?.([point.x, point.y]);
+  return position ? toGeoPoint(position) : undefined;
+};
+
+/** True for countries too small to see on the map, or missing from it, which get a circle around them instead. */
+export const isSmallCountry = (country: Country): boolean => {
+  const shape = findShape(country);
+  return !shape || pathGenerator.area(shape) < SMALL_COUNTRY_AREA;
+};
+
+/** The shortest route between two points over the globe, which looks curved on the map. */
+export const getRoutePath = (from: GeoPoint, to: GeoPoint): string =>
+  pathGenerator({ type: "LineString", coordinates: [toPosition(from), toPosition(to)] }) ?? "";
+
+const getOutlinePositions = (geometry: Geometry): Position[] => {
+  switch (geometry.type) {
+    case "Polygon":
+      return geometry.coordinates.flat();
+    case "MultiPolygon":
+      return geometry.coordinates.flat(2);
+    default:
+      return [];
+  }
+};
+
+export type DistanceToCountry = {
+  distanceKm: number;
+  /** The point of the country closest to the given point: the point itself when it's inside the country. */
+  nearestPoint: GeoPoint;
+};
+
+export const getDistanceToCountry = (point: GeoPoint, country: Country): DistanceToCountry => {
+  const shape = findShape(country);
+  if (!shape) {
+    return {
+      distanceKm: geoDistance(toPosition(point), toPosition(country.location)) * EARTH_RADIUS_KM,
+      nearestPoint: country.location,
+    };
+  }
+  if (geoContains(shape, toPosition(point))) {
+    return { distanceKm: 0, nearestPoint: point };
+  }
+  // The outline's corners, rather than every point along its edges, are close enough at this map's level of detail.
+  const nearest = getOutlinePositions(shape.geometry).reduce(
+    (closest, position) => {
+      const distance = geoDistance(toPosition(point), [position[0], position[1]]);
+      return distance < closest.distance ? { position, distance } : closest;
+    },
+    { position: toPosition(country.location) as Position, distance: Number.POSITIVE_INFINITY },
+  );
+  return { distanceKm: nearest.distance * EARTH_RADIUS_KM, nearestPoint: toGeoPoint(nearest.position) };
+};

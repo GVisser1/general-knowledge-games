@@ -97,6 +97,8 @@
   --danger: light-dark(var(--red-700), var(--red-300));
   --danger-subtle: light-dark(var(--red-50), var(--red-900));
   --streak: light-dark(var(--orange-700), var(--orange-400));
+  /* Dims the page behind a dialog, while keeping it visible. */
+  --backdrop: rgb(0 0 0 / 0.7);
   --map-water: light-dark(var(--indigo-50), var(--gray-800));
   --map-land: light-dark(var(--gray-300), var(--gray-600));
   /* Warm, so the country stands out against the cool water and grey land. 3:1 against both in either mode. */
@@ -119,6 +121,7 @@
   --color-danger: var(--danger);
   --color-danger-subtle: var(--danger-subtle);
   --color-streak: var(--streak);
+  --color-backdrop: var(--backdrop);
   --color-map-water: var(--map-water);
   --color-map-land: var(--map-land);
   --color-map-highlight: var(--map-highlight);

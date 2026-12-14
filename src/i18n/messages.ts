@@ -1,27 +1,58 @@
 import type { Language } from "./language";
 
+type GameTexts = {
+  title: string;
+  description: string;
+  intro: string;
+};
+
 export type Messages = {
   siteTitle: string;
   homeIntro: string;
   languageSwitchLabel: string;
   notFound: string;
-  flagQuiz: {
-    title: string;
-    description: string;
-    intro: string;
+  game: {
+    score: string;
+    rounds: string;
+    bestScore: string;
+    startOver: string;
+    skip: string;
+    next: string;
+    noMatches: string;
+    wrongGuessesLabel: string;
+    guessesLeft: (count: number) => string;
+    roundPoints: (points: number) => string;
+    pointsEarned: (points: number) => string;
+    correct: (answer: string) => string;
+    skipped: (answer: string) => string;
+    outOfGuesses: (answer: string) => string;
+    capitalLabel: (count: number) => string;
+    mapLabel: (country: string) => string;
+    flagOfAlt: (country: string) => string;
+    viewLarger: string;
+    close: string;
+    zoomIn: string;
+    zoomOut: string;
+    resetZoom: string;
+  };
+  flagGuesser: GameTexts & {
     countryLabel: string;
     countryPlaceholder: string;
+    revealHint: string;
+    nextRevealCost: (cost: number, revealsLeft: number) => string;
+    revealButtonLabel: (cost: number) => string;
+    fullyRevealed: string;
+  };
+  capitalGuesser: GameTexts & {
     capitalLabel: (country: string) => string;
     capitalPlaceholder: string;
-    noMatches: string;
-    correct: (answer: string) => string;
-    incorrect: (guess: string, answer: string) => string;
-    nextFlag: string;
-    streak: string;
-    bestStreak: string;
-    flagToGuessAlt: string;
-    flagOfAlt: (country: string) => string;
-    mapLabel: (country: string) => string;
+  };
+  locationGuesser: GameTexts & {
+    question: (country: string) => string;
+    mapLabel: string;
+    spotOn: (country: string) => string;
+    distance: (country: string, distanceKm: string) => string;
+    mapHint: string;
   };
 };
 
@@ -31,23 +62,59 @@ export const MESSAGES: Record<Language, Messages> = {
     homeIntro: "Pick a game and test what you know.",
     languageSwitchLabel: "Language",
     notFound: "This page doesn't exist.",
-    flagQuiz: {
-      title: "Flags & capitals",
-      description: "Name the country behind the flag, then its capital. How long can you keep your streak going?",
-      intro: "Which country is this, and what's its capital?",
+    game: {
+      score: "Score",
+      rounds: "Rounds",
+      bestScore: "Best",
+      startOver: "Start over",
+      skip: "Skip",
+      next: "Next",
+      noMatches: "No matches",
+      wrongGuessesLabel: "Wrong guesses",
+      guessesLeft: (count) => (count === 1 ? "1 guess left" : `${count} guesses left`),
+      roundPoints: (points) => `worth ${points} points`,
+      pointsEarned: (points) => `+${points}`,
+      correct: (answer) => `Correct, it's ${answer}!`,
+      skipped: (answer) => `Skipped: it's ${answer}.`,
+      outOfGuesses: (answer) => `Out of guesses: it's ${answer}.`,
+      capitalLabel: (count) => (count === 1 ? "Capital" : "Capitals"),
+      mapLabel: (country) => `World map with ${country} highlighted`,
+      flagOfAlt: (country) => `Flag of ${country}`,
+      viewLarger: "View larger",
+      close: "Close",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      resetZoom: "Show the whole world",
+    },
+    flagGuesser: {
+      title: "Flag guesser",
+      description:
+        "Uncover a hidden flag bit by bit and name the country. The less you need to see, the more you score.",
+      intro: "Click the flag to uncover part of it, then guess the country.",
       countryLabel: "Country",
       countryPlaceholder: "Start typing a country…",
+      revealHint: "Click the flag to uncover part of it. The first time is free.",
+      nextRevealCost: (cost, revealsLeft) => `Uncovering more costs ${cost} points · ${revealsLeft} left`,
+      revealButtonLabel: (cost) =>
+        cost === 0 ? "Uncover part of the flag, free" : `Uncover more of the flag, ${cost} points`,
+      fullyRevealed: "The whole flag is uncovered.",
+    },
+    capitalGuesser: {
+      title: "Capital guesser",
+      description: "See a country, its flag and where it is, and name its capital.",
+      intro: "What's the capital of this country?",
       capitalLabel: (country) => `Capital of ${country}`,
       capitalPlaceholder: "Start typing a capital…",
-      noMatches: "No matches",
-      correct: (answer) => `Correct, it's ${answer}!`,
-      incorrect: (guess, answer) => `Not ${guess}: it's ${answer}.`,
-      nextFlag: "Next flag",
-      streak: "Streak",
-      bestStreak: "Best",
-      flagToGuessAlt: "The flag to guess",
-      flagOfAlt: (country) => `Flag of ${country}`,
-      mapLabel: (country) => `World map with ${country} highlighted`,
+    },
+    locationGuesser: {
+      title: "Location guesser",
+      description: "See a country's name and flag, and point it out on the world map. The closer, the more you score.",
+      intro: "Click on the map where the country is.",
+      question: (country) => `Where is ${country}?`,
+      mapLabel: "World map, click where the country is",
+      spotOn: (country) => `Spot on, that's ${country}!`,
+      distance: (country, distanceKm) => `${country} is ${distanceKm} km from where you clicked.`,
+      mapHint: "Scroll or pinch to zoom, drag to move the map.",
     },
   },
   nl: {
@@ -55,23 +122,60 @@ export const MESSAGES: Record<Language, Messages> = {
     homeIntro: "Kies een spel en test wat je weet.",
     languageSwitchLabel: "Taal",
     notFound: "Deze pagina bestaat niet.",
-    flagQuiz: {
-      title: "Vlaggen & hoofdsteden",
-      description: "Raad het land bij de vlag, en daarna de hoofdstad. Hoe lang houd jij je reeks vol?",
-      intro: "Welk land is dit, en wat is de hoofdstad?",
+    game: {
+      score: "Score",
+      rounds: "Rondes",
+      bestScore: "Record",
+      startOver: "Opnieuw beginnen",
+      skip: "Overslaan",
+      next: "Volgende",
+      noMatches: "Niets gevonden",
+      wrongGuessesLabel: "Foute antwoorden",
+      guessesLeft: (count) => (count === 1 ? "Nog 1 poging" : `Nog ${count} pogingen`),
+      roundPoints: (points) => `${points} punten te verdienen`,
+      pointsEarned: (points) => `+${points}`,
+      correct: (answer) => `Goed, het is ${answer}!`,
+      skipped: (answer) => `Overgeslagen: het is ${answer}.`,
+      outOfGuesses: (answer) => `Geen pogingen meer: het is ${answer}.`,
+      capitalLabel: (count) => (count === 1 ? "Hoofdstad" : "Hoofdsteden"),
+      mapLabel: (country) => `Wereldkaart met ${country} gemarkeerd`,
+      flagOfAlt: (country) => `Vlag van ${country}`,
+      viewLarger: "Groter bekijken",
+      close: "Sluiten",
+      zoomIn: "Inzoomen",
+      zoomOut: "Uitzoomen",
+      resetZoom: "Toon de hele wereld",
+    },
+    flagGuesser: {
+      title: "Vlaggen raden",
+      description:
+        "Onthul een verborgen vlag stukje bij beetje en raad het land. Hoe minder je nodig hebt, hoe meer punten.",
+      intro: "Klik op de vlag om een deel te onthullen, en raad dan het land.",
       countryLabel: "Land",
       countryPlaceholder: "Typ een land…",
+      revealHint: "Klik op de vlag om een deel te onthullen. De eerste keer is gratis.",
+      nextRevealCost: (cost, revealsLeft) => `Meer onthullen kost ${cost} punten · nog ${revealsLeft} keer`,
+      revealButtonLabel: (cost) =>
+        cost === 0 ? "Onthul een deel van de vlag, gratis" : `Onthul meer van de vlag, ${cost} punten`,
+      fullyRevealed: "De hele vlag is onthuld.",
+    },
+    capitalGuesser: {
+      title: "Hoofdsteden raden",
+      description: "Zie een land, de vlag en waar het ligt, en raad de hoofdstad.",
+      intro: "Wat is de hoofdstad van dit land?",
       capitalLabel: (country) => `Hoofdstad van ${country}`,
       capitalPlaceholder: "Typ een hoofdstad…",
-      noMatches: "Niets gevonden",
-      correct: (answer) => `Goed, het is ${answer}!`,
-      incorrect: (guess, answer) => `Niet ${guess}: het is ${answer}.`,
-      nextFlag: "Volgende vlag",
-      streak: "Reeks",
-      bestStreak: "Record",
-      flagToGuessAlt: "De vlag om te raden",
-      flagOfAlt: (country) => `Vlag van ${country}`,
-      mapLabel: (country) => `Wereldkaart met ${country} gemarkeerd`,
+    },
+    locationGuesser: {
+      title: "Landen aanwijzen",
+      description:
+        "Zie de naam en vlag van een land, en wijs het aan op de wereldkaart. Hoe dichterbij, hoe meer punten.",
+      intro: "Klik op de kaart waar het land ligt.",
+      question: (country) => `Waar ligt ${country}?`,
+      mapLabel: "Wereldkaart, klik waar het land ligt",
+      spotOn: (country) => `Precies goed, dat is ${country}!`,
+      distance: (country, distanceKm) => `${country} ligt ${distanceKm} km van waar je klikte.`,
+      mapHint: "Scroll of knijp om te zoomen, sleep om de kaart te verschuiven.",
     },
   },
 };

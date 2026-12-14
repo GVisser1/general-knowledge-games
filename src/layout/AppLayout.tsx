@@ -15,7 +15,7 @@ export const AppLayout = (): React.JSX.Element => {
           <LanguageSwitch />
         </div>
       </nav>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col p-4">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-12 pb-4">
         <Outlet />
       </main>
     </>

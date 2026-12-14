@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FlagQuizPage } from "../features/flag-quiz/FlagQuizPage";
+import { FlagGuesserPage } from "../features/flag-guesser/FlagGuesserPage";
 
 export const Route = createFileRoute("/flags")({
-  component: FlagQuizPage,
+  component: FlagGuesserPage,
 });

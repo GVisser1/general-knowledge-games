@@ -46,11 +46,3 @@ export const DUTCH_CAPITAL_NAMES: Record<string, string> = {
   Warsaw: "Warschau",
   Yerevan: "Jerevan",
 };
-
-/** Corrections where world-countries' Dutch name is outdated or ambiguous, by country code. */
-export const DUTCH_COUNTRY_NAMES: Record<string, string> = {
-  by: "Belarus",
-  cd: "Congo-Kinshasa",
-  cg: "Congo-Brazzaville",
-  sz: "Eswatini",
-};

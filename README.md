@@ -5,10 +5,16 @@ the [Vite+](https://viteplus.dev) toolchain.
 
 ## Games
 
-- **Flags & capitals** (`/flags`): name the country behind a flag, then its capital, by searching in a list. Endless:
-  every UN member state comes up once before the deck is reshuffled. Each correct answer adds to your streak; your best
-  streak is saved on this device. Once you've named the country, a world map shows where it is, with a circle around
-  countries too small to see.
+Every game is an endless series of rounds, one country each. A round is worth up to 100 points, and your total keeps
+growing until you start over. Each game keeps its own best total on this device.
+
+- **Flag guesser** (`/flags`): the flag is hidden. Click it up to six times to uncover a bigger part each time; the first
+  click is free, the others cost 10 points, and the sixth shows the whole flag. Then name the country: you get five
+  guesses, and each wrong one costs 20 points. Skipping scores nothing. Afterwards you see the capital and the map.
+- **Capital guesser** (`/capitals`): see the country's name, flag and location, and name its capital. Five guesses, 20
+  points per wrong one.
+- **Location guesser** (`/locations`): see the country's name and flag, and click where it is on the world map. A click
+  inside the country scores 100; the score drops the further away you click from its nearest border.
 
 ## Languages
 
@@ -37,17 +43,16 @@ The app runs on http://localhost:5174.
 | `pnpm build`              | Type checks and builds to `dist/`                                          |
 | `pnpm check`              | Formats, lints and type checks                                             |
 | `pnpm test`               | Runs the unit tests                                                        |
-| `pnpm generate:countries` | Regenerates `src/features/flag-quiz/countries.json` from `world-countries` |
-| `pnpm generate:map`       | Regenerates `src/features/flag-quiz/worldMap.json` from `world-atlas`      |
+| `pnpm generate:countries` | Regenerates `src/features/countries/countries.json` from `world-countries` |
 
 ## Adding a game
 
-Add a route in `src/routes/`, put the game in its own folder in `src/features/`, and list it in `GAMES` in
+Put the game in its own folder in `src/features/`, built on `GamePage` from `src/features/game/`, which handles the
+score and the order of the countries. Then add a route in `src/routes/` and list the game in `GAMES` in
 `src/features/home/HomePage.tsx`.
 
 ## Data
 
 Country names and capitals come from [world-countries](https://github.com/mledoze/countries) (ODbL), flags from
 [flag-icons](https://github.com/lipis/flag-icons) (MIT), and the map from [world-atlas](https://github.com/topojson/world-atlas)
-(Natural Earth, public domain). The map script projects the shapes to SVG paths ahead of time, so the app ships no
-mapping library.
+(Natural Earth, public domain), drawn and measured with [d3-geo](https://github.com/d3/d3-geo).

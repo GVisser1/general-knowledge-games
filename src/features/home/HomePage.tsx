@@ -10,7 +10,11 @@ type Game = {
   getTexts: (messages: Messages) => { title: string; description: string };
 };
 
-const GAMES: Game[] = [{ to: "/flags", getTexts: (messages) => messages.flagQuiz }];
+const GAMES: Game[] = [
+  { to: "/flags", getTexts: (messages) => messages.flagGuesser },
+  { to: "/capitals", getTexts: (messages) => messages.capitalGuesser },
+  { to: "/locations", getTexts: (messages) => messages.locationGuesser },
+];
 
 export const HomePage = (): React.JSX.Element => {
   const { messages } = useLanguage();
@@ -24,7 +28,7 @@ export const HomePage = (): React.JSX.Element => {
         </Heading>
         <p className="text-lead text-muted">{messages.homeIntro}</p>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-3">
         {GAMES.map((game) => {
           const { title, description } = game.getTexts(messages);
           return (

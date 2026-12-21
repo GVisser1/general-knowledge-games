@@ -20,6 +20,13 @@ describe("worldGeography", () => {
     expect(getDistanceToCountry(anchorage, findCountry("us")).distanceKm).toBe(0);
   });
 
+  it("counts Crimea as Ukraine, not Russia", () => {
+    const simferopol = { latitude: 44.95, longitude: 34.1 };
+
+    expect(getDistanceToCountry(simferopol, findCountry("ua")).distanceKm).toBe(0);
+    expect(getDistanceToCountry(simferopol, findCountry("ru")).distanceKm).toBeGreaterThan(0);
+  });
+
   it("measures no distance for a point inside the country", () => {
     const brasilia = { latitude: -15.8, longitude: -47.9 };
 

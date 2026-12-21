@@ -30,6 +30,9 @@ const COORDINATE_DIGITS = 1;
 /** France, whose shape includes French Guiana. */
 const OVERSEAS_REGION_COUNTRY_IDS = new Set(["250"]);
 const OVERSEAS_DISTANCE_KM = 3000;
+const RUSSIA_ID = "643";
+const UKRAINE_ID = "804";
+const SIMFEROPOL: [number, number] = [34.1, 44.95];
 
 // The 110m map is 108 KB; the 50m one is 750 KB. Tiny countries missing from it are shown as a circle instead.
 const topology = topologyData as unknown as Topology<{ countries: GeometryCollection }>;
@@ -65,9 +68,45 @@ const splitOverseasRegions = (shape: ShapeFeature): ShapeFeature[] => {
   ];
 };
 
+const toPolygons = (geometry: Geometry): Position[][][] => {
+  switch (geometry.type) {
+    case "Polygon":
+      return [geometry.coordinates];
+    case "MultiPolygon":
+      return geometry.coordinates;
+    default:
+      return [];
+  }
+};
+
+/**
+ * The map draws borders as they are held on the ground, so it has Crimea in Russia's shape. It's drawn as part of
+ * Ukraine instead, as the UN and most countries recognise it.
+ */
+const moveCrimeaToUkraine = (features: ShapeFeature[]): ShapeFeature[] => {
+  const russia = features.find((shape) => shape.id === RUSSIA_ID);
+  if (!russia) {
+    return features;
+  }
+  const [crimea, russianParts] = partition(toPolygons(russia.geometry), (polygon) =>
+    geoContains({ type: "Polygon", coordinates: polygon }, SIMFEROPOL),
+  );
+  return features.map((shape) => {
+    if (shape.id === RUSSIA_ID) {
+      return { ...shape, geometry: { type: "MultiPolygon", coordinates: russianParts } };
+    }
+    if (shape.id === UKRAINE_ID) {
+      return { ...shape, geometry: { type: "MultiPolygon", coordinates: [...toPolygons(shape.geometry), ...crimea] } };
+    }
+    return shape;
+  });
+};
+
 const shapes: FeatureCollection<Geometry> = {
   type: "FeatureCollection",
-  features: allShapes.features.filter((shape) => shape.id !== ANTARCTICA_ID).flatMap(splitOverseasRegions),
+  features: moveCrimeaToUkraine(
+    allShapes.features.filter((shape) => shape.id !== ANTARCTICA_ID).flatMap(splitOverseasRegions),
+  ),
 };
 
 const projection = geoNaturalEarth1().fitWidth(MAP_WIDTH, shapes);
@@ -106,16 +145,7 @@ export const isSmallCountry = (country: Country): boolean => {
 export const getRoutePath = (from: GeoPoint, to: GeoPoint): string =>
   pathGenerator({ type: "LineString", coordinates: [toPosition(from), toPosition(to)] }) ?? "";
 
-const getOutlinePositions = (geometry: Geometry): Position[] => {
-  switch (geometry.type) {
-    case "Polygon":
-      return geometry.coordinates.flat();
-    case "MultiPolygon":
-      return geometry.coordinates.flat(2);
-    default:
-      return [];
-  }
-};
+const getOutlinePositions = (geometry: Geometry): Position[] => toPolygons(geometry).flat(2);
 
 export type DistanceToCountry = {
   distanceKm: number;

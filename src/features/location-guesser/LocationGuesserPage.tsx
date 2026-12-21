@@ -1,7 +1,10 @@
 import { useSearch } from "@tanstack/react-router";
-import { useState } from "react";
+import { isNil } from "lodash-es";
+import { useEffect, useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
+import { TOAST_TIMEOUT_MS } from "../../shared/ToastProvider";
 import { getContinentMap } from "../countries/continentMaps";
+import type { Country } from "../countries/countries";
 import { COUNTRIES } from "../countries/countries";
 import { GamePage } from "../game/GamePage";
 import { getContinentFilter } from "../game/gameSettings";
@@ -13,6 +16,16 @@ export const LocationGuesserPage = (): React.JSX.Element => {
   const continentMap = getContinentMap(continent);
   const [viewport, setViewport] = useState(continentMap.viewport);
   const [viewportContinent, setViewportContinent] = useState(continent);
+  // Kept here, as the round it was found in is gone by the time it fades.
+  const [foundCountry, setFoundCountry] = useState<Country>();
+
+  useEffect(() => {
+    if (isNil(foundCountry)) {
+      return undefined;
+    }
+    const timeout = setTimeout(() => setFoundCountry(undefined), TOAST_TIMEOUT_MS);
+    return (): void => clearTimeout(timeout);
+  }, [foundCountry]);
 
   // Another continent starts the map over on that continent, whatever the player had zoomed to.
   if (viewportContinent !== continent) {
@@ -33,6 +46,8 @@ export const LocationGuesserPage = (): React.JSX.Element => {
           onViewportChange={setViewport}
           homeViewport={continentMap.viewport}
           projection={continentMap.projection}
+          fadingCountry={foundCountry}
+          onFound={setFoundCountry}
         />
       )}
     />

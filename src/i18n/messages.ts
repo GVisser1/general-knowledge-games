@@ -39,6 +39,7 @@ export type Messages = {
     zoomOut: string;
     resetZoom: string;
     continents: Record<Continent, string>;
+    directions: Record<CompassDirection, string>;
     settingsLabel: string;
     difficultyLabel: string;
     difficulties: Record<FlagDifficulty, string>;
@@ -60,9 +61,8 @@ export type Messages = {
     buyHint: (hint: string, cost: number) => string;
     noNeighbours: string;
     moreNeighbours: (names: string, count: number) => string;
-    /** Where the answer lies from a wrong guess; the direction is one of `directions`. */
+    /** Where the answer lies from a wrong guess; the direction is one of `game.directions`. */
     answerDirection: (distanceKm: string, direction: string) => string;
-    directions: Record<CompassDirection, string>;
   };
   capitalGuesser: GameTexts & {
     capitalLabel: (country: string) => string;
@@ -72,7 +72,9 @@ export type Messages = {
     question: (country: string) => string;
     mapLabel: string;
     spotOn: (country: string) => string;
-    distance: (country: string, distanceKm: string) => string;
+    /** Where the country lies from a missed click; the direction is one of `game.directions`. */
+    missDirection: (distanceKm: string, direction: string) => string;
+    continueHint: string;
     mapHint: string;
   };
 };
@@ -114,6 +116,16 @@ export const MESSAGES: Record<Language, Messages> = {
         southAmerica: "South America",
         oceania: "Oceania",
       },
+      directions: {
+        north: "north",
+        northEast: "north-east",
+        east: "east",
+        southEast: "south-east",
+        south: "south",
+        southWest: "south-west",
+        west: "west",
+        northWest: "north-west",
+      },
       settingsLabel: "Settings",
       difficultyLabel: "Difficulty",
       difficulties: { easy: "Easy", normal: "Normal", hard: "Hard" },
@@ -141,16 +153,6 @@ export const MESSAGES: Record<Language, Messages> = {
       noNeighbours: "None, it has no land borders",
       moreNeighbours: (names, count) => `${names} and ${count} more`,
       answerDirection: (distanceKm, direction) => `The answer is ${distanceKm} km to the ${direction}`,
-      directions: {
-        north: "north",
-        northEast: "north-east",
-        east: "east",
-        southEast: "south-east",
-        south: "south",
-        southWest: "south-west",
-        west: "west",
-        northWest: "north-west",
-      },
     },
     capitalGuesser: {
       title: "Capital guesser",
@@ -161,12 +163,14 @@ export const MESSAGES: Record<Language, Messages> = {
     },
     locationGuesser: {
       title: "Location guesser",
-      description: "See a country's name and flag, and point it out on the world map. The closer, the more you score.",
+      description:
+        "See a country's name and flag, and point it out on the world map. A miss tells you which way to look.",
       intro: "Click on the map where the country is.",
       question: (country) => `Where is ${country}?`,
       mapLabel: "World map, click where the country is",
       spotOn: (country) => `Spot on, that's ${country}!`,
-      distance: (country, distanceKm) => `${country} is ${distanceKm} km from where you clicked.`,
+      missDirection: (distanceKm, direction) => `${distanceKm} km off, it lies to the ${direction}`,
+      continueHint: "The next country follows in a moment, or click the map to go on now.",
       mapHint: "Scroll or pinch to zoom, drag to move the map.",
     },
   },
@@ -206,6 +210,16 @@ export const MESSAGES: Record<Language, Messages> = {
         southAmerica: "Zuid-Amerika",
         oceania: "Oceanië",
       },
+      directions: {
+        north: "noorden",
+        northEast: "noordoosten",
+        east: "oosten",
+        southEast: "zuidoosten",
+        south: "zuiden",
+        southWest: "zuidwesten",
+        west: "westen",
+        northWest: "noordwesten",
+      },
       settingsLabel: "Instellingen",
       difficultyLabel: "Moeilijkheid",
       difficulties: { easy: "Makkelijk", normal: "Normaal", hard: "Moeilijk" },
@@ -233,16 +247,6 @@ export const MESSAGES: Record<Language, Messages> = {
       noNeighbours: "Geen, het heeft geen landgrenzen",
       moreNeighbours: (names, count) => `${names} en nog ${count}`,
       answerDirection: (distanceKm, direction) => `Het antwoord ligt ${distanceKm} km naar het ${direction}`,
-      directions: {
-        north: "noorden",
-        northEast: "noordoosten",
-        east: "oosten",
-        southEast: "zuidoosten",
-        south: "zuiden",
-        southWest: "zuidwesten",
-        west: "westen",
-        northWest: "noordwesten",
-      },
     },
     capitalGuesser: {
       title: "Hoofdsteden raden",
@@ -254,12 +258,13 @@ export const MESSAGES: Record<Language, Messages> = {
     locationGuesser: {
       title: "Landen aanwijzen",
       description:
-        "Zie de naam en vlag van een land, en wijs het aan op de wereldkaart. Hoe dichterbij, hoe meer punten.",
+        "Zie de naam en vlag van een land, en wijs het aan op de wereldkaart. Bij een misser hoor je waar je moet zoeken.",
       intro: "Klik op de kaart waar het land ligt.",
       question: (country) => `Waar ligt ${country}?`,
       mapLabel: "Wereldkaart, klik waar het land ligt",
       spotOn: (country) => `Precies goed, dat is ${country}!`,
-      distance: (country, distanceKm) => `${country} ligt ${distanceKm} km van waar je klikte.`,
+      missDirection: (distanceKm, direction) => `${distanceKm} km ernaast, het ligt naar het ${direction}`,
+      continueHint: "Zo komt het volgende land, of klik op de kaart om meteen door te gaan.",
       mapHint: "Scroll of knijp om te zoomen, sleep om de kaart te verschuiven.",
     },
   },

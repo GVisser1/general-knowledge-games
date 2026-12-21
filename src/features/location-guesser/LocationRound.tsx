@@ -1,24 +1,30 @@
 import { Toast } from "@base-ui/react/toast";
-import { isNil } from "lodash-es";
+import { isNil, last } from "lodash-es";
 import type { Dispatch, SetStateAction } from "react";
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
 import { Button } from "../../shared/Button";
 import { Heading } from "../../shared/Heading";
-import type { GeoPoint } from "../countries/countries";
+import { TOAST_TIMEOUT_MS } from "../../shared/ToastProvider";
+import type { Country, GeoPoint } from "../countries/countries";
+import { COMPASS_ARROWS, getCompassDirection } from "../countries/geoUtil";
 import { MapView } from "../countries/MapView";
 import type { MapViewport } from "../countries/mapViewport";
 import type { DistanceToCountry, MapProjection } from "../countries/worldGeography";
 import { getDistanceToCountry, isSmallCountry } from "../countries/worldGeography";
 import { Flag } from "../game/Flag";
 import type { RoundProps } from "../game/GamePage";
-import { RoundResult } from "../game/RoundResult";
-import { POINTS_PER_ROUND } from "../game/utils/scoreUtil";
-import { getLocationPoints, isGoodLocationGuess, isLocationHit } from "./utils/locationScoreUtil";
+import type { RoundOutcome } from "../game/useGuesses";
+import { MAX_GUESSES } from "../game/useGuesses";
+import { getOutcomeMessage } from "../game/utils/outcomeUtil";
+import { getRemainingPoints, WRONG_GUESS_COST } from "../game/utils/scoreUtil";
+import { isLocationHit } from "./utils/locationScoreUtil";
 
-type LocationGuess = DistanceToCountry & {
+/** Distances are a hint, and the map's coastlines are rough, so more precision than this would be false. */
+const DISTANCE_ROUNDING_KM = 10;
+
+type Miss = DistanceToCountry & {
   point: GeoPoint;
-  points: number;
 };
 
 type LocationRoundProps = RoundProps & {
@@ -27,6 +33,10 @@ type LocationRoundProps = RoundProps & {
   onViewportChange?: Dispatch<SetStateAction<MapViewport>>;
   homeViewport?: MapViewport;
   projection?: MapProjection;
+  /** The country found in the round before, fading away on the map. */
+  fadingCountry?: Country;
+  /** Called on a hit, before the next round starts. */
+  onFound?: (country: Country) => void;
 };
 
 export const LocationRound = ({
@@ -37,44 +47,64 @@ export const LocationRound = ({
   onViewportChange,
   homeViewport,
   projection,
+  fadingCountry,
+  onFound,
 }: LocationRoundProps): React.JSX.Element => {
   const { language, messages } = useLanguage();
-  const toastManager = Toast.useToastManager();
   const texts = messages.locationGuesser;
-  const [guess, setGuess] = useState<LocationGuess | null>(null);
-  const [isSkipped, setIsSkipped] = useState(false);
-  const isOver = !isNil(guess) || isSkipped;
+  const toastManager = Toast.useToastManager();
+  const [misses, setMisses] = useState<Miss[]>([]);
+  const [outcome, setOutcome] = useState<Exclude<RoundOutcome, "solved"> | null>(null);
+  const isOver = !isNil(outcome);
   const countryName = country.names[language];
+  const formatKm = (distanceKm: number): string =>
+    new Intl.NumberFormat(language).format(Math.round(distanceKm / DISTANCE_ROUNDING_KM) * DISTANCE_ROUNDING_KM);
+
+  const endRound = (nextOutcome: Exclude<RoundOutcome, "solved">): void => {
+    setOutcome(nextOutcome);
+    onFinish(0);
+    toastManager.add({
+      type: "error",
+      title: getOutcomeMessage(messages, nextOutcome, countryName),
+      description: messages.game.pointsEarned(0),
+    });
+  };
 
   const handleSelectPoint = (point: GeoPoint): void => {
     const distance = getDistanceToCountry(point, country);
-    // A click on the country itself needs no answer shown, so the game moves straight on.
     if (isLocationHit(distance.distanceKm, isSmallCountry(country))) {
-      const points = POINTS_PER_ROUND;
+      const points = getRemainingPoints(misses.length * WRONG_GUESS_COST);
       onFinish(points);
       toastManager.add({ title: texts.spotOn(countryName), description: messages.game.pointsEarned(points) });
+      // The game goes straight on; the country stays lit on the map for as long as the toast shows.
+      onFound?.(country);
       onNext();
       return;
     }
-    const points = getLocationPoints(distance.distanceKm);
-    onFinish(points);
-    setGuess({ ...distance, point, points });
-  };
-
-  const handleSkip = (): void => {
-    setIsSkipped(true);
-    onFinish(0);
-  };
-
-  const getResultMessage = (): string => {
-    if (isNil(guess)) {
-      return messages.game.skipped(countryName);
+    const nextMisses = [...misses, { ...distance, point }];
+    setMisses(nextMisses);
+    if (nextMisses.length >= MAX_GUESSES) {
+      endRound("outOfGuesses");
+      return;
     }
-    return texts.distance(
-      countryName,
-      new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(guess.distanceKm),
-    );
+    const direction = getCompassDirection(point, distance.nearestPoint);
+    toastManager.add({
+      type: "error",
+      title: `${COMPASS_ARROWS[direction]} ${texts.missDirection(formatKm(distance.distanceKm), messages.game.directions[direction])}`,
+    });
   };
+
+  // Once the answer is on the map, the next country follows by itself, as the toast goes.
+  const moveOn = useEffectEvent(onNext);
+  useEffect(() => {
+    if (!isOver) {
+      return undefined;
+    }
+    const timeout = setTimeout(moveOn, TOAST_TIMEOUT_MS);
+    return (): void => clearTimeout(timeout);
+  }, [isOver]);
+
+  const lastMiss = last(misses);
 
   return (
     <>
@@ -90,29 +120,32 @@ export const LocationRound = ({
       <MapView
         label={isOver ? messages.game.mapLabel(countryName) : texts.mapLabel}
         highlightedCountry={isOver ? country : undefined}
-        guess={guess ? { point: guess.point, nearestPoint: guess.nearestPoint } : undefined}
-        onSelectPoint={isOver ? undefined : handleSelectPoint}
+        misses={misses.map((miss) => miss.point)}
+        guess={isOver && lastMiss ? { point: lastMiss.point, nearestPoint: lastMiss.nearestPoint } : undefined}
+        // With the answer shown, a click on the map moves on without waiting.
+        onSelectPoint={isOver ? onNext : handleSelectPoint}
         isZoomable
         viewport={viewport}
         onViewportChange={onViewportChange}
         homeViewport={homeViewport}
         projection={projection}
+        fadingCountry={fadingCountry}
+        fadeMs={TOAST_TIMEOUT_MS}
       />
-      {isOver ? (
-        <RoundResult
-          isSuccess={!isNil(guess) && isGoodLocationGuess(guess.points)}
-          message={getResultMessage()}
-          points={guess?.points ?? 0}
-          onNext={onNext}
-        />
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-small text-muted">{texts.mapHint}</p>
-          <Button variant="secondary" onClick={handleSkip}>
-            {messages.game.skip}
-          </Button>
-        </div>
-      )}
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
+        {isOver ? (
+          <p className="text-small text-muted">{texts.continueHint}</p>
+        ) : (
+          <>
+            <p className="text-small text-muted">
+              {texts.mapHint} {messages.game.guessesLeft(MAX_GUESSES - misses.length)}
+            </p>
+            <Button variant="secondary" onClick={() => endRound("skipped")}>
+              {messages.game.skip}
+            </Button>
+          </>
+        )}
+      </div>
     </>
   );
 };

@@ -51,6 +51,17 @@ const getLongitudeDelta = (from: GeoPoint, to: GeoPoint): number => {
   return delta;
 };
 
+export const COMPASS_ARROWS: Record<CompassDirection, string> = {
+  north: "↑",
+  northEast: "↗",
+  east: "→",
+  southEast: "↘",
+  south: "↓",
+  southWest: "↙",
+  west: "←",
+  northWest: "↖",
+};
+
 /**
  * Which way one point lies from the other as it looks on a world map, so Tokyo is east of Amsterdam. The shortest
  * route there heads north-east over the pole, which would confuse anyone looking at the map.

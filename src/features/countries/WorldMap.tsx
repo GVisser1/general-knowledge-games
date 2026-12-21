@@ -28,6 +28,11 @@ type WorldMapProps = {
   label: string;
   highlightedCountry?: Country;
   guess?: MapGuess;
+  /** A country just found, lit up on top of the map while it fades away over `fadeMs`. */
+  fadingCountry?: Country;
+  fadeMs?: number;
+  /** Earlier clicks that missed, marked on the map. */
+  misses?: GeoPoint[];
   /** Makes the map clickable, reporting where on the globe the click was. */
   onSelectPoint?: (point: GeoPoint) => void;
   /** Lets the player zoom with the wheel, a pinch or the buttons, and move the map by dragging. */
@@ -74,6 +79,9 @@ export const WorldMap = ({
   label,
   highlightedCountry,
   guess,
+  misses = [],
+  fadingCountry,
+  fadeMs,
   onSelectPoint,
   isZoomable = false,
   onExpand,
@@ -208,6 +216,8 @@ export const WorldMap = ({
     [highlightedId, projection],
   );
 
+  const fadingMarker =
+    fadingCountry && isSmallCountry(fadingCountry) ? projection.project(fadingCountry.location) : undefined;
   const marker =
     highlightedCountry && isSmallCountry(highlightedCountry)
       ? projection.project(highlightedCountry.location)
@@ -233,6 +243,28 @@ export const WorldMap = ({
         )}
       >
         {land}
+        {fadingCountry && (
+          <g
+            key={fadingCountry.code}
+            style={{ animationDuration: `${fadeMs}ms` }}
+            className="pointer-events-none fill-success stroke-success motion-safe:animate-fade-out"
+          >
+            {projection.shapes
+              .filter((shape) => shape.id === fadingCountry.numericCode)
+              .map((shape) => (
+                <path key={shape.key} d={shape.path} vectorEffect="non-scaling-stroke" className="stroke-[0.5]" />
+              ))}
+            {fadingMarker && (
+              <circle
+                cx={fadingMarker.x}
+                cy={fadingMarker.y}
+                r={MARKER_RADIUS / zoom}
+                vectorEffect="non-scaling-stroke"
+                className="fill-none stroke-3"
+              />
+            )}
+          </g>
+        )}
         {marker && (
           <g className="fill-map-highlight stroke-map-highlight">
             <circle
@@ -245,6 +277,21 @@ export const WorldMap = ({
             <circle cx={marker.x} cy={marker.y} r={MARKER_DOT_RADIUS / zoom} />
           </g>
         )}
+        {misses.map((miss, index) => {
+          const missPoint = projection.project(miss);
+          return (
+            missPoint && (
+              <circle
+                key={index}
+                cx={missPoint.x}
+                cy={missPoint.y}
+                r={GUESS_DOT_RADIUS / zoom}
+                vectorEffect="non-scaling-stroke"
+                className="fill-danger stroke-map-water stroke-2"
+              />
+            )
+          );
+        })}
         {guess && guessPoint && (
           <g className="fill-foreground stroke-foreground">
             <path

@@ -19,6 +19,15 @@
       transform: translateY(0.5rem);
     }
   }
+
+  /* Its duration is set where it's used, to match what it goes with. */
+  --animate-fade-out: fade-out ease-in forwards;
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 /* Text sizes by role, each with its line height. Tailwind's own sizes are off, so `text-sm` and friends don't exist. */

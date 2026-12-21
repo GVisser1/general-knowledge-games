@@ -22,7 +22,8 @@ describe("LocationGuesserPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Skip" }));
     expect(getMapViewBox()).toBe(zoomedViewBox);
 
-    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    // The next country follows by itself once the answer has been on the map for a moment.
+    expect(await screen.findByRole("button", { name: "Skip" }, { timeout: 4000 })).toBeDefined();
     expect(getMapViewBox()).toBe(zoomedViewBox);
   });
 });

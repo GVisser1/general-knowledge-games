@@ -1,10 +1,11 @@
-import { geoContains, geoDistance, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoCentroid, geoContains, geoDistance, geoNaturalEarth1, geoPath } from "d3-geo";
 import type { FeatureCollection, Geometry, Position } from "geojson";
-import { isNil } from "lodash-es";
+import { isNil, partition } from "lodash-es";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import topologyData from "world-atlas/countries-110m.json";
 import type { Country, GeoPoint } from "./countries";
+import { COUNTRIES } from "./countries";
 
 export type MapPoint = {
   x: number;
@@ -26,13 +27,47 @@ const EARTH_RADIUS_KM = 6371;
 // Countries smaller than this many square pixels get a circle around them, or nobody would spot them.
 const SMALL_COUNTRY_AREA = 40;
 const COORDINATE_DIGITS = 1;
+/** France, whose shape includes French Guiana. */
+const OVERSEAS_REGION_COUNTRY_IDS = new Set(["250"]);
+const OVERSEAS_DISTANCE_KM = 3000;
 
 // The 110m map is 108 KB; the 50m one is 750 KB. Tiny countries missing from it are shown as a circle instead.
 const topology = topologyData as unknown as Topology<{ countries: GeometryCollection }>;
 const allShapes = feature(topology, topology.objects.countries) as FeatureCollection<Geometry>;
+const toPosition = (point: GeoPoint): [number, number] => [point.longitude, point.latitude];
+
+type ShapeFeature = FeatureCollection<Geometry>["features"][number];
+
+/**
+ * Splits off a country's parts far from home that aren't the country to players, so they're drawn as land of their
+ * own: they don't light up with it or count as it. The map has French Guiana in France's shape, which would point to
+ * South America for France. Other far parts, like Alaska and Hawaii, are the country's own and stay.
+ */
+const splitOverseasRegions = (shape: ShapeFeature): ShapeFeature[] => {
+  const country = COUNTRIES.find((candidate) => candidate.numericCode === shape.id);
+  if (!OVERSEAS_REGION_COUNTRY_IDS.has(String(shape.id)) || !country || shape.geometry.type !== "MultiPolygon") {
+    return [shape];
+  }
+  const home = toPosition(country.location);
+  const [mainParts, overseasParts] = partition(
+    shape.geometry.coordinates,
+    (polygon) =>
+      geoDistance(geoCentroid({ type: "Polygon", coordinates: polygon }), home) * EARTH_RADIUS_KM <
+      OVERSEAS_DISTANCE_KM,
+  );
+  return [
+    { ...shape, geometry: { type: "MultiPolygon", coordinates: mainParts } },
+    ...overseasParts.map((polygon): ShapeFeature => ({
+      type: "Feature",
+      properties: {},
+      geometry: { type: "Polygon", coordinates: polygon },
+    })),
+  ];
+};
+
 const shapes: FeatureCollection<Geometry> = {
   type: "FeatureCollection",
-  features: allShapes.features.filter((shape) => shape.id !== ANTARCTICA_ID),
+  features: allShapes.features.filter((shape) => shape.id !== ANTARCTICA_ID).flatMap(splitOverseasRegions),
 };
 
 const projection = geoNaturalEarth1().fitWidth(MAP_WIDTH, shapes);
@@ -46,7 +81,6 @@ export const MAP_SHAPES: MapShape[] = shapes.features.map((shape, index) => ({
   path: pathGenerator(shape) ?? "",
 }));
 
-const toPosition = (point: GeoPoint): [number, number] => [point.longitude, point.latitude];
 const toGeoPoint = ([longitude, latitude]: Position): GeoPoint => ({ latitude, longitude });
 
 const findShape = (country: Country): FeatureCollection<Geometry>["features"][number] | undefined =>

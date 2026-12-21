@@ -12,6 +12,14 @@ const findCountry = (code: string): Country => {
 };
 
 describe("worldGeography", () => {
+  it("doesn't count French Guiana as France, but does count Alaska as the United States", () => {
+    const cayenne = { latitude: 4.9, longitude: -52.3 };
+    const anchorage = { latitude: 61.2, longitude: -149.9 };
+
+    expect(getDistanceToCountry(cayenne, findCountry("fr")).distanceKm).toBeGreaterThan(5000);
+    expect(getDistanceToCountry(anchorage, findCountry("us")).distanceKm).toBe(0);
+  });
+
   it("measures no distance for a point inside the country", () => {
     const brasilia = { latitude: -15.8, longitude: -47.9 };
 

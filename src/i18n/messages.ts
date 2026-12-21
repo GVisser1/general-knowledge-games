@@ -105,7 +105,7 @@ export const MESSAGES: Record<Language, Messages> = {
       close: "Close",
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
-      resetZoom: "Show the whole world",
+      resetZoom: "Reset the view",
       continents: {
         africa: "Africa",
         asia: "Asia",
@@ -197,7 +197,7 @@ export const MESSAGES: Record<Language, Messages> = {
       close: "Sluiten",
       zoomIn: "Inzoomen",
       zoomOut: "Uitzoomen",
-      resetZoom: "Toon de hele wereld",
+      resetZoom: "Herstel de weergave",
       continents: {
         africa: "Afrika",
         asia: "Azië",

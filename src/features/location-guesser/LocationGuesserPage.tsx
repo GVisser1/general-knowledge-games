@@ -1,13 +1,24 @@
+import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
+import { getContinentViewport } from "../countries/continentViewports";
 import { COUNTRIES } from "../countries/countries";
-import { FULL_VIEWPORT } from "../countries/mapViewport";
 import { GamePage } from "../game/GamePage";
+import { getContinentFilter } from "../game/gameSettings";
 import { LocationRound } from "./LocationRound";
 
 export const LocationGuesserPage = (): React.JSX.Element => {
   const { messages } = useLanguage();
-  const [viewport, setViewport] = useState(FULL_VIEWPORT);
+  const continent = getContinentFilter(useSearch({ strict: false }));
+  const homeViewport = getContinentViewport(continent);
+  const [viewport, setViewport] = useState(homeViewport);
+  const [viewportContinent, setViewportContinent] = useState(continent);
+
+  // Another continent starts the map over on that continent, whatever the player had zoomed to.
+  if (viewportContinent !== continent) {
+    setViewportContinent(continent);
+    setViewport(homeViewport);
+  }
 
   return (
     <GamePage
@@ -15,7 +26,9 @@ export const LocationGuesserPage = (): React.JSX.Element => {
       title={messages.locationGuesser.title}
       intro={messages.locationGuesser.intro}
       countries={COUNTRIES}
-      renderRound={(roundProps) => <LocationRound {...roundProps} viewport={viewport} onViewportChange={setViewport} />}
+      renderRound={(roundProps) => (
+        <LocationRound {...roundProps} viewport={viewport} onViewportChange={setViewport} homeViewport={homeViewport} />
+      )}
     />
   );
 };

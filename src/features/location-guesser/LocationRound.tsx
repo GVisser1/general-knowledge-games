@@ -1,3 +1,4 @@
+import { Toast } from "@base-ui/react/toast";
 import { isNil } from "lodash-es";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
@@ -8,11 +9,12 @@ import type { GeoPoint } from "../countries/countries";
 import { MapView } from "../countries/MapView";
 import type { MapViewport } from "../countries/mapViewport";
 import type { DistanceToCountry } from "../countries/worldGeography";
-import { getDistanceToCountry } from "../countries/worldGeography";
+import { getDistanceToCountry, isSmallCountry } from "../countries/worldGeography";
 import { Flag } from "../game/Flag";
 import type { RoundProps } from "../game/GamePage";
 import { RoundResult } from "../game/RoundResult";
-import { getLocationPoints, isGoodLocationGuess } from "./utils/locationScoreUtil";
+import { POINTS_PER_ROUND } from "../game/utils/scoreUtil";
+import { getLocationPoints, isGoodLocationGuess, isLocationHit } from "./utils/locationScoreUtil";
 
 type LocationGuess = DistanceToCountry & {
   point: GeoPoint;
@@ -23,6 +25,7 @@ type LocationRoundProps = RoundProps & {
   /** Kept by the game rather than the round, so the zoom carries over to the next country. */
   viewport?: MapViewport;
   onViewportChange?: Dispatch<SetStateAction<MapViewport>>;
+  homeViewport?: MapViewport;
 };
 
 export const LocationRound = ({
@@ -31,8 +34,10 @@ export const LocationRound = ({
   onNext,
   viewport,
   onViewportChange,
+  homeViewport,
 }: LocationRoundProps): React.JSX.Element => {
   const { language, messages } = useLanguage();
+  const toastManager = Toast.useToastManager();
   const texts = messages.locationGuesser;
   const [guess, setGuess] = useState<LocationGuess | null>(null);
   const [isSkipped, setIsSkipped] = useState(false);
@@ -41,9 +46,17 @@ export const LocationRound = ({
 
   const handleSelectPoint = (point: GeoPoint): void => {
     const distance = getDistanceToCountry(point, country);
+    // A click on the country itself needs no answer shown, so the game moves straight on.
+    if (isLocationHit(distance.distanceKm, isSmallCountry(country))) {
+      const points = POINTS_PER_ROUND;
+      onFinish(points);
+      toastManager.add({ title: texts.spotOn(countryName), description: messages.game.pointsEarned(points) });
+      onNext();
+      return;
+    }
     const points = getLocationPoints(distance.distanceKm);
-    setGuess({ ...distance, point, points });
     onFinish(points);
+    setGuess({ ...distance, point, points });
   };
 
   const handleSkip = (): void => {
@@ -54,9 +67,6 @@ export const LocationRound = ({
   const getResultMessage = (): string => {
     if (isNil(guess)) {
       return messages.game.skipped(countryName);
-    }
-    if (guess.distanceKm === 0) {
-      return texts.spotOn(countryName);
     }
     return texts.distance(
       countryName,
@@ -83,6 +93,7 @@ export const LocationRound = ({
         isZoomable
         viewport={viewport}
         onViewportChange={onViewportChange}
+        homeViewport={homeViewport}
       />
       {isOver ? (
         <RoundResult

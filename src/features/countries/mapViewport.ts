@@ -27,6 +27,23 @@ const clampViewport = (viewport: MapViewport): MapViewport => {
   };
 };
 
+/**
+ * The smallest view, at the map's shape, that holds the box from `topLeft` to `bottomRight` in the middle; moved back
+ * inside the map where the box is near its edge.
+ */
+export const getViewportAround = (topLeft: MapPoint, bottomRight: MapPoint): MapViewport => {
+  const boxWidth = bottomRight.x - topLeft.x;
+  const boxHeight = bottomRight.y - topLeft.y;
+  const width = Math.max(boxWidth, (boxHeight / MAP_HEIGHT) * MAP_WIDTH);
+  const height = (width / MAP_WIDTH) * MAP_HEIGHT;
+  return clampViewport({
+    x: topLeft.x - (width - boxWidth) / 2,
+    y: topLeft.y - (height - boxHeight) / 2,
+    width,
+    height,
+  });
+};
+
 /** Zooms in (factor above 1) or out, keeping `focus` at the same spot on screen. */
 export const zoomViewport = (viewport: MapViewport, factor: number, focus: MapPoint): MapViewport => {
   const width = viewport.width / factor;

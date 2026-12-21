@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { isNil } from "lodash-es";
+import { isEqual, isNil } from "lodash-es";
 import type { Dispatch, PointerEvent, ReactNode, SetStateAction } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
@@ -36,6 +36,8 @@ type WorldMapProps = {
   /** The part of the map in view, for keeping the zoom beyond this map's own life. The map keeps its own without it. */
   viewport?: MapViewport;
   onViewportChange?: Dispatch<SetStateAction<MapViewport>>;
+  /** Where the reset button goes back to: the whole map, unless the game starts somewhere else. */
+  homeViewport?: MapViewport;
 };
 
 type PointerGesture = {
@@ -74,6 +76,7 @@ export const WorldMap = ({
   onExpand,
   viewport: controlledViewport,
   onViewportChange,
+  homeViewport = FULL_VIEWPORT,
 }: WorldMapProps): React.JSX.Element => {
   const { messages } = useLanguage();
   const svgRef = useRef<SVGSVGElement>(null);
@@ -268,8 +271,8 @@ export const WorldMap = ({
             >
               <MinusIcon />
             </MapButton>
-            {zoom > 1 && (
-              <MapButton label={messages.game.resetZoom} onClick={() => setViewport(FULL_VIEWPORT)}>
+            {!isEqual(viewport, homeViewport) && (
+              <MapButton label={messages.game.resetZoom} onClick={() => setViewport(homeViewport)}>
                 <ResetIcon />
               </MapButton>
             )}

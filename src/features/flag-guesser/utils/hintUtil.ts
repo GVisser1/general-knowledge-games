@@ -1,15 +1,15 @@
 import { sumBy } from "lodash-es";
+import type { ContinentFilter } from "../../game/gameSettings";
 
 export type FlagHint = "continent" | "neighbours" | "firstLetter";
 
 /** From vague to telling, which is also the order they're offered in. */
 export const FLAG_HINTS: FlagHint[] = ["continent", "neighbours", "firstLetter"];
 
-/** The more a hint gives away, the more it costs. */
-export const HINT_COSTS: Record<FlagHint, number> = {
-  continent: 5,
-  neighbours: 10,
-  firstLetter: 15,
-};
+/** What the hints cost together; the costs depend on the difficulty, and the more a hint gives away, the more. */
+export const getHintsCost = (hints: FlagHint[], costs: Record<FlagHint, number>): number =>
+  sumBy(hints, (hint) => costs[hint]);
 
-export const getHintsCost = (hints: FlagHint[]): number => sumBy(hints, (hint) => HINT_COSTS[hint]);
+/** The continent is no hint when the player already chose to play one continent. */
+export const getAvailableHints = (continent: ContinentFilter): FlagHint[] =>
+  continent === "all" ? FLAG_HINTS : FLAG_HINTS.filter((hint) => hint !== "continent");

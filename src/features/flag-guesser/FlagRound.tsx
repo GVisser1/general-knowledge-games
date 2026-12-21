@@ -12,12 +12,19 @@ import { useGuesses } from "../game/useGuesses";
 import { getOutcomeMessage } from "../game/utils/outcomeUtil";
 import { HintPanel } from "./HintPanel";
 import { RevealableFlag } from "./RevealableFlag";
+import type { FlagRules } from "./utils/flagRules";
 import type { FlagHint } from "./utils/hintUtil";
 import type { FlagPoint } from "./utils/revealUtil";
-import { getFlagRoundPoints, getNextRevealCost, isFlagFullyRevealed, MAX_REVEALS } from "./utils/revealUtil";
+import { canRevealMore, getFlagRoundPoints, getNextRevealCost, isFlagFullyRevealed } from "./utils/revealUtil";
 import { WrongGuessDirection } from "./WrongGuessDirection";
 
-export const FlagRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.Element => {
+type FlagRoundProps = RoundProps & {
+  rules: FlagRules;
+  /** The hints on offer, which depend on the settings. */
+  hints: FlagHint[];
+};
+
+export const FlagRound = ({ country, onFinish, onNext, rules, hints }: FlagRoundProps): React.JSX.Element => {
   const { language, messages } = useLanguage();
   const texts = messages.flagGuesser;
   const [reveals, setReveals] = useState<FlagPoint[]>([]);
@@ -25,10 +32,10 @@ export const FlagRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.
   const guesses = useGuesses((code) => code === country.code);
   const countryOptions = useMemo(() => getCountryOptions(COUNTRIES, language), [language]);
   const countryName = country.names[language];
-  const points = getFlagRoundPoints(reveals.length, guesses.wrongGuesses.length, boughtHints);
+  const points = getFlagRoundPoints(rules, reveals.length, guesses.wrongGuesses.length, boughtHints);
 
   const handleReveal = (point: FlagPoint): void => {
-    if (!isFlagFullyRevealed(reveals.length)) {
+    if (canRevealMore(reveals.length, rules)) {
       setReveals([...reveals, point]);
     }
   };
@@ -65,14 +72,17 @@ export const FlagRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.
     if (isFlagFullyRevealed(reveals.length)) {
       return texts.fullyRevealed;
     }
-    return texts.nextRevealCost(getNextRevealCost(reveals.length), MAX_REVEALS - reveals.length);
+    if (!canRevealMore(reveals.length, rules)) {
+      return texts.noRevealsLeft;
+    }
+    return texts.nextRevealCost(getNextRevealCost(reveals.length, rules), rules.maxReveals - reveals.length);
   };
 
   return (
     <>
       {isNil(guesses.outcome) ? (
         <div className="flex flex-col items-center gap-2">
-          <RevealableFlag country={country} reveals={reveals} onReveal={handleReveal} />
+          <RevealableFlag country={country} rules={rules} reveals={reveals} onReveal={handleReveal} />
           {/* Kept the same height whatever it says, so the page below doesn't move while uncovering. */}
           <p className="min-h-10 text-center text-small text-muted sm:min-h-5">{getRevealStatus()}</p>
         </div>
@@ -81,7 +91,13 @@ export const FlagRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.
       )}
       {isNil(guesses.outcome) ? (
         <div className="flex flex-col gap-4">
-          <HintPanel country={country} boughtHints={boughtHints} onBuy={handleBuyHint} />
+          <HintPanel
+            country={country}
+            hints={hints}
+            costs={rules.hintCosts}
+            boughtHints={boughtHints}
+            onBuy={handleBuyHint}
+          />
           <GuessPanel
             label={texts.countryLabel}
             placeholder={texts.countryPlaceholder}

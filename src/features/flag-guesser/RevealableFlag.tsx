@@ -7,11 +7,20 @@ import { ExpandIcon } from "../../shared/icons";
 import type { Country } from "../countries/countries";
 import { getFlagUrl } from "../countries/countryUtil";
 import { FlagDialog } from "../game/FlagDialog";
+import type { FlagRules } from "./utils/flagRules";
 import type { FlagPoint } from "./utils/revealUtil";
-import { FLAG_HEIGHT, FLAG_WIDTH, getNextRevealCost, getRevealRadius, isFlagFullyRevealed } from "./utils/revealUtil";
+import {
+  canRevealMore,
+  FLAG_HEIGHT,
+  FLAG_WIDTH,
+  getNextRevealCost,
+  getRevealRadius,
+  isFlagFullyRevealed,
+} from "./utils/revealUtil";
 
 type RevealableFlagProps = {
   country: Country;
+  rules: FlagRules;
   /** Where the player clicked, one per reveal so far. */
   reveals: FlagPoint[];
   onReveal: (point: FlagPoint) => void;
@@ -20,15 +29,19 @@ type RevealableFlagProps = {
 /** Pressing the button with the keyboard gives no click position, so uncover a random spot instead. */
 const getRandomPoint = (): FlagPoint => ({ x: random(0, FLAG_WIDTH), y: random(0, FLAG_HEIGHT) });
 
-export const RevealableFlag = ({ country, reveals, onReveal }: RevealableFlagProps): React.JSX.Element => {
+export const RevealableFlag = ({ country, rules, reveals, onReveal }: RevealableFlagProps): React.JSX.Element => {
   const { messages } = useLanguage();
   const maskId = useId();
   const isFullyRevealed = isFlagFullyRevealed(reveals.length);
+  const canReveal = canRevealMore(reveals.length, rules);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>): void => {
     if (isFullyRevealed) {
       setIsExpanded(true);
+      return;
+    }
+    if (!canReveal) {
       return;
     }
     // `detail` counts mouse clicks; it's 0 when the keyboard pressed the button.
@@ -43,20 +56,28 @@ export const RevealableFlag = ({ country, reveals, onReveal }: RevealableFlagPro
     });
   };
 
+  const getLabel = (): string => {
+    if (isFullyRevealed) {
+      return messages.game.viewLarger;
+    }
+    if (!canReveal) {
+      return messages.flagGuesser.noRevealsLeft;
+    }
+    return messages.flagGuesser.revealButtonLabel(getNextRevealCost(reveals.length, rules));
+  };
+
   return (
     <>
       <button
         type="button"
         onClick={handleClick}
         // Not "Flag of …": that would give the answer away to anyone using a screen reader.
-        aria-label={
-          isFullyRevealed
-            ? messages.game.viewLarger
-            : messages.flagGuesser.revealButtonLabel(getNextRevealCost(reveals.length))
-        }
+        aria-label={getLabel()}
+        aria-disabled={!isFullyRevealed && !canReveal}
         className={clsx(
           "group relative aspect-4/3 w-full max-w-xl overflow-hidden rounded-lg border shadow-md",
-          isFullyRevealed ? "cursor-zoom-in" : "cursor-pointer",
+          isFullyRevealed && "cursor-zoom-in",
+          canReveal && "cursor-pointer",
         )}
       >
         <svg viewBox={`0 0 ${FLAG_WIDTH} ${FLAG_HEIGHT}`} aria-hidden className="block size-full">

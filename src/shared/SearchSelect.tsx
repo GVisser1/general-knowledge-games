@@ -1,5 +1,6 @@
 import { Combobox } from "@base-ui/react/combobox";
 import { isNil } from "lodash-es";
+import { useEffect, useRef } from "react";
 
 export type SearchSelectOption = {
   value: string;
@@ -36,6 +37,16 @@ export const SearchSelect = ({
   onSelect,
 }: SearchSelectProps): React.JSX.Element => {
   const { startsWith } = Combobox.useFilter({ locale });
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // The field replaces the previous question, so the player can keep typing without reaching for the mouse. It leaves
+  // focus alone when the player is using something else, like a game setting that just brought up a new question.
+  useEffect(() => {
+    const focusedElement = document.activeElement;
+    if (isNil(focusedElement) || focusedElement === document.body) {
+      inputRef.current?.focus();
+    }
+  }, []);
 
   const isMatch = (option: SearchSelectOption, query: string): boolean =>
     getWordStartIndexes(option.label).some((index) => startsWith(option.label.slice(index), query.trim()));
@@ -59,9 +70,8 @@ export const SearchSelect = ({
       <label className="flex flex-col gap-1">
         <span className="font-medium">{label}</span>
         <Combobox.Input
+          ref={inputRef}
           placeholder={placeholder}
-          // The field replaces the previous question, so the player can keep typing without reaching for the mouse.
-          autoFocus
           className="rounded-lg border bg-surface px-3 py-2 placeholder:text-muted"
         />
       </label>

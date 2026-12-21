@@ -13,12 +13,20 @@ export type ScoreBoard = {
   startOver: () => void;
 };
 
-/** An endless running total. The best total is kept on this device, per game. */
-export const useScoreBoard = (gameId: string): ScoreBoard => {
-  const storageKey = `best-score:${gameId}`;
+/** An endless running total. The best total is kept on this device under `storageKey`. */
+export const useScoreBoard = (storageKey: string): ScoreBoard => {
   const [score, setScore] = useState(0);
   const [roundCount, setRoundCount] = useState(0);
   const [bestScore, setBestScore] = useState(() => readBestScore(storageKey));
+  const [currentStorageKey, setCurrentStorageKey] = useState(storageKey);
+
+  // Another key means other settings, so another game: start over, with that game's best score.
+  if (storageKey !== currentStorageKey) {
+    setCurrentStorageKey(storageKey);
+    setScore(0);
+    setRoundCount(0);
+    setBestScore(readBestScore(storageKey));
+  }
 
   const addRoundPoints = (points: number): void => {
     const nextScore = score + points;

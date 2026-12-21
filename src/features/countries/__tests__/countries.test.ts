@@ -5,9 +5,7 @@ import { COUNTRIES } from "../countries";
 describe("COUNTRIES", () => {
   it("has a continent with a name in every language for each country", () => {
     for (const messages of Object.values(MESSAGES)) {
-      const countriesWithoutContinentName = COUNTRIES.filter(
-        (country) => !messages.flagGuesser.continents[country.continent],
-      );
+      const countriesWithoutContinentName = COUNTRIES.filter((country) => !messages.game.continents[country.continent]);
 
       expect(countriesWithoutContinentName).toEqual([]);
     }

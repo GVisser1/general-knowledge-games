@@ -8,7 +8,7 @@ describe("useScoreBoard", () => {
   });
 
   it("adds up the rounds", () => {
-    const { result } = renderHook(() => useScoreBoard("test"));
+    const { result } = renderHook(() => useScoreBoard("best-score:test"));
 
     act(() => result.current.addRoundPoints(80));
     act(() => result.current.addRoundPoints(0));
@@ -18,20 +18,20 @@ describe("useScoreBoard", () => {
   });
 
   it("keeps the best score when starting over, and between visits", () => {
-    const { result } = renderHook(() => useScoreBoard("test"));
+    const { result } = renderHook(() => useScoreBoard("best-score:test"));
     act(() => result.current.addRoundPoints(80));
     act(() => result.current.startOver());
     act(() => result.current.addRoundPoints(30));
 
     expect(result.current.score).toBe(30);
     expect(result.current.bestScore).toBe(80);
-    expect(renderHook(() => useScoreBoard("test")).result.current.bestScore).toBe(80);
+    expect(renderHook(() => useScoreBoard("best-score:test")).result.current.bestScore).toBe(80);
   });
 
   it("keeps each game's best score apart", () => {
-    const { result } = renderHook(() => useScoreBoard("test"));
+    const { result } = renderHook(() => useScoreBoard("best-score:test"));
     act(() => result.current.addRoundPoints(80));
 
-    expect(renderHook(() => useScoreBoard("other")).result.current.bestScore).toBe(0);
+    expect(renderHook(() => useScoreBoard("best-score:other")).result.current.bestScore).toBe(0);
   });
 });

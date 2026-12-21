@@ -1,5 +1,6 @@
 import type { Continent } from "../features/countries/countries";
 import type { CompassDirection } from "../features/countries/geoUtil";
+import type { FlagDifficulty } from "../features/flag-guesser/utils/flagRules";
 import type { FlagHint } from "../features/flag-guesser/utils/hintUtil";
 import type { Language } from "./language";
 
@@ -37,6 +38,13 @@ export type Messages = {
     zoomIn: string;
     zoomOut: string;
     resetZoom: string;
+    continents: Record<Continent, string>;
+    settingsLabel: string;
+    difficultyLabel: string;
+    difficulties: Record<FlagDifficulty, string>;
+    continentLabel: string;
+    allContinents: string;
+    noCountries: string;
   };
   flagGuesser: GameTexts & {
     countryLabel: string;
@@ -45,12 +53,13 @@ export type Messages = {
     nextRevealCost: (cost: number, revealsLeft: number) => string;
     revealButtonLabel: (cost: number) => string;
     fullyRevealed: string;
+    noRevealsLeft: string;
     hiddenFlagAlt: string;
     hintsLabel: string;
     hintNames: Record<FlagHint, string>;
     buyHint: (hint: string, cost: number) => string;
     noNeighbours: string;
-    continents: Record<Continent, string>;
+    moreNeighbours: (names: string, count: number) => string;
     /** Where the answer lies from a wrong guess; the direction is one of `directions`. */
     answerDirection: (distanceKm: string, direction: string) => string;
     directions: Record<CompassDirection, string>;
@@ -97,6 +106,20 @@ export const MESSAGES: Record<Language, Messages> = {
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
       resetZoom: "Show the whole world",
+      continents: {
+        africa: "Africa",
+        asia: "Asia",
+        europe: "Europe",
+        northAmerica: "North America",
+        southAmerica: "South America",
+        oceania: "Oceania",
+      },
+      settingsLabel: "Settings",
+      difficultyLabel: "Difficulty",
+      difficulties: { easy: "Easy", normal: "Normal", hard: "Hard" },
+      continentLabel: "Continent",
+      allContinents: "Whole world",
+      noCountries: "No countries for this choice.",
     },
     flagGuesser: {
       title: "Flag guesser",
@@ -110,19 +133,13 @@ export const MESSAGES: Record<Language, Messages> = {
       revealButtonLabel: (cost) =>
         cost === 0 ? "Uncover part of the flag, free" : `Uncover more of the flag, ${cost} points`,
       fullyRevealed: "The whole flag is uncovered.",
+      noRevealsLeft: "No more reveals on this difficulty.",
       hiddenFlagAlt: "The flag to guess",
       hintsLabel: "Hints",
       hintNames: { continent: "Continent", neighbours: "Neighbours", firstLetter: "First letter" },
       buyHint: (hint, cost) => `${hint} · ${cost} points`,
       noNeighbours: "None, it has no land borders",
-      continents: {
-        africa: "Africa",
-        asia: "Asia",
-        europe: "Europe",
-        northAmerica: "North America",
-        southAmerica: "South America",
-        oceania: "Oceania",
-      },
+      moreNeighbours: (names, count) => `${names} and ${count} more`,
       answerDirection: (distanceKm, direction) => `The answer is ${distanceKm} km to the ${direction}`,
       directions: {
         north: "north",
@@ -181,6 +198,20 @@ export const MESSAGES: Record<Language, Messages> = {
       zoomIn: "Inzoomen",
       zoomOut: "Uitzoomen",
       resetZoom: "Toon de hele wereld",
+      continents: {
+        africa: "Afrika",
+        asia: "Azië",
+        europe: "Europa",
+        northAmerica: "Noord-Amerika",
+        southAmerica: "Zuid-Amerika",
+        oceania: "Oceanië",
+      },
+      settingsLabel: "Instellingen",
+      difficultyLabel: "Moeilijkheid",
+      difficulties: { easy: "Makkelijk", normal: "Normaal", hard: "Moeilijk" },
+      continentLabel: "Werelddeel",
+      allContinents: "Hele wereld",
+      noCountries: "Geen landen voor deze keuze.",
     },
     flagGuesser: {
       title: "Vlaggen raden",
@@ -194,19 +225,13 @@ export const MESSAGES: Record<Language, Messages> = {
       revealButtonLabel: (cost) =>
         cost === 0 ? "Onthul een deel van de vlag, gratis" : `Onthul meer van de vlag, ${cost} punten`,
       fullyRevealed: "De hele vlag is onthuld.",
+      noRevealsLeft: "Op deze moeilijkheid kun je niet meer onthullen.",
       hiddenFlagAlt: "De vlag om te raden",
       hintsLabel: "Hints",
       hintNames: { continent: "Werelddeel", neighbours: "Buurlanden", firstLetter: "Eerste letter" },
       buyHint: (hint, cost) => `${hint} · ${cost} punten`,
       noNeighbours: "Geen, het heeft geen landgrenzen",
-      continents: {
-        africa: "Afrika",
-        asia: "Azië",
-        europe: "Europa",
-        northAmerica: "Noord-Amerika",
-        southAmerica: "Zuid-Amerika",
-        oceania: "Oceanië",
-      },
+      moreNeighbours: (names, count) => `${names} en nog ${count}`,
       answerDirection: (distanceKm, direction) => `Het antwoord ligt ${distanceKm} km naar het ${direction}`,
       directions: {
         north: "noorden",

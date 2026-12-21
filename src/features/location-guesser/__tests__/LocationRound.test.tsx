@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { renderWithLanguage } from "../../../test/renderWithLanguage";
 import { COUNTRIES } from "../../countries/countries";
-import { MAP_HEIGHT, MAP_WIDTH, projectPoint } from "../../countries/worldGeography";
+import { MAP_HEIGHT, MAP_WIDTH, WORLD_MAP } from "../../countries/worldGeography";
 import { LocationRound } from "../LocationRound";
 
 const BRAZIL = COUNTRIES.find((country) => country.code === "br");
@@ -38,7 +38,7 @@ describe("LocationRound", () => {
     const map = screen.getByRole("img", { name: "World map, click where the country is" });
     // jsdom lays nothing out, so the map is given its own size, making screen and map coordinates the same.
     vi.spyOn(map, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, MAP_WIDTH, MAP_HEIGHT));
-    const brasilia = projectPoint({ latitude: -15.8, longitude: -47.9 });
+    const brasilia = WORLD_MAP.project({ latitude: -15.8, longitude: -47.9 });
 
     await userEvent.pointer({
       keys: "[MouseLeft]",

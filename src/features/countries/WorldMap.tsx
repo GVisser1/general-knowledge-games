@@ -7,7 +7,8 @@ import { ExpandIcon, MinusIcon, PlusIcon, ResetIcon } from "../../shared/icons";
 import type { Country, GeoPoint } from "./countries";
 import type { MapViewport } from "./mapViewport";
 import { FULL_VIEWPORT, getZoom, panViewport, toMapPoint, zoomViewport, zoomViewportAtCenter } from "./mapViewport";
-import { getRoutePath, isSmallCountry, MAP_SHAPES, projectPoint, unprojectPoint } from "./worldGeography";
+import type { MapProjection } from "./worldGeography";
+import { isSmallCountry, WORLD_MAP } from "./worldGeography";
 
 const MARKER_RADIUS = 14;
 const MARKER_DOT_RADIUS = 3;
@@ -38,6 +39,8 @@ type WorldMapProps = {
   onViewportChange?: Dispatch<SetStateAction<MapViewport>>;
   /** Where the reset button goes back to: the whole map, unless the game starts somewhere else. */
   homeViewport?: MapViewport;
+  /** Which longitude is in the middle of the map; Europe and Africa by default. */
+  projection?: MapProjection;
 };
 
 type PointerGesture = {
@@ -77,6 +80,7 @@ export const WorldMap = ({
   viewport: controlledViewport,
   onViewportChange,
   homeViewport = FULL_VIEWPORT,
+  projection = WORLD_MAP,
 }: WorldMapProps): React.JSX.Element => {
   const { messages } = useLanguage();
   const svgRef = useRef<SVGSVGElement>(null);
@@ -175,7 +179,7 @@ export const WorldMap = ({
       }
       return;
     }
-    const point = unprojectPoint(
+    const point = projection.unproject(
       toMapPoint(viewport, event.currentTarget.getBoundingClientRect(), event.clientX, event.clientY),
     );
     if (point) {
@@ -191,7 +195,7 @@ export const WorldMap = ({
   const land = useMemo(
     () => (
       <g className="fill-map-land stroke-map-water stroke-[0.5]">
-        {MAP_SHAPES.map((shape) => (
+        {projection.shapes.map((shape) => (
           <path
             key={shape.key}
             d={shape.path}
@@ -201,12 +205,14 @@ export const WorldMap = ({
         ))}
       </g>
     ),
-    [highlightedId],
+    [highlightedId, projection],
   );
 
   const marker =
-    highlightedCountry && isSmallCountry(highlightedCountry) ? projectPoint(highlightedCountry.location) : undefined;
-  const guessPoint = guess ? projectPoint(guess.point) : undefined;
+    highlightedCountry && isSmallCountry(highlightedCountry)
+      ? projection.project(highlightedCountry.location)
+      : undefined;
+  const guessPoint = guess ? projection.project(guess.point) : undefined;
 
   return (
     <div className="relative">
@@ -242,7 +248,7 @@ export const WorldMap = ({
         {guess && guessPoint && (
           <g className="fill-foreground stroke-foreground">
             <path
-              d={getRoutePath(guess.point, guess.nearestPoint)}
+              d={projection.getRoutePath(guess.point, guess.nearestPoint)}
               vectorEffect="non-scaling-stroke"
               className="fill-none stroke-2 [stroke-dasharray:6_4]"
             />

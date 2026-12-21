@@ -8,7 +8,7 @@ import { Heading } from "../../shared/Heading";
 import type { GeoPoint } from "../countries/countries";
 import { MapView } from "../countries/MapView";
 import type { MapViewport } from "../countries/mapViewport";
-import type { DistanceToCountry } from "../countries/worldGeography";
+import type { DistanceToCountry, MapProjection } from "../countries/worldGeography";
 import { getDistanceToCountry, isSmallCountry } from "../countries/worldGeography";
 import { Flag } from "../game/Flag";
 import type { RoundProps } from "../game/GamePage";
@@ -26,6 +26,7 @@ type LocationRoundProps = RoundProps & {
   viewport?: MapViewport;
   onViewportChange?: Dispatch<SetStateAction<MapViewport>>;
   homeViewport?: MapViewport;
+  projection?: MapProjection;
 };
 
 export const LocationRound = ({
@@ -35,6 +36,7 @@ export const LocationRound = ({
   viewport,
   onViewportChange,
   homeViewport,
+  projection,
 }: LocationRoundProps): React.JSX.Element => {
   const { language, messages } = useLanguage();
   const toastManager = Toast.useToastManager();
@@ -94,6 +96,7 @@ export const LocationRound = ({
         viewport={viewport}
         onViewportChange={onViewportChange}
         homeViewport={homeViewport}
+        projection={projection}
       />
       {isOver ? (
         <RoundResult

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Country } from "../countries";
 import { COUNTRIES } from "../countries";
-import { getDistanceToCountry, isSmallCountry, projectPoint, unprojectPoint } from "../worldGeography";
+import { getDistanceToCountry, isSmallCountry, PACIFIC_MAP, WORLD_MAP } from "../worldGeography";
 
 const findCountry = (code: string): Country => {
   const country = COUNTRIES.find((candidate) => candidate.code === code);
@@ -56,8 +56,17 @@ describe("worldGeography", () => {
 
   it("converts between the globe and the map", () => {
     const amsterdam = { latitude: 52.4, longitude: 4.9 };
-    const mapPoint = projectPoint(amsterdam);
+    const mapPoint = WORLD_MAP.project(amsterdam);
 
-    expect(mapPoint && unprojectPoint(mapPoint)?.latitude).toBeCloseTo(amsterdam.latitude);
+    expect(mapPoint && WORLD_MAP.unproject(mapPoint)?.latitude).toBeCloseTo(amsterdam.latitude);
+  });
+
+  it("puts Samoa next to Fiji on the Pacific map, and far from it on the usual one", () => {
+    const fiji = { latitude: -18, longitude: 175 };
+    const samoa = { latitude: -13.6, longitude: -172.3 };
+    const gap = (map: typeof WORLD_MAP): number => Math.abs((map.project(fiji)?.x ?? 0) - (map.project(samoa)?.x ?? 0));
+
+    expect(gap(PACIFIC_MAP)).toBeLessThan(50);
+    expect(gap(WORLD_MAP)).toBeGreaterThan(900);
   });
 });

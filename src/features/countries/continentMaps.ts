@@ -3,8 +3,8 @@ import type { ContinentFilter } from "../game/gameSettings";
 import type { Continent, GeoPoint } from "./countries";
 import type { MapViewport } from "./mapViewport";
 import { FULL_VIEWPORT, getViewportAround } from "./mapViewport";
-import type { MapPoint } from "./worldGeography";
-import { projectPoint } from "./worldGeography";
+import type { MapPoint, MapProjection } from "./worldGeography";
+import { PACIFIC_MAP, WORLD_MAP } from "./worldGeography";
 
 type GeoBox = {
   west: number;
@@ -14,8 +14,8 @@ type GeoBox = {
 };
 
 /**
- * Drawn by hand rather than from the countries' shapes, which reach far: Russia, in Europe, goes on to Alaska. Samoa
- * and Tonga, past the date line, are on the other side of the map from the rest of Oceania, so they're left out.
+ * Drawn by hand rather than from the countries' shapes, which reach far: Russia, in Europe, goes on to Alaska.
+ * Oceania's goes past the date line, to Samoa and Tonga, so its east is beyond 180.
  */
 const CONTINENT_BOXES: Record<Continent, GeoBox> = {
   africa: { west: -26, south: -36, east: 60, north: 38 },
@@ -23,7 +23,7 @@ const CONTINENT_BOXES: Record<Continent, GeoBox> = {
   europe: { west: -25, south: 34, east: 60, north: 71 },
   northAmerica: { west: -170, south: 6, east: -52, north: 72 },
   southAmerica: { west: -82, south: -56, east: -34, north: 13 },
-  oceania: { west: 110, south: -48, east: 180, north: 12 },
+  oceania: { west: 110, south: -48, east: 190, north: 12 },
 };
 
 /** Points along each edge, as the projection curves the box's sides. */
@@ -41,21 +41,35 @@ const getBoxOutline = ({ west, south, east, north }: GeoBox): GeoPoint[] =>
     ];
   });
 
+const FULL_TURN = 360;
+
 export const isInContinentBox = (point: GeoPoint, continent: Continent): boolean => {
   const { west, south, east, north } = CONTINENT_BOXES[continent];
-  return point.longitude >= west && point.longitude <= east && point.latitude >= south && point.latitude <= north;
+  // West of the date line, a box that crosses it counts on from 180 rather than from -180.
+  const longitude = east > FULL_TURN / 2 && point.longitude < 0 ? point.longitude + FULL_TURN : point.longitude;
+  return longitude >= west && longitude <= east && point.latitude >= south && point.latitude <= north;
 };
 
-/** The part of the map that shows the continent, or the whole map for the whole world. */
-export const getContinentViewport = (continent: ContinentFilter): MapViewport => {
+export type ContinentMap = {
+  projection: MapProjection;
+  /** Where the map starts, and where its reset button goes back to. */
+  viewport: MapViewport;
+};
+
+/** The map that shows the continent best: Oceania's has the Pacific in the middle. The whole map for the whole world. */
+export const getContinentMap = (continent: ContinentFilter): ContinentMap => {
   if (continent === "all") {
-    return FULL_VIEWPORT;
+    return { projection: WORLD_MAP, viewport: FULL_VIEWPORT };
   }
+  const projection = continent === "oceania" ? PACIFIC_MAP : WORLD_MAP;
   const points = getBoxOutline(CONTINENT_BOXES[continent])
-    .map(projectPoint)
+    .map(projection.project)
     .filter((point): point is MapPoint => point !== undefined);
-  return getViewportAround(
-    { x: minBy(points, "x")?.x ?? 0, y: minBy(points, "y")?.y ?? 0 },
-    { x: maxBy(points, "x")?.x ?? 0, y: maxBy(points, "y")?.y ?? 0 },
-  );
+  return {
+    projection,
+    viewport: getViewportAround(
+      { x: minBy(points, "x")?.x ?? 0, y: minBy(points, "y")?.y ?? 0 },
+      { x: maxBy(points, "x")?.x ?? 0, y: maxBy(points, "y")?.y ?? 0 },
+    ),
+  };
 };

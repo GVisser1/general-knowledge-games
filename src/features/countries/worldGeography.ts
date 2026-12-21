@@ -109,41 +109,65 @@ const shapes: FeatureCollection<Geometry> = {
   ),
 };
 
-const projection = geoNaturalEarth1().fitWidth(MAP_WIDTH, shapes);
-const pathGenerator = geoPath(projection).digits(COORDINATE_DIGITS);
+const baseProjection = geoNaturalEarth1().fitWidth(MAP_WIDTH, shapes);
+const basePathGenerator = geoPath(baseProjection).digits(COORDINATE_DIGITS);
 
-export const MAP_HEIGHT = Math.ceil(pathGenerator.bounds(shapes)[1][1]);
-
-export const MAP_SHAPES: MapShape[] = shapes.features.map((shape, index) => ({
-  id: isNil(shape.id) ? undefined : String(shape.id),
-  key: `${shape.id ?? "no-code"}-${index}`,
-  path: pathGenerator(shape) ?? "",
-}));
+export const MAP_HEIGHT = Math.ceil(basePathGenerator.bounds(shapes)[1][1]);
 
 const toGeoPoint = ([longitude, latitude]: Position): GeoPoint => ({ latitude, longitude });
+
+/** The world drawn with one longitude in the middle, and the way between places on the globe and on that map. */
+export type MapProjection = {
+  shapes: MapShape[];
+  project: (point: GeoPoint) => MapPoint | undefined;
+  unproject: (point: MapPoint) => GeoPoint | undefined;
+  /** The shortest route between two points over the globe, which looks curved on the map. */
+  getRoutePath: (from: GeoPoint, to: GeoPoint) => string;
+};
+
+/** Turning the globe only moves land sideways, so every centre fits the same map size as the usual one. */
+const createMapProjection = (centreLongitude: number): MapProjection => {
+  const projection = geoNaturalEarth1()
+    .scale(baseProjection.scale())
+    .translate(baseProjection.translate())
+    .rotate([-centreLongitude, 0]);
+  const pathGenerator = geoPath(projection).digits(COORDINATE_DIGITS);
+  return {
+    shapes: shapes.features.map((shape, index) => ({
+      id: isNil(shape.id) ? undefined : String(shape.id),
+      key: `${shape.id ?? "no-code"}-${index}`,
+      path: pathGenerator(shape) ?? "",
+    })),
+    project: (point: GeoPoint): MapPoint | undefined => {
+      const projected = projection(toPosition(point));
+      return projected ? { x: projected[0], y: projected[1] } : undefined;
+    },
+    unproject: (point: MapPoint): GeoPoint | undefined => {
+      const position = projection.invert?.([point.x, point.y]);
+      return position ? toGeoPoint(position) : undefined;
+    },
+    getRoutePath: (from: GeoPoint, to: GeoPoint): string =>
+      pathGenerator({ type: "LineString", coordinates: [toPosition(from), toPosition(to)] }) ?? "",
+  };
+};
+
+/**
+ * With the Pacific in the middle, Oceania's islands on both sides of the date line sit together. The edge falls in
+ * the Atlantic, west of Iceland.
+ */
+const PACIFIC_CENTRE_LONGITUDE = 150;
+
+export const WORLD_MAP = createMapProjection(0);
+export const PACIFIC_MAP = createMapProjection(PACIFIC_CENTRE_LONGITUDE);
 
 const findShape = (country: Country): FeatureCollection<Geometry>["features"][number] | undefined =>
   shapes.features.find((shape) => shape.id === country.numericCode);
 
-export const projectPoint = (point: GeoPoint): MapPoint | undefined => {
-  const projected = projection(toPosition(point));
-  return projected ? { x: projected[0], y: projected[1] } : undefined;
-};
-
-export const unprojectPoint = (point: MapPoint): GeoPoint | undefined => {
-  const position = projection.invert?.([point.x, point.y]);
-  return position ? toGeoPoint(position) : undefined;
-};
-
 /** True for countries too small to see on the map, or missing from it, which get a circle around them instead. */
 export const isSmallCountry = (country: Country): boolean => {
   const shape = findShape(country);
-  return !shape || pathGenerator.area(shape) < SMALL_COUNTRY_AREA;
+  return !shape || basePathGenerator.area(shape) < SMALL_COUNTRY_AREA;
 };
-
-/** The shortest route between two points over the globe, which looks curved on the map. */
-export const getRoutePath = (from: GeoPoint, to: GeoPoint): string =>
-  pathGenerator({ type: "LineString", coordinates: [toPosition(from), toPosition(to)] }) ?? "";
 
 const getOutlinePositions = (geometry: Geometry): Position[] => toPolygons(geometry).flat(2);
 

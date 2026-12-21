@@ -22,7 +22,7 @@ are part of the address, so a link shares them, and each combination keeps its o
   points per wrong one.
 - **Location guesser** (`/locations`): see the country's name and flag, and click where it is on the world map. A click
   on the country scores 100 and moves straight on to the next one; otherwise the score drops the further away you click
-  from its nearest border, and the map shows where the country is. With a continent chosen, the map starts on it.
+  from its nearest border, and the map shows where the country is. With a continent chosen, the map starts on it; for Oceania, the map has the Pacific in the middle.
 
 ## Languages
 

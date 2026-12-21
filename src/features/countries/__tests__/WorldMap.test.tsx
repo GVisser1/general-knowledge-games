@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { renderWithLanguage } from "../../../test/renderWithLanguage";
 import { COUNTRIES } from "../countries";
-import { isSmallCountry, MAP_SHAPES } from "../worldGeography";
+import { isSmallCountry, WORLD_MAP } from "../worldGeography";
 import { WorldMap } from "../WorldMap";
 
 const findCountry = (code: string): (typeof COUNTRIES)[number] => {
@@ -16,7 +16,7 @@ const findCountry = (code: string): (typeof COUNTRIES)[number] => {
 
 describe("WorldMap", () => {
   it("can show every country, as a shape or a circle", () => {
-    const shapeIds = new Set(MAP_SHAPES.map((shape) => shape.id));
+    const shapeIds = new Set(WORLD_MAP.shapes.map((shape) => shape.id));
     const countriesNotOnMap = COUNTRIES.filter(
       (country) => !shapeIds.has(country.numericCode) && !isSmallCountry(country),
     );

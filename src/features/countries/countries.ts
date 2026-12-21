@@ -6,6 +6,8 @@ export type GeoPoint = {
   longitude: number;
 };
 
+export type Continent = "africa" | "asia" | "europe" | "northAmerica" | "southAmerica" | "oceania";
+
 export type Country = {
   /** ISO 3166-1 alpha-2 code in lower case, which is also the flag's file name. */
   code: string;
@@ -16,7 +18,11 @@ export type Country = {
   capitals: Translated[];
   /** A point roughly in the middle of the country. */
   location: GeoPoint;
+  continent: Continent;
+  /** Codes of the countries it shares a land border with; empty for islands. */
+  neighbours: string[];
 };
 
 /** The UN member states. Regenerate with `pnpm generate:countries`. */
-export const COUNTRIES: Country[] = countryData;
+// JSON imports type the continent as any string; the script only writes the ones in `Continent`.
+export const COUNTRIES = countryData as Country[];

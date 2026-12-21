@@ -12,6 +12,8 @@ const NETHERLANDS: Country = {
   location: { latitude: 52.5, longitude: 5.75 },
   names: { en: "Netherlands", nl: "Nederland" },
   capitals: [{ en: "Amsterdam", nl: "Amsterdam" }],
+  continent: "europe",
+  neighbours: ["be", "de"],
 };
 
 describe("FlagRound", () => {
@@ -45,5 +47,21 @@ describe("FlagRound", () => {
     expect(screen.getByRole("dialog")).toBeDefined();
     expect(screen.getByRole("img", { name: "The flag to guess" })).toBeDefined();
     expect(screen.queryByText(/Netherlands/)).toBeNull();
+  });
+
+  it("sells hints and says where the answer lies from a wrong guess", async () => {
+    renderWithLanguage(<FlagRound country={NETHERLANDS} onFinish={vi.fn()} onNext={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Continent · 5 points" }));
+    await userEvent.click(screen.getByRole("button", { name: "First letter · 15 points" }));
+    expect(screen.getByText("Europe")).toBeDefined();
+    expect(screen.getByText("N")).toBeDefined();
+    expect(screen.getByText(/worth 80 points/)).toBeDefined();
+
+    await userEvent.type(screen.getByRole("combobox", { name: "Country" }), "Belgium");
+    await userEvent.keyboard("{Enter}");
+
+    expect(screen.getByText(/^The answer is \d+ km to the north-east$/)).toBeDefined();
+    expect(screen.getByText(/worth 60 points/)).toBeDefined();
   });
 });

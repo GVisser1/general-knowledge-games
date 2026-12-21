@@ -1,3 +1,6 @@
+import type { Continent } from "../features/countries/countries";
+import type { CompassDirection } from "../features/countries/geoUtil";
+import type { FlagHint } from "../features/flag-guesser/utils/hintUtil";
 import type { Language } from "./language";
 
 type GameTexts = {
@@ -43,6 +46,14 @@ export type Messages = {
     revealButtonLabel: (cost: number) => string;
     fullyRevealed: string;
     hiddenFlagAlt: string;
+    hintsLabel: string;
+    hintNames: Record<FlagHint, string>;
+    buyHint: (hint: string, cost: number) => string;
+    noNeighbours: string;
+    continents: Record<Continent, string>;
+    /** Where the answer lies from a wrong guess; the direction is one of `directions`. */
+    answerDirection: (distanceKm: string, direction: string) => string;
+    directions: Record<CompassDirection, string>;
   };
   capitalGuesser: GameTexts & {
     capitalLabel: (country: string) => string;
@@ -100,6 +111,29 @@ export const MESSAGES: Record<Language, Messages> = {
         cost === 0 ? "Uncover part of the flag, free" : `Uncover more of the flag, ${cost} points`,
       fullyRevealed: "The whole flag is uncovered.",
       hiddenFlagAlt: "The flag to guess",
+      hintsLabel: "Hints",
+      hintNames: { continent: "Continent", neighbours: "Neighbours", firstLetter: "First letter" },
+      buyHint: (hint, cost) => `${hint} · ${cost} points`,
+      noNeighbours: "None, it has no land borders",
+      continents: {
+        africa: "Africa",
+        asia: "Asia",
+        europe: "Europe",
+        northAmerica: "North America",
+        southAmerica: "South America",
+        oceania: "Oceania",
+      },
+      answerDirection: (distanceKm, direction) => `The answer is ${distanceKm} km to the ${direction}`,
+      directions: {
+        north: "north",
+        northEast: "north-east",
+        east: "east",
+        southEast: "south-east",
+        south: "south",
+        southWest: "south-west",
+        west: "west",
+        northWest: "north-west",
+      },
     },
     capitalGuesser: {
       title: "Capital guesser",
@@ -161,6 +195,29 @@ export const MESSAGES: Record<Language, Messages> = {
         cost === 0 ? "Onthul een deel van de vlag, gratis" : `Onthul meer van de vlag, ${cost} punten`,
       fullyRevealed: "De hele vlag is onthuld.",
       hiddenFlagAlt: "De vlag om te raden",
+      hintsLabel: "Hints",
+      hintNames: { continent: "Werelddeel", neighbours: "Buurlanden", firstLetter: "Eerste letter" },
+      buyHint: (hint, cost) => `${hint} · ${cost} punten`,
+      noNeighbours: "Geen, het heeft geen landgrenzen",
+      continents: {
+        africa: "Afrika",
+        asia: "Azië",
+        europe: "Europa",
+        northAmerica: "Noord-Amerika",
+        southAmerica: "Zuid-Amerika",
+        oceania: "Oceanië",
+      },
+      answerDirection: (distanceKm, direction) => `Het antwoord ligt ${distanceKm} km naar het ${direction}`,
+      directions: {
+        north: "noorden",
+        northEast: "noordoosten",
+        east: "oosten",
+        southEast: "zuidoosten",
+        south: "zuiden",
+        southWest: "zuidwesten",
+        west: "westen",
+        northWest: "noordwesten",
+      },
     },
     capitalGuesser: {
       title: "Hoofdsteden raden",

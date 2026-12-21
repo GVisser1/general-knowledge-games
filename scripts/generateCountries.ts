@@ -8,6 +8,18 @@ const OUTPUT_PATH = new URL("../src/features/countries/countries.json", import.m
 // The package is CommonJS, which Node only hands a default export through `require`.
 const countries: Countries = createRequire(import.meta.url)("world-countries");
 
+/** world-countries puts all of the Americas in one region; players think of North and South America. */
+const getContinent = (region: string, subregion: string): string => {
+  if (region === "Americas") {
+    return subregion === "South America" ? "southAmerica" : "northAmerica";
+  }
+  return region.toLowerCase();
+};
+
+const memberCodes = new Map(
+  countries.filter((country) => country.unMember).map((country) => [country.cca3, country.cca2.toLowerCase()]),
+);
+
 // world-countries is 1.4 MB with currencies, borders and 20+ languages; the games only need these fields.
 const quizCountries = countries
   .filter((country) => country.unMember)
@@ -25,6 +37,9 @@ const quizCountries = countries
         nl: country.translations.nld?.common ?? country.name.common,
       },
       capitals: country.capital.map((capital) => ({ en: capital, nl: DUTCH_CAPITAL_NAMES[capital] ?? capital })),
+      continent: getContinent(country.region, country.subregion),
+      // Only neighbours that are in the game, as codes like the country's own.
+      neighbours: country.borders.flatMap((border) => memberCodes.get(border) ?? []),
     };
   })
   .sort((first, second) => first.names.en.localeCompare(second.names.en));

@@ -17,6 +17,8 @@ const NETHERLANDS: Country = {
   location: { latitude: 52.5, longitude: 5.75 },
   names: { en: "Netherlands", nl: "Nederland" },
   capitals: [{ en: "Amsterdam", nl: "Amsterdam" }],
+  continent: "europe",
+  neighbours: ["be", "de"],
 };
 const SOUTH_AFRICA: Country = {
   code: "za",
@@ -28,6 +30,8 @@ const SOUTH_AFRICA: Country = {
     { en: "Bloemfontein", nl: "Bloemfontein" },
     { en: "Cape Town", nl: "Kaapstad" },
   ],
+  continent: "africa",
+  neighbours: ["bw", "ls", "mz", "na", "sz", "zw"],
 };
 const AUSTRIA: Country = {
   code: "at",
@@ -35,6 +39,8 @@ const AUSTRIA: Country = {
   location: { latitude: 47.33, longitude: 13.33 },
   names: { en: "Austria", nl: "Oostenrijk" },
   capitals: [{ en: "Vienna", nl: "Wenen" }],
+  continent: "europe",
+  neighbours: ["de", "cz", "sk", "hu", "si", "it", "ch", "li"],
 };
 
 describe("countryUtil", () => {

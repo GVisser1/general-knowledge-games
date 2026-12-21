@@ -15,7 +15,9 @@
         "en": "Kabul",
         "nl": "Kaboel"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["ir", "pk", "tm", "uz", "tj", "cn"]
   },
   {
     "code": "al",
@@ -33,7 +35,9 @@
         "en": "Tirana",
         "nl": "Tirana"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["me", "gr", "mk"]
   },
   {
     "code": "dz",
@@ -51,7 +55,9 @@
         "en": "Algiers",
         "nl": "Algiers"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["tn", "ly", "ne", "mr", "ml", "ma"]
   },
   {
     "code": "ad",
@@ -69,7 +75,9 @@
         "en": "Andorra la Vella",
         "nl": "Andorra la Vella"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["fr", "es"]
   },
   {
     "code": "ao",
@@ -87,7 +95,9 @@
         "en": "Luanda",
         "nl": "Luanda"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cg", "cd", "zm", "na"]
   },
   {
     "code": "ag",
@@ -105,7 +115,9 @@
         "en": "Saint John's",
         "nl": "Saint John's"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "ar",
@@ -123,7 +135,9 @@
         "en": "Buenos Aires",
         "nl": "Buenos Aires"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["bo", "br", "cl", "py", "uy"]
   },
   {
     "code": "am",
@@ -141,7 +155,9 @@
         "en": "Yerevan",
         "nl": "Jerevan"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["az", "ge", "ir", "tr"]
   },
   {
     "code": "au",
@@ -159,7 +175,9 @@
         "en": "Canberra",
         "nl": "Canberra"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "at",
@@ -177,7 +195,9 @@
         "en": "Vienna",
         "nl": "Wenen"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["cz", "de", "hu", "it", "li", "sk", "si", "ch"]
   },
   {
     "code": "az",
@@ -195,7 +215,9 @@
         "en": "Baku",
         "nl": "Bakoe"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["am", "ge", "ir", "ru", "tr"]
   },
   {
     "code": "bs",
@@ -213,7 +235,9 @@
         "en": "Nassau",
         "nl": "Nassau"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "bh",
@@ -231,7 +255,9 @@
         "en": "Manama",
         "nl": "Manama"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": []
   },
   {
     "code": "bd",
@@ -249,7 +275,9 @@
         "en": "Dhaka",
         "nl": "Dhaka"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["mm", "in"]
   },
   {
     "code": "bb",
@@ -267,7 +295,9 @@
         "en": "Bridgetown",
         "nl": "Bridgetown"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "by",
@@ -285,7 +315,9 @@
         "en": "Minsk",
         "nl": "Minsk"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["lv", "lt", "pl", "ru", "ua"]
   },
   {
     "code": "be",
@@ -303,7 +335,9 @@
         "en": "Brussels",
         "nl": "Brussel"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["fr", "de", "lu", "nl"]
   },
   {
     "code": "bz",
@@ -321,7 +355,9 @@
         "en": "Belmopan",
         "nl": "Belmopan"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["gt", "mx"]
   },
   {
     "code": "bj",
@@ -339,7 +375,9 @@
         "en": "Porto-Novo",
         "nl": "Porto-Novo"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bf", "ne", "ng", "tg"]
   },
   {
     "code": "bt",
@@ -357,7 +395,9 @@
         "en": "Thimphu",
         "nl": "Thimphu"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["cn", "in"]
   },
   {
     "code": "bo",
@@ -375,7 +415,9 @@
         "en": "Sucre",
         "nl": "Sucre"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["ar", "br", "cl", "py", "pe"]
   },
   {
     "code": "ba",
@@ -393,7 +435,9 @@
         "en": "Sarajevo",
         "nl": "Sarajevo"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["hr", "me", "rs"]
   },
   {
     "code": "bw",
@@ -411,7 +455,9 @@
         "en": "Gaborone",
         "nl": "Gaborone"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["na", "za", "zm", "zw"]
   },
   {
     "code": "br",
@@ -429,7 +475,9 @@
         "en": "Brasília",
         "nl": "Brasilia"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["ar", "bo", "co", "gy", "py", "pe", "sr", "uy", "ve"]
   },
   {
     "code": "bn",
@@ -447,7 +495,9 @@
         "en": "Bandar Seri Begawan",
         "nl": "Bandar Seri Begawan"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["my"]
   },
   {
     "code": "bg",
@@ -465,7 +515,9 @@
         "en": "Sofia",
         "nl": "Sofia"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["gr", "mk", "ro", "rs", "tr"]
   },
   {
     "code": "bf",
@@ -483,7 +535,9 @@
         "en": "Ouagadougou",
         "nl": "Ouagadougou"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bj", "ci", "gh", "ml", "ne", "tg"]
   },
   {
     "code": "bi",
@@ -501,7 +555,9 @@
         "en": "Gitega",
         "nl": "Gitega"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cd", "rw", "tz"]
   },
   {
     "code": "kh",
@@ -519,7 +575,9 @@
         "en": "Phnom Penh",
         "nl": "Phnom Penh"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["la", "th", "vn"]
   },
   {
     "code": "cm",
@@ -537,7 +595,9 @@
         "en": "Yaoundé",
         "nl": "Yaoundé"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cf", "td", "cg", "gq", "ga", "ng"]
   },
   {
     "code": "ca",
@@ -555,7 +615,9 @@
         "en": "Ottawa",
         "nl": "Ottawa"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["us"]
   },
   {
     "code": "cv",
@@ -573,7 +635,9 @@
         "en": "Praia",
         "nl": "Praia"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": []
   },
   {
     "code": "cf",
@@ -591,7 +655,9 @@
         "en": "Bangui",
         "nl": "Bangui"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cm", "td", "cd", "cg", "ss", "sd"]
   },
   {
     "code": "td",
@@ -609,7 +675,9 @@
         "en": "N'Djamena",
         "nl": "N'Djamena"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cm", "cf", "ly", "ne", "ng", "sd"]
   },
   {
     "code": "cl",
@@ -627,7 +695,9 @@
         "en": "Santiago",
         "nl": "Santiago"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["ar", "bo", "pe"]
   },
   {
     "code": "cn",
@@ -645,7 +715,9 @@
         "en": "Beijing",
         "nl": "Peking"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["af", "bt", "mm", "in", "kz", "np", "kp", "kg", "la", "mn", "pk", "ru", "tj", "vn"]
   },
   {
     "code": "co",
@@ -663,7 +735,9 @@
         "en": "Bogotá",
         "nl": "Bogotá"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["br", "ec", "pa", "pe", "ve"]
   },
   {
     "code": "km",
@@ -681,7 +755,9 @@
         "en": "Moroni",
         "nl": "Moroni"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": []
   },
   {
     "code": "cr",
@@ -699,7 +775,9 @@
         "en": "San José",
         "nl": "San José"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["ni", "pa"]
   },
   {
     "code": "hr",
@@ -717,7 +795,9 @@
         "en": "Zagreb",
         "nl": "Zagreb"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["ba", "hu", "me", "rs", "si"]
   },
   {
     "code": "cu",
@@ -735,7 +815,9 @@
         "en": "Havana",
         "nl": "Havana"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "cy",
@@ -753,7 +835,9 @@
         "en": "Nicosia",
         "nl": "Nicosia"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": []
   },
   {
     "code": "cz",
@@ -771,7 +855,9 @@
         "en": "Prague",
         "nl": "Praag"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "de", "pl", "sk"]
   },
   {
     "code": "dk",
@@ -789,7 +875,9 @@
         "en": "Copenhagen",
         "nl": "Kopenhagen"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["de"]
   },
   {
     "code": "dj",
@@ -807,7 +895,9 @@
         "en": "Djibouti",
         "nl": "Djibouti"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["er", "et", "so"]
   },
   {
     "code": "dm",
@@ -825,7 +915,9 @@
         "en": "Roseau",
         "nl": "Roseau"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "do",
@@ -843,7 +935,9 @@
         "en": "Santo Domingo",
         "nl": "Santo Domingo"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["ht"]
   },
   {
     "code": "cd",
@@ -861,7 +955,9 @@
         "en": "Kinshasa",
         "nl": "Kinshasa"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["ao", "bi", "cf", "cg", "rw", "ss", "tz", "ug", "zm"]
   },
   {
     "code": "ec",
@@ -879,7 +975,9 @@
         "en": "Quito",
         "nl": "Quito"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["co", "pe"]
   },
   {
     "code": "eg",
@@ -897,7 +995,9 @@
         "en": "Cairo",
         "nl": "Caïro"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["il", "ly", "sd"]
   },
   {
     "code": "sv",
@@ -915,7 +1015,9 @@
         "en": "San Salvador",
         "nl": "San Salvador"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["gt", "hn"]
   },
   {
     "code": "gq",
@@ -933,7 +1035,9 @@
         "en": "Malabo",
         "nl": "Malabo"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cm", "ga"]
   },
   {
     "code": "er",
@@ -951,7 +1055,9 @@
         "en": "Asmara",
         "nl": "Asmara"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dj", "et", "sd"]
   },
   {
     "code": "ee",
@@ -969,7 +1075,9 @@
         "en": "Tallinn",
         "nl": "Tallinn"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["lv", "ru"]
   },
   {
     "code": "sz",
@@ -987,7 +1095,9 @@
         "en": "Lobamba",
         "nl": "Lobamba"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["mz", "za"]
   },
   {
     "code": "et",
@@ -1005,7 +1115,9 @@
         "en": "Addis Ababa",
         "nl": "Addis Abeba"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dj", "er", "ke", "so", "ss", "sd"]
   },
   {
     "code": "fj",
@@ -1023,7 +1135,9 @@
         "en": "Suva",
         "nl": "Suva"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "fi",
@@ -1041,7 +1155,9 @@
         "en": "Helsinki",
         "nl": "Helsinki"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["no", "se", "ru"]
   },
   {
     "code": "fr",
@@ -1059,7 +1175,9 @@
         "en": "Paris",
         "nl": "Parijs"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["ad", "be", "de", "it", "lu", "mc", "es", "ch"]
   },
   {
     "code": "ga",
@@ -1077,7 +1195,9 @@
         "en": "Libreville",
         "nl": "Libreville"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cm", "cg", "gq"]
   },
   {
     "code": "gm",
@@ -1095,7 +1215,9 @@
         "en": "Banjul",
         "nl": "Banjul"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["sn"]
   },
   {
     "code": "ge",
@@ -1113,7 +1235,9 @@
         "en": "Tbilisi",
         "nl": "Tbilisi"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["am", "az", "ru", "tr"]
   },
   {
     "code": "de",
@@ -1131,7 +1255,9 @@
         "en": "Berlin",
         "nl": "Berlijn"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "be", "cz", "dk", "fr", "lu", "nl", "pl", "ch"]
   },
   {
     "code": "gh",
@@ -1149,7 +1275,9 @@
         "en": "Accra",
         "nl": "Accra"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bf", "ci", "tg"]
   },
   {
     "code": "gr",
@@ -1167,7 +1295,9 @@
         "en": "Athens",
         "nl": "Athene"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["al", "bg", "tr", "mk"]
   },
   {
     "code": "gd",
@@ -1185,7 +1315,9 @@
         "en": "St. George's",
         "nl": "St. George's"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "gt",
@@ -1203,7 +1335,9 @@
         "en": "Guatemala City",
         "nl": "Guatemala-Stad"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["bz", "sv", "hn", "mx"]
   },
   {
     "code": "gn",
@@ -1221,7 +1355,9 @@
         "en": "Conakry",
         "nl": "Conakry"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["ci", "gw", "lr", "ml", "sn", "sl"]
   },
   {
     "code": "gw",
@@ -1239,7 +1375,9 @@
         "en": "Bissau",
         "nl": "Bissau"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["gn", "sn"]
   },
   {
     "code": "gy",
@@ -1257,7 +1395,9 @@
         "en": "Georgetown",
         "nl": "Georgetown"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["br", "sr", "ve"]
   },
   {
     "code": "ht",
@@ -1275,7 +1415,9 @@
         "en": "Port-au-Prince",
         "nl": "Port-au-Prince"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["do"]
   },
   {
     "code": "hn",
@@ -1293,7 +1435,9 @@
         "en": "Tegucigalpa",
         "nl": "Tegucigalpa"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["gt", "sv", "ni"]
   },
   {
     "code": "hu",
@@ -1311,7 +1455,9 @@
         "en": "Budapest",
         "nl": "Budapest"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "hr", "ro", "rs", "sk", "si", "ua"]
   },
   {
     "code": "is",
@@ -1329,7 +1475,9 @@
         "en": "Reykjavik",
         "nl": "Reykjavik"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": []
   },
   {
     "code": "in",
@@ -1347,7 +1495,9 @@
         "en": "New Delhi",
         "nl": "New Delhi"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["bd", "bt", "mm", "cn", "np", "pk"]
   },
   {
     "code": "id",
@@ -1365,7 +1515,9 @@
         "en": "Jakarta",
         "nl": "Jakarta"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["tl", "my", "pg"]
   },
   {
     "code": "ir",
@@ -1383,7 +1535,9 @@
         "en": "Tehran",
         "nl": "Teheran"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["af", "am", "az", "iq", "pk", "tr", "tm"]
   },
   {
     "code": "iq",
@@ -1401,7 +1555,9 @@
         "en": "Baghdad",
         "nl": "Bagdad"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["ir", "jo", "kw", "sa", "sy", "tr"]
   },
   {
     "code": "ie",
@@ -1419,7 +1575,9 @@
         "en": "Dublin",
         "nl": "Dublin"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["gb"]
   },
   {
     "code": "il",
@@ -1437,7 +1595,9 @@
         "en": "Jerusalem",
         "nl": "Jeruzalem"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["eg", "jo", "lb", "sy"]
   },
   {
     "code": "it",
@@ -1455,7 +1615,9 @@
         "en": "Rome",
         "nl": "Rome"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "fr", "sm", "si", "ch", "va"]
   },
   {
     "code": "ci",
@@ -1473,7 +1635,9 @@
         "en": "Yamoussoukro",
         "nl": "Yamoussoukro"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bf", "gh", "gn", "lr", "ml"]
   },
   {
     "code": "jm",
@@ -1491,7 +1655,9 @@
         "en": "Kingston",
         "nl": "Kingston"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "jp",
@@ -1509,7 +1675,9 @@
         "en": "Tokyo",
         "nl": "Tokio"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": []
   },
   {
     "code": "jo",
@@ -1527,7 +1695,9 @@
         "en": "Amman",
         "nl": "Amman"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["iq", "il", "sa", "sy"]
   },
   {
     "code": "kz",
@@ -1545,7 +1715,9 @@
         "en": "Astana",
         "nl": "Astana"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["cn", "kg", "ru", "tm", "uz"]
   },
   {
     "code": "ke",
@@ -1563,7 +1735,9 @@
         "en": "Nairobi",
         "nl": "Nairobi"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["et", "so", "ss", "tz", "ug"]
   },
   {
     "code": "ki",
@@ -1581,7 +1755,9 @@
         "en": "South Tarawa",
         "nl": "Zuid-Tarawa"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "kw",
@@ -1599,7 +1775,9 @@
         "en": "Kuwait City",
         "nl": "Koeweit-Stad"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["iq", "sa"]
   },
   {
     "code": "kg",
@@ -1617,7 +1795,9 @@
         "en": "Bishkek",
         "nl": "Bisjkek"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["cn", "kz", "tj", "uz"]
   },
   {
     "code": "la",
@@ -1635,7 +1815,9 @@
         "en": "Vientiane",
         "nl": "Vientiane"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["mm", "kh", "cn", "th", "vn"]
   },
   {
     "code": "lv",
@@ -1653,7 +1835,9 @@
         "en": "Riga",
         "nl": "Riga"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["by", "ee", "lt", "ru"]
   },
   {
     "code": "lb",
@@ -1671,7 +1855,9 @@
         "en": "Beirut",
         "nl": "Beiroet"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["il", "sy"]
   },
   {
     "code": "ls",
@@ -1689,7 +1875,9 @@
         "en": "Maseru",
         "nl": "Maseru"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["za"]
   },
   {
     "code": "lr",
@@ -1707,7 +1895,9 @@
         "en": "Monrovia",
         "nl": "Monrovia"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["gn", "ci", "sl"]
   },
   {
     "code": "ly",
@@ -1725,7 +1915,9 @@
         "en": "Tripoli",
         "nl": "Tripoli"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dz", "td", "eg", "ne", "sd", "tn"]
   },
   {
     "code": "li",
@@ -1743,7 +1935,9 @@
         "en": "Vaduz",
         "nl": "Vaduz"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "ch"]
   },
   {
     "code": "lt",
@@ -1761,7 +1955,9 @@
         "en": "Vilnius",
         "nl": "Vilnius"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["by", "lv", "pl", "ru"]
   },
   {
     "code": "lu",
@@ -1779,7 +1975,9 @@
         "en": "Luxembourg",
         "nl": "Luxemburg"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["be", "fr", "de"]
   },
   {
     "code": "mg",
@@ -1797,7 +1995,9 @@
         "en": "Antananarivo",
         "nl": "Antananarivo"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": []
   },
   {
     "code": "mw",
@@ -1815,7 +2015,9 @@
         "en": "Lilongwe",
         "nl": "Lilongwe"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["mz", "tz", "zm"]
   },
   {
     "code": "my",
@@ -1833,7 +2035,9 @@
         "en": "Kuala Lumpur",
         "nl": "Kuala Lumpur"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["bn", "id", "th"]
   },
   {
     "code": "mv",
@@ -1851,7 +2055,9 @@
         "en": "Malé",
         "nl": "Malé"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": []
   },
   {
     "code": "ml",
@@ -1869,7 +2075,9 @@
         "en": "Bamako",
         "nl": "Bamako"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dz", "bf", "gn", "ci", "mr", "ne", "sn"]
   },
   {
     "code": "mt",
@@ -1887,7 +2095,9 @@
         "en": "Valletta",
         "nl": "Valletta"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": []
   },
   {
     "code": "mh",
@@ -1905,7 +2115,9 @@
         "en": "Majuro",
         "nl": "Majuro"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "mr",
@@ -1923,7 +2135,9 @@
         "en": "Nouakchott",
         "nl": "Nouakchott"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dz", "ml", "sn"]
   },
   {
     "code": "mu",
@@ -1941,7 +2155,9 @@
         "en": "Port Louis",
         "nl": "Port Louis"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": []
   },
   {
     "code": "mx",
@@ -1959,7 +2175,9 @@
         "en": "Mexico City",
         "nl": "Mexico-Stad"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["bz", "gt", "us"]
   },
   {
     "code": "fm",
@@ -1977,7 +2195,9 @@
         "en": "Palikir",
         "nl": "Palikir"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "md",
@@ -1995,7 +2215,9 @@
         "en": "Chișinău",
         "nl": "Chisinau"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["ro", "ua"]
   },
   {
     "code": "mc",
@@ -2013,7 +2235,9 @@
         "en": "Monaco",
         "nl": "Monaco"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["fr"]
   },
   {
     "code": "mn",
@@ -2031,7 +2255,9 @@
         "en": "Ulan Bator",
         "nl": "Ulaanbaatar"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["cn", "ru"]
   },
   {
     "code": "me",
@@ -2049,7 +2275,9 @@
         "en": "Podgorica",
         "nl": "Podgorica"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["al", "ba", "hr", "rs"]
   },
   {
     "code": "ma",
@@ -2067,7 +2295,9 @@
         "en": "Rabat",
         "nl": "Rabat"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dz", "es"]
   },
   {
     "code": "mz",
@@ -2085,7 +2315,9 @@
         "en": "Maputo",
         "nl": "Maputo"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["mw", "za", "sz", "tz", "zm", "zw"]
   },
   {
     "code": "mm",
@@ -2103,7 +2335,9 @@
         "en": "Naypyidaw",
         "nl": "Naypyidaw"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["bd", "cn", "in", "la", "th"]
   },
   {
     "code": "na",
@@ -2121,7 +2355,9 @@
         "en": "Windhoek",
         "nl": "Windhoek"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["ao", "bw", "za", "zm"]
   },
   {
     "code": "nr",
@@ -2139,7 +2375,9 @@
         "en": "Yaren",
         "nl": "Yaren"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "np",
@@ -2157,7 +2395,9 @@
         "en": "Kathmandu",
         "nl": "Kathmandu"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["cn", "in"]
   },
   {
     "code": "nl",
@@ -2175,7 +2415,9 @@
         "en": "Amsterdam",
         "nl": "Amsterdam"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["be", "de"]
   },
   {
     "code": "nz",
@@ -2193,7 +2435,9 @@
         "en": "Wellington",
         "nl": "Wellington"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "ni",
@@ -2211,7 +2455,9 @@
         "en": "Managua",
         "nl": "Managua"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["cr", "hn"]
   },
   {
     "code": "ne",
@@ -2229,7 +2475,9 @@
         "en": "Niamey",
         "nl": "Niamey"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dz", "bj", "bf", "td", "ly", "ml", "ng"]
   },
   {
     "code": "ng",
@@ -2247,7 +2495,9 @@
         "en": "Abuja",
         "nl": "Abuja"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bj", "cm", "td", "ne"]
   },
   {
     "code": "kp",
@@ -2265,7 +2515,9 @@
         "en": "Pyongyang",
         "nl": "Pyongyang"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["cn", "kr", "ru"]
   },
   {
     "code": "mk",
@@ -2283,7 +2535,9 @@
         "en": "Skopje",
         "nl": "Skopje"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["al", "bg", "gr", "rs"]
   },
   {
     "code": "no",
@@ -2301,7 +2555,9 @@
         "en": "Oslo",
         "nl": "Oslo"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["fi", "se", "ru"]
   },
   {
     "code": "om",
@@ -2319,7 +2575,9 @@
         "en": "Muscat",
         "nl": "Masqat"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["sa", "ae", "ye"]
   },
   {
     "code": "pk",
@@ -2337,7 +2595,9 @@
         "en": "Islamabad",
         "nl": "Islamabad"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["af", "cn", "in", "ir"]
   },
   {
     "code": "pw",
@@ -2355,7 +2615,9 @@
         "en": "Ngerulmud",
         "nl": "Ngerulmud"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "pa",
@@ -2373,7 +2635,9 @@
         "en": "Panama City",
         "nl": "Panama-Stad"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["co", "cr"]
   },
   {
     "code": "pg",
@@ -2391,7 +2655,9 @@
         "en": "Port Moresby",
         "nl": "Port Moresby"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": ["id"]
   },
   {
     "code": "py",
@@ -2409,7 +2675,9 @@
         "en": "Asunción",
         "nl": "Asunción"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["ar", "bo", "br"]
   },
   {
     "code": "pe",
@@ -2427,7 +2695,9 @@
         "en": "Lima",
         "nl": "Lima"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["bo", "br", "cl", "co", "ec"]
   },
   {
     "code": "ph",
@@ -2445,7 +2715,9 @@
         "en": "Manila",
         "nl": "Manila"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": []
   },
   {
     "code": "pl",
@@ -2463,7 +2735,9 @@
         "en": "Warsaw",
         "nl": "Warschau"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["by", "cz", "de", "lt", "ru", "sk", "ua"]
   },
   {
     "code": "pt",
@@ -2481,7 +2755,9 @@
         "en": "Lisbon",
         "nl": "Lissabon"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["es"]
   },
   {
     "code": "qa",
@@ -2499,7 +2775,9 @@
         "en": "Doha",
         "nl": "Doha"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["sa"]
   },
   {
     "code": "cg",
@@ -2517,7 +2795,9 @@
         "en": "Brazzaville",
         "nl": "Brazzaville"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["ao", "cm", "cf", "cd", "ga"]
   },
   {
     "code": "ro",
@@ -2535,7 +2815,9 @@
         "en": "Bucharest",
         "nl": "Boekarest"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["bg", "hu", "md", "rs", "ua"]
   },
   {
     "code": "ru",
@@ -2553,7 +2835,9 @@
         "en": "Moscow",
         "nl": "Moskou"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["az", "by", "cn", "ee", "fi", "ge", "kz", "kp", "lv", "lt", "mn", "no", "pl", "ua"]
   },
   {
     "code": "rw",
@@ -2571,7 +2855,9 @@
         "en": "Kigali",
         "nl": "Kigali"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bi", "cd", "tz", "ug"]
   },
   {
     "code": "kn",
@@ -2589,7 +2875,9 @@
         "en": "Basseterre",
         "nl": "Basseterre"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "lc",
@@ -2607,7 +2895,9 @@
         "en": "Castries",
         "nl": "Castries"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "vc",
@@ -2625,7 +2915,9 @@
         "en": "Kingstown",
         "nl": "Kingstown"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "ws",
@@ -2643,7 +2935,9 @@
         "en": "Apia",
         "nl": "Apia"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "sm",
@@ -2661,7 +2955,9 @@
         "en": "City of San Marino",
         "nl": "San Marino"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["it"]
   },
   {
     "code": "st",
@@ -2679,7 +2975,9 @@
         "en": "São Tomé",
         "nl": "São Tomé"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": []
   },
   {
     "code": "sa",
@@ -2697,7 +2995,9 @@
         "en": "Riyadh",
         "nl": "Riyad"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["iq", "jo", "kw", "om", "qa", "ae", "ye"]
   },
   {
     "code": "sn",
@@ -2715,7 +3015,9 @@
         "en": "Dakar",
         "nl": "Dakar"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["gm", "gn", "gw", "ml", "mr"]
   },
   {
     "code": "rs",
@@ -2733,7 +3035,9 @@
         "en": "Belgrade",
         "nl": "Belgrado"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["ba", "bg", "hr", "hu", "mk", "me", "ro"]
   },
   {
     "code": "sc",
@@ -2751,7 +3055,9 @@
         "en": "Victoria",
         "nl": "Victoria"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": []
   },
   {
     "code": "sl",
@@ -2769,7 +3075,9 @@
         "en": "Freetown",
         "nl": "Freetown"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["gn", "lr"]
   },
   {
     "code": "sg",
@@ -2787,7 +3095,9 @@
         "en": "Singapore",
         "nl": "Singapore"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": []
   },
   {
     "code": "sk",
@@ -2805,7 +3115,9 @@
         "en": "Bratislava",
         "nl": "Bratislava"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "cz", "hu", "pl", "ua"]
   },
   {
     "code": "si",
@@ -2823,7 +3135,9 @@
         "en": "Ljubljana",
         "nl": "Ljubljana"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "hr", "it", "hu"]
   },
   {
     "code": "sb",
@@ -2841,7 +3155,9 @@
         "en": "Honiara",
         "nl": "Honiara"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "so",
@@ -2859,7 +3175,9 @@
         "en": "Mogadishu",
         "nl": "Mogadishu"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dj", "et", "ke"]
   },
   {
     "code": "za",
@@ -2885,7 +3203,9 @@
         "en": "Cape Town",
         "nl": "Kaapstad"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bw", "ls", "mz", "na", "sz", "zw"]
   },
   {
     "code": "kr",
@@ -2903,7 +3223,9 @@
         "en": "Seoul",
         "nl": "Seoel"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["kp"]
   },
   {
     "code": "ss",
@@ -2921,7 +3243,9 @@
         "en": "Juba",
         "nl": "Juba"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cf", "cd", "et", "ke", "sd", "ug"]
   },
   {
     "code": "es",
@@ -2939,7 +3263,9 @@
         "en": "Madrid",
         "nl": "Madrid"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["ad", "fr", "pt", "ma"]
   },
   {
     "code": "lk",
@@ -2957,7 +3283,9 @@
         "en": "Colombo",
         "nl": "Colombo"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["in"]
   },
   {
     "code": "sd",
@@ -2975,7 +3303,9 @@
         "en": "Khartoum",
         "nl": "Khartoem"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cf", "td", "eg", "er", "et", "ly", "ss"]
   },
   {
     "code": "sr",
@@ -2993,7 +3323,9 @@
         "en": "Paramaribo",
         "nl": "Paramaribo"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["br", "gy"]
   },
   {
     "code": "se",
@@ -3011,7 +3343,9 @@
         "en": "Stockholm",
         "nl": "Stockholm"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["fi", "no"]
   },
   {
     "code": "ch",
@@ -3029,7 +3363,9 @@
         "en": "Bern",
         "nl": "Bern"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["at", "fr", "it", "li", "de"]
   },
   {
     "code": "sy",
@@ -3047,7 +3383,9 @@
         "en": "Damascus",
         "nl": "Damascus"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["iq", "il", "jo", "lb", "tr"]
   },
   {
     "code": "tj",
@@ -3065,7 +3403,9 @@
         "en": "Dushanbe",
         "nl": "Doesjanbe"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["af", "cn", "kg", "uz"]
   },
   {
     "code": "tz",
@@ -3083,7 +3423,9 @@
         "en": "Dodoma",
         "nl": "Dodoma"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bi", "cd", "ke", "mw", "mz", "rw", "ug", "zm"]
   },
   {
     "code": "th",
@@ -3101,7 +3443,9 @@
         "en": "Bangkok",
         "nl": "Bangkok"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["mm", "kh", "la", "my"]
   },
   {
     "code": "tl",
@@ -3119,7 +3463,9 @@
         "en": "Dili",
         "nl": "Dili"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["id"]
   },
   {
     "code": "tg",
@@ -3137,7 +3483,9 @@
         "en": "Lomé",
         "nl": "Lomé"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bj", "bf", "gh"]
   },
   {
     "code": "to",
@@ -3155,7 +3503,9 @@
         "en": "Nuku'alofa",
         "nl": "Nuku'alofa"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "tt",
@@ -3173,7 +3523,9 @@
         "en": "Port of Spain",
         "nl": "Port of Spain"
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": []
   },
   {
     "code": "tn",
@@ -3191,7 +3543,9 @@
         "en": "Tunis",
         "nl": "Tunis"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["dz", "ly"]
   },
   {
     "code": "tr",
@@ -3209,7 +3563,9 @@
         "en": "Ankara",
         "nl": "Ankara"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["am", "az", "bg", "ge", "gr", "ir", "iq", "sy"]
   },
   {
     "code": "tm",
@@ -3227,7 +3583,9 @@
         "en": "Ashgabat",
         "nl": "Asjchabad"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["af", "ir", "kz", "uz"]
   },
   {
     "code": "tv",
@@ -3245,7 +3603,9 @@
         "en": "Funafuti",
         "nl": "Funafuti"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "ug",
@@ -3263,7 +3623,9 @@
         "en": "Kampala",
         "nl": "Kampala"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["cd", "ke", "rw", "ss", "tz"]
   },
   {
     "code": "ua",
@@ -3281,7 +3643,9 @@
         "en": "Kyiv",
         "nl": "Kyiv"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["by", "hu", "md", "pl", "ro", "ru", "sk"]
   },
   {
     "code": "ae",
@@ -3299,7 +3663,9 @@
         "en": "Abu Dhabi",
         "nl": "Abu Dhabi"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["om", "sa"]
   },
   {
     "code": "gb",
@@ -3317,7 +3683,9 @@
         "en": "London",
         "nl": "Londen"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["ie"]
   },
   {
     "code": "us",
@@ -3335,7 +3703,9 @@
         "en": "Washington D.C.",
         "nl": "Washington D.C."
       }
-    ]
+    ],
+    "continent": "northAmerica",
+    "neighbours": ["ca", "mx"]
   },
   {
     "code": "uy",
@@ -3353,7 +3723,9 @@
         "en": "Montevideo",
         "nl": "Montevideo"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["ar", "br"]
   },
   {
     "code": "uz",
@@ -3371,7 +3743,9 @@
         "en": "Tashkent",
         "nl": "Tasjkent"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["af", "kz", "kg", "tj", "tm"]
   },
   {
     "code": "vu",
@@ -3389,7 +3763,9 @@
         "en": "Port Vila",
         "nl": "Port Vila"
       }
-    ]
+    ],
+    "continent": "oceania",
+    "neighbours": []
   },
   {
     "code": "va",
@@ -3407,7 +3783,9 @@
         "en": "Vatican City",
         "nl": "Vaticaanstad"
       }
-    ]
+    ],
+    "continent": "europe",
+    "neighbours": ["it"]
   },
   {
     "code": "ve",
@@ -3425,7 +3803,9 @@
         "en": "Caracas",
         "nl": "Caracas"
       }
-    ]
+    ],
+    "continent": "southAmerica",
+    "neighbours": ["br", "co", "gy"]
   },
   {
     "code": "vn",
@@ -3443,7 +3823,9 @@
         "en": "Hanoi",
         "nl": "Hanoi"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["kh", "cn", "la"]
   },
   {
     "code": "ye",
@@ -3461,7 +3843,9 @@
         "en": "Sana'a",
         "nl": "Sanaa"
       }
-    ]
+    ],
+    "continent": "asia",
+    "neighbours": ["om", "sa"]
   },
   {
     "code": "zm",
@@ -3479,7 +3863,9 @@
         "en": "Lusaka",
         "nl": "Lusaka"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["ao", "bw", "cd", "mw", "mz", "na", "tz", "zw"]
   },
   {
     "code": "zw",
@@ -3497,6 +3883,8 @@
         "en": "Harare",
         "nl": "Harare"
       }
-    ]
+    ],
+    "continent": "africa",
+    "neighbours": ["bw", "mz", "za", "zm"]
   }
 ]

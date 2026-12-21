@@ -11,6 +11,8 @@ const NETHERLANDS: Country = {
   location: { latitude: 52.5, longitude: 5.75 },
   names: { en: "Netherlands", nl: "Nederland" },
   capitals: [{ en: "Amsterdam", nl: "Amsterdam" }],
+  continent: "europe",
+  neighbours: ["be", "de"],
 };
 
 const guessCapital = async (name: string): Promise<void> => {

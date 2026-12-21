@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useLanguage } from "../../i18n/languageContext";
 import { Button } from "../../shared/Button";
 import { SearchSelect } from "../../shared/SearchSelect";
@@ -13,6 +14,8 @@ type GuessPanelProps = {
   points: number;
   onGuess: (value: string) => void;
   onSkip: () => void;
+  /** Something to show with a wrong guess, such as how far off it was. */
+  describeWrongGuess?: (value: string) => ReactNode;
 };
 
 /** A searchable list to guess from, the wrong guesses so far, and a way to give up on the round. */
@@ -25,6 +28,7 @@ export const GuessPanel = ({
   points,
   onGuess,
   onSkip,
+  describeWrongGuess,
 }: GuessPanelProps): React.JSX.Element => {
   const { language, messages } = useLanguage();
   const remainingOptions = options.filter((option) => !wrongGuesses.includes(option.value));
@@ -45,11 +49,9 @@ export const GuessPanel = ({
       {wrongGuesses.length > 0 && (
         <ul aria-label={messages.game.wrongGuessesLabel} className="flex flex-wrap gap-2">
           {wrongGuesses.map((wrongGuess) => (
-            <li
-              key={wrongGuess}
-              className="rounded-full bg-danger-subtle px-3 py-0.5 text-small text-danger line-through"
-            >
-              {optionLabels.get(wrongGuess) ?? wrongGuess}
+            <li key={wrongGuess} className="flex gap-2 rounded-full bg-danger-subtle px-3 py-0.5 text-small">
+              <span className="line-through">{optionLabels.get(wrongGuess) ?? wrongGuess}</span>
+              {describeWrongGuess?.(wrongGuess)}
             </li>
           ))}
         </ul>

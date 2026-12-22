@@ -9,23 +9,28 @@ export type ScoreBoard = {
   score: number;
   roundCount: number;
   bestScore: number;
+  /** True once this game's score beats the best from before it. */
+  isNewBest: boolean;
   addRoundPoints: (points: number) => void;
   startOver: () => void;
 };
 
-/** An endless running total. The best total is kept on this device under `storageKey`. */
+/** A game's running total. The best total is kept on this device under `storageKey`. */
 export const useScoreBoard = (storageKey: string): ScoreBoard => {
   const [score, setScore] = useState(0);
   const [roundCount, setRoundCount] = useState(0);
   const [bestScore, setBestScore] = useState(() => readBestScore(storageKey));
   const [currentStorageKey, setCurrentStorageKey] = useState(storageKey);
+  const [bestBeforeGame, setBestBeforeGame] = useState(bestScore);
 
   // Another key means other settings, so another game: start over, with that game's best score.
   if (storageKey !== currentStorageKey) {
     setCurrentStorageKey(storageKey);
     setScore(0);
     setRoundCount(0);
-    setBestScore(readBestScore(storageKey));
+    const storedBest = readBestScore(storageKey);
+    setBestScore(storedBest);
+    setBestBeforeGame(storedBest);
   }
 
   const addRoundPoints = (points: number): void => {
@@ -41,7 +46,8 @@ export const useScoreBoard = (storageKey: string): ScoreBoard => {
   const startOver = (): void => {
     setScore(0);
     setRoundCount(0);
+    setBestBeforeGame(bestScore);
   };
 
-  return { score, roundCount, bestScore, addRoundPoints, startOver };
+  return { score, roundCount, bestScore, isNewBest: score > bestBeforeGame, addRoundPoints, startOver };
 };

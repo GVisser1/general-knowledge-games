@@ -1,6 +1,7 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { isEmpty } from "lodash-es";
+import { isEmpty, isNil } from "lodash-es";
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
 import { Heading } from "../../shared/Heading";
 import { useDocumentTitle } from "../../shared/useDocumentTitle";
@@ -8,6 +9,7 @@ import type { Country } from "../countries/countries";
 import type { ContinentFilter } from "./gameSettings";
 import { filterCountries, getBestScoreKey, getContinentFilter, toContinentSearch } from "./gameSettings";
 import { GameSettingsBar } from "./GameSettingsBar";
+import { GameSummary } from "./GameSummary";
 import { ScoreBoard } from "./ScoreBoard";
 import { useCountryDeck } from "./useCountryDeck";
 import type { ScoreBoard as ScoreBoardState } from "./useScoreBoard";
@@ -41,15 +43,27 @@ type GameRoundsProps = {
   countries: Country[];
   scoreBoard: ScoreBoardState;
   renderRound: (props: RoundProps) => ReactNode;
+  onPlayAgain: () => void;
 };
 
-/** An endless series of rounds, one country each. */
-const GameRounds = ({ countries, scoreBoard, renderRound }: GameRoundsProps): React.JSX.Element => {
-  const { country, roundKey, goToNextCountry } = useCountryDeck(countries);
+/** A round for every country, one at a time, then the game's summary. */
+const GameRounds = ({ countries, scoreBoard, renderRound, onPlayAgain }: GameRoundsProps): React.JSX.Element => {
+  const { country, position, goToNextCountry } = useCountryDeck(countries);
+
+  if (isNil(country)) {
+    return (
+      <GameSummary
+        countryCount={countries.length}
+        score={scoreBoard.score}
+        isNewBest={scoreBoard.isNewBest}
+        onPlayAgain={onPlayAgain}
+      />
+    );
+  }
 
   return (
-    // Keyed by round so every round starts fresh, even when a small deck brings up the same country again.
-    <div key={roundKey} className="flex flex-col gap-4">
+    // Keyed by round so every round starts fresh.
+    <div key={position} className="flex flex-col gap-4">
       {renderRound({ country, onFinish: scoreBoard.addRoundPoints, onNext: goToNextCountry })}
     </div>
   );
@@ -71,6 +85,13 @@ export const GamePage = ({
   const continent = getContinentFilter(useSearch({ strict: false }));
   const playableCountries = filterCountries(countries, continent);
   const scoreBoard = useScoreBoard(getBestScoreKey(gameId, continent, variant));
+  // Counts the games played on this page, so starting over deals a new deck.
+  const [gameNumber, setGameNumber] = useState(0);
+
+  const handleStartOver = (): void => {
+    scoreBoard.startOver();
+    setGameNumber(gameNumber + 1);
+  };
 
   const handleContinentChange = (nextContinent: ContinentFilter): void => {
     void navigate({
@@ -89,7 +110,7 @@ export const GamePage = ({
           </Heading>
           <p className="text-muted">{intro}</p>
         </div>
-        <ScoreBoard scoreBoard={scoreBoard} />
+        <ScoreBoard scoreBoard={scoreBoard} countryCount={playableCountries.length} onStartOver={handleStartOver} />
       </div>
       <GameSettingsBar continent={continent} onContinentChange={handleContinentChange}>
         {settings}
@@ -97,12 +118,13 @@ export const GamePage = ({
       {isEmpty(playableCountries) ? (
         <p className="text-muted">{messages.game.noCountries}</p>
       ) : (
-        // Keyed by the settings, so other settings start a new deck.
+        // Keyed by the settings and the game, so other settings or starting over deal a new deck.
         <GameRounds
-          key={`${variant}:${continent}`}
+          key={`${variant}:${continent}:${gameNumber}`}
           countries={playableCountries}
           scoreBoard={scoreBoard}
           renderRound={renderRound}
+          onPlayAgain={handleStartOver}
         />
       )}
     </div>

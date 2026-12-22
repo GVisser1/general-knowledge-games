@@ -5,8 +5,9 @@ the [Vite+](https://viteplus.dev) toolchain.
 
 ## Games
 
-Every game is an endless series of rounds, one country each. A round is worth up to 100 points, and your total keeps
-growing until you start over. Each game keeps its own best total on this device.
+A game has a round for every country, in a shuffled order, and ends once they've all come up. A round is worth up to
+100 points, and the end of the game shows your total out of the most you could have scored. Each game keeps its own
+best total on this device.
 
 Every game can keep to one continent. The flag guesser also has a difficulty, which sets what reveals, hints and wrong
 guesses cost; **Hard** also stops after six reveals, so the whole flag only shows once the round is over. Both choices

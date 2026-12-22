@@ -20,6 +20,12 @@ export type Messages = {
     rounds: string;
     bestScore: string;
     startOver: string;
+    roundsPlayed: (played: number, total: number) => string;
+    finishedTitle: string;
+    finishedSummary: (count: number) => string;
+    finalScore: (score: string, maxScore: string) => string;
+    newBestScore: string;
+    playAgain: string;
     skip: string;
     next: string;
     noMatches: string;
@@ -90,6 +96,12 @@ export const MESSAGES: Record<Language, Messages> = {
       rounds: "Rounds",
       bestScore: "Best",
       startOver: "Start over",
+      roundsPlayed: (played, total) => `${played} of ${total} countries played`,
+      finishedTitle: "All done!",
+      finishedSummary: (count) => (count === 1 ? "You've had the only country." : `You've had all ${count} countries.`),
+      finalScore: (score, maxScore) => `${score} of ${maxScore} points`,
+      newBestScore: "A new best score!",
+      playAgain: "Play again",
       skip: "Skip",
       next: "Next",
       noMatches: "No matches",
@@ -184,6 +196,13 @@ export const MESSAGES: Record<Language, Messages> = {
       rounds: "Rondes",
       bestScore: "Record",
       startOver: "Opnieuw beginnen",
+      roundsPlayed: (played, total) => `${played} van ${total} landen gespeeld`,
+      finishedTitle: "Klaar!",
+      finishedSummary: (count) =>
+        count === 1 ? "Je hebt het enige land gehad." : `Je hebt alle ${count} landen gehad.`,
+      finalScore: (score, maxScore) => `${score} van de ${maxScore} punten`,
+      newBestScore: "Een nieuw record!",
+      playAgain: "Opnieuw spelen",
       skip: "Overslaan",
       next: "Volgende",
       noMatches: "Niets gevonden",

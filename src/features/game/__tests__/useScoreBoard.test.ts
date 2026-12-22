@@ -28,6 +28,20 @@ describe("useScoreBoard", () => {
     expect(renderHook(() => useScoreBoard("best-score:test")).result.current.bestScore).toBe(80);
   });
 
+  it("tells when a game beats the best score from before it", () => {
+    localStorage.setItem("best-score:test", "100");
+    const { result } = renderHook(() => useScoreBoard("best-score:test"));
+    act(() => result.current.addRoundPoints(80));
+    expect(result.current.isNewBest).toBe(false);
+
+    act(() => result.current.addRoundPoints(80));
+    expect(result.current.isNewBest).toBe(true);
+
+    act(() => result.current.startOver());
+    act(() => result.current.addRoundPoints(100));
+    expect(result.current.isNewBest).toBe(false);
+  });
+
   it("keeps each game's best score apart", () => {
     const { result } = renderHook(() => useScoreBoard("best-score:test"));
     act(() => result.current.addRoundPoints(80));

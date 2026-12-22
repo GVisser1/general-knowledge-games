@@ -52,4 +52,27 @@ describe("GamePage", () => {
     expect(screen.getByText("Best").nextSibling?.textContent).toBe("300");
     expect(localStorage.getItem("best-score:test-game")).toBe("100");
   });
+
+  it("ends once every country has come up, and starts a new game on request", async () => {
+    renderWithRouter(TestGame, "/?continent=southAmerica");
+    const countryCount = COUNTRIES.filter((country) => country.continent === "southAmerica").length;
+    const seen = new Set<string>();
+
+    for (const _ of Array.from({ length: countryCount })) {
+      seen.add((await screen.findByTestId("country")).textContent ?? "");
+      await userEvent.click(screen.getByRole("button", { name: "Finish" }));
+      await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    }
+
+    expect(seen.size).toBe(countryCount);
+    expect(screen.getByRole("heading", { name: "All done!" })).toBeDefined();
+    const maxScore = new Intl.NumberFormat("en").format(countryCount * 100);
+    expect(screen.getByText(`${maxScore} of ${maxScore} points`)).toBeDefined();
+    expect(screen.getByText("A new best score!")).toBeDefined();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play again" }));
+
+    expect(await screen.findByTestId("country")).toBeDefined();
+    expect(screen.getByText("Score").nextSibling?.textContent).toBe("0");
+  });
 });

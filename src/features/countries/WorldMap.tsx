@@ -12,26 +12,25 @@ import { isSmallCountry, WORLD_MAP } from "./worldGeography";
 
 const MARKER_RADIUS = 14;
 const MARKER_DOT_RADIUS = 3;
-const GUESS_DOT_RADIUS = 5;
+const MISS_DOT_RADIUS = 5;
 const BUTTON_ZOOM_FACTOR = 2;
 const WHEEL_ZOOM_SPEED = 0.002;
 // A pointer that moves less than this many pixels between pressing and releasing clicked; further, it dragged.
 const DRAG_THRESHOLD = 5;
 
-type MapGuess = {
-  point: GeoPoint;
-  /** Where in the highlighted country the guess was closest to; a line connects the two. */
-  nearestPoint: GeoPoint;
+/** The answer to a round that made way for the next one: a country the player found, or gave up on. */
+export type FadingAnswer = {
+  country: Country;
+  isFound: boolean;
 };
 
 type WorldMapProps = {
   label: string;
   highlightedCountry?: Country;
-  guess?: MapGuess;
-  /** A country just found, lit up on top of the map while it fades away over `fadeMs`. */
-  fadingCountry?: Country;
+  /** The previous answer, lit up on top of the map while it fades away over `fadeMs`. */
+  fadingAnswer?: FadingAnswer;
   fadeMs?: number;
-  /** Earlier clicks that missed, marked on the map. */
+  /** Clicks that missed, marked on the map. */
   misses?: GeoPoint[];
   /** Makes the map clickable, reporting where on the globe the click was. */
   onSelectPoint?: (point: GeoPoint) => void;
@@ -78,9 +77,8 @@ const getDistance = (first: { x: number; y: number }, second: { x: number; y: nu
 export const WorldMap = ({
   label,
   highlightedCountry,
-  guess,
   misses = [],
-  fadingCountry,
+  fadingAnswer,
   fadeMs,
   onSelectPoint,
   isZoomable = false,
@@ -216,13 +214,13 @@ export const WorldMap = ({
     [highlightedId, projection],
   );
 
+  const fadingCountry = fadingAnswer?.country;
   const fadingMarker =
     fadingCountry && isSmallCountry(fadingCountry) ? projection.project(fadingCountry.location) : undefined;
   const marker =
     highlightedCountry && isSmallCountry(highlightedCountry)
       ? projection.project(highlightedCountry.location)
       : undefined;
-  const guessPoint = guess ? projection.project(guess.point) : undefined;
 
   return (
     <div className="relative">
@@ -247,7 +245,10 @@ export const WorldMap = ({
           <g
             key={fadingCountry.code}
             style={{ animationDuration: `${fadeMs}ms` }}
-            className="pointer-events-none fill-success stroke-success motion-safe:animate-fade-out"
+            className={clsx(
+              "pointer-events-none motion-safe:animate-fade-out",
+              fadingAnswer?.isFound ? "fill-success stroke-success" : "fill-map-highlight stroke-map-highlight",
+            )}
           >
             {projection.shapes
               .filter((shape) => shape.id === fadingCountry.numericCode)
@@ -285,29 +286,13 @@ export const WorldMap = ({
                 key={index}
                 cx={missPoint.x}
                 cy={missPoint.y}
-                r={GUESS_DOT_RADIUS / zoom}
+                r={MISS_DOT_RADIUS / zoom}
                 vectorEffect="non-scaling-stroke"
                 className="fill-danger stroke-map-water stroke-2"
               />
             )
           );
         })}
-        {guess && guessPoint && (
-          <g className="fill-foreground stroke-foreground">
-            <path
-              d={projection.getRoutePath(guess.point, guess.nearestPoint)}
-              vectorEffect="non-scaling-stroke"
-              className="fill-none stroke-2 [stroke-dasharray:6_4]"
-            />
-            <circle
-              cx={guessPoint.x}
-              cy={guessPoint.y}
-              r={GUESS_DOT_RADIUS / zoom}
-              vectorEffect="non-scaling-stroke"
-              className="stroke-map-water stroke-2"
-            />
-          </g>
-        )}
       </svg>
       <div className="absolute top-2 right-2 flex gap-1">
         {isZoomable && (

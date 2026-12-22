@@ -41,14 +41,14 @@ describe("LocationRound", () => {
     localStorage.setItem("language", "en");
   });
 
-  it("scores nothing when skipped, and shows where the country is", async () => {
-    const { onFinish } = renderRound();
+  it("scores nothing when skipped, and moves straight on with the answer in a toast", async () => {
+    const { onFinish, onNext } = renderRound();
 
     await userEvent.click(screen.getByRole("button", { name: "Skip" }));
 
     expect(onFinish).toHaveBeenCalledWith(0);
     expect(await screen.findByText("Skipped: it's Brazil.")).toBeDefined();
-    expect(screen.getByRole("img", { name: "World map with Brazil highlighted" })).toBeDefined();
+    expect(onNext).toHaveBeenCalledOnce();
   });
 
   it("moves straight on with a toast after a click on the country", async () => {
@@ -68,15 +68,15 @@ describe("LocationRound", () => {
 
     expect(onFinish).not.toHaveBeenCalled();
     expect(await screen.findByText(/km off, it lies to the south-west$/)).toBeDefined();
-    expect(screen.getByText(/4 guesses left$/)).toBeDefined();
+    expect(screen.getByText(/4 guesses left · .*80 points/)).toBeDefined();
 
     await clickMapAt(BRASILIA);
 
     expect(onFinish).toHaveBeenCalledWith(80);
   });
 
-  it("shows the answer after five misses", async () => {
-    const { onFinish } = renderRound();
+  it("moves straight on with the answer in a toast after five misses", async () => {
+    const { onFinish, onNext } = renderRound();
 
     for (const _ of Array.from({ length: 5 })) {
       await clickMapAt(LISBON);
@@ -84,6 +84,6 @@ describe("LocationRound", () => {
 
     expect(onFinish).toHaveBeenCalledWith(0);
     expect(await screen.findByText("Out of guesses: it's Brazil.")).toBeDefined();
-    expect(screen.getByRole("img", { name: "World map with Brazil highlighted" })).toBeDefined();
+    expect(onNext).toHaveBeenCalledOnce();
   });
 });

@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "../../i18n/languageContext";
 import { TOAST_TIMEOUT_MS } from "../../shared/ToastProvider";
 import { getContinentMap } from "../countries/continentMaps";
-import type { Country } from "../countries/countries";
 import { COUNTRIES } from "../countries/countries";
+import type { FadingAnswer } from "../countries/WorldMap";
 import { GamePage } from "../game/GamePage";
 import { getContinentFilter } from "../game/gameSettings";
 import { LocationRound } from "./LocationRound";
@@ -16,16 +16,16 @@ export const LocationGuesserPage = (): React.JSX.Element => {
   const continentMap = getContinentMap(continent);
   const [viewport, setViewport] = useState(continentMap.viewport);
   const [viewportContinent, setViewportContinent] = useState(continent);
-  // Kept here, as the round it was found in is gone by the time it fades.
-  const [foundCountry, setFoundCountry] = useState<Country>();
+  // Kept here, as the round it belongs to is gone by the time it fades.
+  const [fadingAnswer, setFadingAnswer] = useState<FadingAnswer>();
 
   useEffect(() => {
-    if (isNil(foundCountry)) {
+    if (isNil(fadingAnswer)) {
       return undefined;
     }
-    const timeout = setTimeout(() => setFoundCountry(undefined), TOAST_TIMEOUT_MS);
+    const timeout = setTimeout(() => setFadingAnswer(undefined), TOAST_TIMEOUT_MS);
     return (): void => clearTimeout(timeout);
-  }, [foundCountry]);
+  }, [fadingAnswer]);
 
   // Another continent starts the map over on that continent, whatever the player had zoomed to.
   if (viewportContinent !== continent) {
@@ -44,10 +44,9 @@ export const LocationGuesserPage = (): React.JSX.Element => {
           {...roundProps}
           viewport={viewport}
           onViewportChange={setViewport}
-          homeViewport={continentMap.viewport}
-          projection={continentMap.projection}
-          fadingCountry={foundCountry}
-          onFound={setFoundCountry}
+          continent={continent}
+          fadingAnswer={fadingAnswer}
+          onLeave={setFadingAnswer}
         />
       )}
     />

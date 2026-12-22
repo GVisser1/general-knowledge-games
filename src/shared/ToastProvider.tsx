@@ -14,7 +14,7 @@ const ToastList = (): React.JSX.Element[] => {
     <Toast.Root
       key={toast.id}
       toast={toast}
-      className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border bg-success-subtle px-4 py-2 whitespace-nowrap shadow-md transition-[opacity,translate] duration-200 data-ending-style:translate-y-2 data-ending-style:opacity-0 data-limited:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 data-[type=error]:bg-danger-subtle"
+      className="absolute bottom-0 left-1/2 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-3xl border bg-success-subtle px-4 py-2 shadow-md transition-[opacity,translate] duration-200 data-ending-style:translate-y-2 data-ending-style:opacity-0 data-limited:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 data-[type=error]:bg-danger-subtle"
     >
       <Toast.Title className="font-medium" />
       <Toast.Description className="font-heading text-heading" />

@@ -8,7 +8,7 @@ export type FlagDifficulty = "easy" | "normal" | "hard";
 export type FlagRules = {
   /**
    * How many reveals a round allows. Reveals grow the same way on every difficulty, and the whole flag shows only at
-   * `REVEALS_TO_FULL_FLAG`, so fewer than that leaves part of it hidden until the round is over.
+   * `REVEALS_TO_FULL_FLAG`, so fewer than that never shows all of it.
    */
   maxReveals: number;
   /** For every reveal after the first, which is free. */

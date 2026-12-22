@@ -25,25 +25,46 @@ describe("CapitalRound", () => {
     localStorage.setItem("language", "en");
   });
 
-  it("takes 20 points for each wrong guess", async () => {
+  it("takes 20 points for each wrong guess, and moves straight on after the right one", async () => {
     const onFinish = vi.fn();
-    renderWithLanguage(<CapitalRound country={NETHERLANDS} onFinish={onFinish} onNext={vi.fn()} />);
+    const onNext = vi.fn();
+    renderWithLanguage(<CapitalRound country={NETHERLANDS} onFinish={onFinish} onNext={onNext} />);
 
     await guessCapital("Brussels");
     expect(screen.getByRole("list", { name: "Wrong guesses" }).textContent).toBe("Brussels");
 
     await guessCapital("Amsterdam");
     expect(onFinish).toHaveBeenCalledWith(80);
-    expect(screen.getByRole("status").textContent).toContain("Correct, it's Amsterdam!");
+    expect(onNext).toHaveBeenCalledOnce();
+    expect(await screen.findByText("Correct, it's Amsterdam!")).toBeDefined();
   });
 
-  it("scores nothing when skipped, and shows the answer", async () => {
+  it("scores nothing when skipped, and moves straight on", async () => {
     const onFinish = vi.fn();
-    renderWithLanguage(<CapitalRound country={NETHERLANDS} onFinish={onFinish} onNext={vi.fn()} />);
+    const onNext = vi.fn();
+    renderWithLanguage(<CapitalRound country={NETHERLANDS} onFinish={onFinish} onNext={onNext} />);
 
     await userEvent.click(screen.getByRole("button", { name: "Skip" }));
 
     expect(onFinish).toHaveBeenCalledWith(0);
-    expect(screen.getByRole("status").textContent).toContain("Skipped: it's Amsterdam.");
+    expect(await screen.findByText("Skipped: it's Amsterdam.")).toBeDefined();
+    expect(onNext).toHaveBeenCalledOnce();
+  });
+
+  it("only gives the answer away after five wrong guesses, then moves straight on", async () => {
+    const onFinish = vi.fn();
+    const onNext = vi.fn();
+    renderWithLanguage(<CapitalRound country={NETHERLANDS} onFinish={onFinish} onNext={onNext} />);
+
+    for (const name of ["Brussels", "Paris", "Berlin", "Madrid"]) {
+      await guessCapital(name);
+    }
+    expect(onFinish).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Amsterdam/)).toBeNull();
+
+    await guessCapital("Rome");
+    expect(onFinish).toHaveBeenCalledWith(0);
+    expect(await screen.findByText("Out of guesses: it's Amsterdam.")).toBeDefined();
+    expect(onNext).toHaveBeenCalledOnce();
   });
 });

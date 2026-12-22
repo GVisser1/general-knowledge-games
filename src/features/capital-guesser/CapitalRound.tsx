@@ -1,4 +1,3 @@
-import { isNil } from "lodash-es";
 import { useMemo } from "react";
 import { useLanguage } from "../../i18n/languageContext";
 import { Heading } from "../../shared/Heading";
@@ -6,32 +5,34 @@ import { COUNTRIES } from "../countries/countries";
 import { formatCapitals, getCapitalOptions, isCapitalOf } from "../countries/countryUtil";
 import { CountryPictures } from "../game/CountryPictures";
 import type { RoundProps } from "../game/GamePage";
+import type { ContinentFilter } from "../game/gameSettings";
 import { GuessPanel } from "../game/GuessPanel";
-import { RoundResult } from "../game/RoundResult";
 import { useGuesses } from "../game/useGuesses";
-import { getOutcomeMessage } from "../game/utils/outcomeUtil";
+import { useRoundEnd } from "../game/useRoundEnd";
 import { getRemainingPoints, WRONG_GUESS_COST } from "../game/utils/scoreUtil";
 
-export const CapitalRound = ({ country, onFinish, onNext }: RoundProps): React.JSX.Element => {
+type CapitalRoundProps = RoundProps & {
+  continent?: ContinentFilter;
+};
+
+export const CapitalRound = ({ country, onFinish, onNext, continent }: CapitalRoundProps): React.JSX.Element => {
   const { language, messages } = useLanguage();
+  const { solve, fail } = useRoundEnd({ onFinish, onNext });
   const texts = messages.capitalGuesser;
   const guesses = useGuesses((capitalId) => isCapitalOf(country, capitalId));
   const capitalOptions = useMemo(() => getCapitalOptions(COUNTRIES, language), [language]);
   const countryName = country.names[language];
   const points = getRemainingPoints(guesses.wrongGuesses.length * WRONG_GUESS_COST);
 
+  const answer = formatCapitals(country.capitals, language);
+
   const handleGuess = (capitalId: string): void => {
     const outcome = guesses.guess(capitalId);
     if (outcome === "solved") {
-      onFinish(points);
+      solve(messages.game.correct(answer), points);
     } else if (outcome === "outOfGuesses") {
-      onFinish(0);
+      fail(messages.game.outOfGuesses(answer));
     }
-  };
-
-  const handleSkip = (): void => {
-    guesses.skip();
-    onFinish(0);
   };
 
   return (
@@ -40,27 +41,18 @@ export const CapitalRound = ({ country, onFinish, onNext }: RoundProps): React.J
         <Heading as="h2" className="text-title">
           {countryName}
         </Heading>
-        <CountryPictures country={country} />
+        <CountryPictures country={country} continent={continent} />
       </div>
-      {isNil(guesses.outcome) ? (
-        <GuessPanel
-          label={texts.capitalLabel(countryName)}
-          placeholder={texts.capitalPlaceholder}
-          options={capitalOptions}
-          wrongGuesses={guesses.wrongGuesses}
-          guessesLeft={guesses.guessesLeft}
-          points={points}
-          onGuess={handleGuess}
-          onSkip={handleSkip}
-        />
-      ) : (
-        <RoundResult
-          isSuccess={guesses.outcome === "solved"}
-          message={getOutcomeMessage(messages, guesses.outcome, formatCapitals(country.capitals, language))}
-          points={guesses.outcome === "solved" ? points : 0}
-          onNext={onNext}
-        />
-      )}
+      <GuessPanel
+        label={texts.capitalLabel(countryName)}
+        placeholder={texts.capitalPlaceholder}
+        options={capitalOptions}
+        wrongGuesses={guesses.wrongGuesses}
+        guessesLeft={guesses.guessesLeft}
+        points={points}
+        onGuess={handleGuess}
+        onSkip={() => fail(messages.game.skipped(answer))}
+      />
     </>
   );
 };

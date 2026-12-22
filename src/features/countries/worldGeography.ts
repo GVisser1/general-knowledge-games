@@ -121,8 +121,6 @@ export type MapProjection = {
   shapes: MapShape[];
   project: (point: GeoPoint) => MapPoint | undefined;
   unproject: (point: MapPoint) => GeoPoint | undefined;
-  /** The shortest route between two points over the globe, which looks curved on the map. */
-  getRoutePath: (from: GeoPoint, to: GeoPoint) => string;
 };
 
 /** Turning the globe only moves land sideways, so every centre fits the same map size as the usual one. */
@@ -146,8 +144,6 @@ const createMapProjection = (centreLongitude: number): MapProjection => {
       const position = projection.invert?.([point.x, point.y]);
       return position ? toGeoPoint(position) : undefined;
     },
-    getRoutePath: (from: GeoPoint, to: GeoPoint): string =>
-      pathGenerator({ type: "LineString", coordinates: [toPosition(from), toPosition(to)] }) ?? "",
   };
 };
 

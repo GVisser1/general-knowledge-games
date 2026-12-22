@@ -26,11 +26,12 @@ describe("FlagRound", () => {
 
   it("charges for reveals after the first one", async () => {
     const onFinish = vi.fn();
+    const onNext = vi.fn();
     renderWithLanguage(
       <FlagRound
         country={NETHERLANDS}
         onFinish={onFinish}
-        onNext={vi.fn()}
+        onNext={onNext}
         rules={FLAG_RULES.normal}
         hints={FLAG_HINTS}
       />,
@@ -44,7 +45,9 @@ describe("FlagRound", () => {
     await userEvent.keyboard("{Enter}");
 
     expect(onFinish).toHaveBeenCalledWith(95);
-    expect(screen.getByRole("img", { name: "Flag of Netherlands" })).toBeDefined();
+    expect(onNext).toHaveBeenCalledOnce();
+    expect(await screen.findByText("Correct, it's Netherlands!")).toBeDefined();
+    expect(screen.getByText("Capital: Amsterdam")).toBeDefined();
   });
 
   it("opens the fully uncovered flag larger without naming the country", async () => {

@@ -27,7 +27,6 @@ export type Messages = {
     newBestScore: string;
     playAgain: string;
     skip: string;
-    next: string;
     noMatches: string;
     wrongGuessesLabel: string;
     guessesLeft: (count: number) => string;
@@ -80,7 +79,6 @@ export type Messages = {
     spotOn: (country: string) => string;
     /** Where the country lies from a missed click; the direction is one of `game.directions`. */
     missDirection: (distanceKm: string, direction: string) => string;
-    continueHint: string;
     mapHint: string;
   };
 };
@@ -103,7 +101,6 @@ export const MESSAGES: Record<Language, Messages> = {
       newBestScore: "A new best score!",
       playAgain: "Play again",
       skip: "Skip",
-      next: "Next",
       noMatches: "No matches",
       wrongGuessesLabel: "Wrong guesses",
       guessesLeft: (count) => (count === 1 ? "1 guess left" : `${count} guesses left`),
@@ -182,7 +179,6 @@ export const MESSAGES: Record<Language, Messages> = {
       mapLabel: "World map, click where the country is",
       spotOn: (country) => `Spot on, that's ${country}!`,
       missDirection: (distanceKm, direction) => `${distanceKm} km off, it lies to the ${direction}`,
-      continueHint: "The next country follows in a moment, or click the map to go on now.",
       mapHint: "Scroll or pinch to zoom, drag to move the map.",
     },
   },
@@ -204,7 +200,6 @@ export const MESSAGES: Record<Language, Messages> = {
       newBestScore: "Een nieuw record!",
       playAgain: "Opnieuw spelen",
       skip: "Overslaan",
-      next: "Volgende",
       noMatches: "Niets gevonden",
       wrongGuessesLabel: "Foute antwoorden",
       guessesLeft: (count) => (count === 1 ? "Nog 1 poging" : `Nog ${count} pogingen`),
@@ -283,7 +278,6 @@ export const MESSAGES: Record<Language, Messages> = {
       mapLabel: "Wereldkaart, klik waar het land ligt",
       spotOn: (country) => `Precies goed, dat is ${country}!`,
       missDirection: (distanceKm, direction) => `${distanceKm} km ernaast, het ligt naar het ${direction}`,
-      continueHint: "Zo komt het volgende land, of klik op de kaart om meteen door te gaan.",
       mapHint: "Scroll of knijp om te zoomen, sleep om de kaart te verschuiven.",
     },
   },

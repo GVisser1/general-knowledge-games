@@ -13,17 +13,17 @@ describe("LocationGuesserPage", () => {
     localStorage.setItem("language", "en");
   });
 
-  it("keeps the zoom when the answer shows and for the next country", async () => {
+  it("keeps the zoom for the next country, which follows a skip at once with the answer lit up on its map", async () => {
     renderWithRouter(LocationGuesserPage);
     await userEvent.click(await screen.findByRole("button", { name: "Zoom in" }));
+    const question = screen.getByRole("heading", { name: /^Where is/ }).textContent;
     const zoomedViewBox = getMapViewBox();
     expect(zoomedViewBox).not.toBe(FULL_VIEW_BOX);
 
     await userEvent.click(screen.getByRole("button", { name: "Skip" }));
-    expect(getMapViewBox()).toBe(zoomedViewBox);
 
-    // The next country follows by itself once the answer has been on the map for a moment.
-    expect(await screen.findByRole("button", { name: "Skip" }, { timeout: 4000 })).toBeDefined();
+    expect(screen.getByRole("heading", { name: /^Where is/ }).textContent).not.toBe(question);
     expect(getMapViewBox()).toBe(zoomedViewBox);
+    expect(document.querySelectorAll("g.fill-map-highlight")).toHaveLength(1);
   });
 });

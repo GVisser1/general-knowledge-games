@@ -9,22 +9,23 @@ A game has a round for every country, in a shuffled order, and ends once they've
 100 points, and the end of the game shows your total out of the most you could have scored. Each game keeps its own
 best total on this device.
 
-Every game can keep to one continent. The flag guesser also has a difficulty, which sets what reveals, hints and wrong
-guesses cost; **Hard** also stops after six reveals, so the whole flag only shows once the round is over. Both choices
-are part of the address, so a link shares them, and each combination keeps its own best total.
+A right answer, a skip or a fifth wrong guess moves straight on to the next country, with the answer in a short
+message.
 
-- **Flag guesser** (`/flags`): the flag is hidden. On Normal, click it up to ten times to uncover a bigger part each time; the first
-  click is free, the others cost 5 points, and the tenth shows the whole flag. Then name the country: you get five
-  guesses, and each wrong one costs 20 points but tells you how far and which way the answer lies from it. Hints cost
-  points too: the continent 5, the neighbouring countries 10 and the first letter 15. The continent
+Every game can keep to one continent, and the maps then start on it; for Oceania, with the Pacific in the middle. The
+flag guesser also has a difficulty, which sets what reveals, hints and wrong guesses cost; **Hard** also stops after
+six reveals, so the whole flag never shows. Both choices are part of the address, so a link shares them, and each
+combination keeps its own best total.
+
+- **Flag guesser** (`/flags`): the flag is hidden. On Normal, click it up to ten times to uncover a bigger part each
+  time; the first click is free, the others cost 5 points, and the tenth shows the whole flag. Then name the country:
+  you get five guesses, and each wrong one costs 20 points but tells you how far and which way the answer lies from
+  it. Hints cost points too: the continent 5, the neighbouring countries 10 and the first letter 15. The continent
   hint is only offered when playing the whole world. Skipping scores nothing.
-  Afterwards you see the capital and the map.
 - **Capital guesser** (`/capitals`): see the country's name, flag and location, and name its capital. Five guesses, 20
   points per wrong one.
 - **Location guesser** (`/locations`): see the country's name and flag, and click where it is on the world map. You
-  get five tries: each miss costs 20 points and tells you how far off you were and which way to look. A hit moves
-  straight on to the next country; after five misses, or a skip, the map shows where it is for a moment first. With a
-  continent chosen, the map starts on it; for Oceania, the map has the Pacific in the middle.
+  get five tries: each miss costs 20 points and tells you how far off you were and which way to look.
 
 ## Languages
 

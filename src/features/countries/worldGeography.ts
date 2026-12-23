@@ -118,6 +118,7 @@ const toGeoPoint = ([longitude, latitude]: Position): GeoPoint => ({ latitude, l
 
 /** The world drawn with one longitude in the middle, and the way between places on the globe and on that map. */
 export type MapProjection = {
+  centreLongitude: number;
   shapes: MapShape[];
   project: (point: GeoPoint) => MapPoint | undefined;
   unproject: (point: MapPoint) => GeoPoint | undefined;
@@ -131,6 +132,7 @@ const createMapProjection = (centreLongitude: number): MapProjection => {
     .rotate([-centreLongitude, 0]);
   const pathGenerator = geoPath(projection).digits(COORDINATE_DIGITS);
   return {
+    centreLongitude,
     shapes: shapes.features.map((shape, index) => ({
       id: isNil(shape.id) ? undefined : String(shape.id),
       key: `${shape.id ?? "no-code"}-${index}`,

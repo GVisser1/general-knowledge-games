@@ -5,8 +5,9 @@ import { useLanguage } from "../../i18n/languageContext";
 import { Button } from "../../shared/Button";
 import { Heading } from "../../shared/Heading";
 import { TOAST_TIMEOUT_MS } from "../../shared/ToastProvider";
+import { getContinentMap } from "../countries/continentMaps";
 import type { GeoPoint } from "../countries/countries";
-import { COMPASS_ARROWS, getCompassDirection } from "../countries/geoUtil";
+import { COMPASS_ARROWS, getMapDirection } from "../countries/geoUtil";
 import { MapView } from "../countries/MapView";
 import type { MapViewport } from "../countries/mapViewport";
 import { getDistanceToCountry, isSmallCountry } from "../countries/worldGeography";
@@ -39,7 +40,7 @@ export const LocationRound = ({
   onNext,
   viewport,
   onViewportChange,
-  continent,
+  continent = "all",
   fadingAnswer,
   onLeave,
 }: LocationRoundProps): React.JSX.Element => {
@@ -69,13 +70,15 @@ export const LocationRound = ({
     const nextMisses = [...misses, point];
     setMisses(nextMisses);
     if (nextMisses.length >= MAX_GUESSES) {
-      failRound(messages.game.outOfGuesses(countryName));
+      failRound(texts.outOfGuesses(countryName));
       return;
     }
-    const direction = getCompassDirection(point, distance.nearestPoint);
+    const { projection } = getContinentMap(continent);
+    const { direction, isOverEdge } = getMapDirection(point, distance.nearestPoint, projection.centreLongitude);
+    const describeMiss = isOverEdge ? texts.missOverEdge : texts.missDirection;
     toastManager.add({
       type: "error",
-      title: `${COMPASS_ARROWS[direction]} ${texts.missDirection(formatKm(distance.distanceKm), messages.game.directions[direction])}`,
+      title: `${COMPASS_ARROWS[direction]} ${describeMiss(formatKm(distance.distanceKm), messages.game.directions[direction])}`,
     });
   };
 
@@ -105,7 +108,7 @@ export const LocationRound = ({
           {messages.game.guessesLeft(MAX_GUESSES - misses.length)} · {messages.game.roundPoints(points)} ·{" "}
           {texts.mapHint}
         </p>
-        <Button variant="secondary" onClick={() => failRound(messages.game.skipped(countryName))}>
+        <Button variant="secondary" onClick={() => failRound(texts.skipped(countryName))}>
           {messages.game.skip}
         </Button>
       </div>

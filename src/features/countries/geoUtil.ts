@@ -38,17 +38,17 @@ export const getDistanceKm = (from: GeoPoint, to: GeoPoint): number => {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(halfChord));
 };
 
-/** The difference in longitude the short way round, so from Alaska to Russia is a little west, not far east. */
-const getLongitudeDelta = (from: GeoPoint, to: GeoPoint): number => {
-  const delta = (to.longitude - from.longitude) % FULL_CIRCLE_DEGREES;
+/** The same longitude, or difference between two, as a number from -180 to 180. */
+const wrapLongitude = (longitude: number): number => {
   const halfCircle = FULL_CIRCLE_DEGREES / 2;
-  if (delta > halfCircle) {
-    return delta - FULL_CIRCLE_DEGREES;
+  const wrapped = longitude % FULL_CIRCLE_DEGREES;
+  if (wrapped > halfCircle) {
+    return wrapped - FULL_CIRCLE_DEGREES;
   }
-  if (delta < -halfCircle) {
-    return delta + FULL_CIRCLE_DEGREES;
+  if (wrapped < -halfCircle) {
+    return wrapped + FULL_CIRCLE_DEGREES;
   }
-  return delta;
+  return wrapped;
 };
 
 export const COMPASS_ARROWS: Record<CompassDirection, string> = {
@@ -62,15 +62,35 @@ export const COMPASS_ARROWS: Record<CompassDirection, string> = {
   northWest: "↖",
 };
 
-/**
- * Which way one point lies from the other as it looks on a world map, so Tokyo is east of Amsterdam. The shortest
- * route there heads north-east over the pole, which would confuse anyone looking at the map.
- */
-export const getCompassDirection = (from: GeoPoint, to: GeoPoint): CompassDirection => {
+const toCompassDirection = (from: GeoPoint, to: GeoPoint, longitudeDelta: number): CompassDirection => {
   const middleLatitude = toRadians((from.latitude + to.latitude) / 2);
-  const eastward = getLongitudeDelta(from, to) * Math.cos(middleLatitude);
+  const eastward = longitudeDelta * Math.cos(middleLatitude);
   const northward = to.latitude - from.latitude;
   const bearing = toDegrees(Math.atan2(eastward, northward));
   const index = Math.round((bearing + FULL_CIRCLE_DEGREES) / DEGREES_PER_DIRECTION) % COMPASS_DIRECTIONS.length;
   return COMPASS_DIRECTIONS[index];
+};
+
+/**
+ * Which way one point lies from the other, so Tokyo is east of Amsterdam. The shortest route there heads north-east
+ * over the pole, which would confuse anyone picturing a map. It does go the short way round, so from Alaska to Russia
+ * is a little west, not far east.
+ */
+export const getCompassDirection = (from: GeoPoint, to: GeoPoint): CompassDirection =>
+  toCompassDirection(from, to, wrapLongitude(to.longitude - from.longitude));
+
+type MapDirection = {
+  direction: CompassDirection;
+  /** True when the short way round leaves the map on one side and comes back on the other. */
+  isOverEdge: boolean;
+};
+
+/** Which way to look on a map with the given longitude in the middle, which never points past the map's edge. */
+export const getMapDirection = (from: GeoPoint, to: GeoPoint, centreLongitude: number): MapDirection => {
+  const longitudeDelta =
+    wrapLongitude(to.longitude - centreLongitude) - wrapLongitude(from.longitude - centreLongitude);
+  return {
+    direction: toCompassDirection(from, to, longitudeDelta),
+    isOverEdge: Math.abs(longitudeDelta) > FULL_CIRCLE_DEGREES / 2,
+  };
 };

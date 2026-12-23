@@ -8,6 +8,7 @@ import { MAP_HEIGHT, MAP_WIDTH, WORLD_MAP } from "../../countries/worldGeography
 import { LocationRound } from "../LocationRound";
 
 const BRASILIA = { latitude: -15.8, longitude: -47.9 };
+const SYDNEY = { latitude: -33.87, longitude: 151.21 };
 const LISBON = { latitude: 38.7, longitude: -9.1 };
 
 const getBrazil = (): Country => {
@@ -47,7 +48,7 @@ describe("LocationRound", () => {
     await userEvent.click(screen.getByRole("button", { name: "Skip" }));
 
     expect(onFinish).toHaveBeenCalledWith(0);
-    expect(await screen.findByText("Skipped: it's Brazil.")).toBeDefined();
+    expect(await screen.findByText("Skipped: the map shows Brazil.")).toBeDefined();
     expect(onNext).toHaveBeenCalledOnce();
   });
 
@@ -75,6 +76,14 @@ describe("LocationRound", () => {
     expect(onFinish).toHaveBeenCalledWith(80);
   });
 
+  it("points across the map when the short way there goes over its edge", async () => {
+    renderRound();
+
+    await clickMapAt(SYDNEY);
+
+    expect(await screen.findByText(/^← .* km off over the edge of the map, so look to the west$/)).toBeDefined();
+  });
+
   it("moves straight on with the answer in a toast after five misses", async () => {
     const { onFinish, onNext } = renderRound();
 
@@ -83,7 +92,7 @@ describe("LocationRound", () => {
     }
 
     expect(onFinish).toHaveBeenCalledWith(0);
-    expect(await screen.findByText("Out of guesses: it's Brazil.")).toBeDefined();
+    expect(await screen.findByText("Out of guesses: the map shows Brazil.")).toBeDefined();
     expect(onNext).toHaveBeenCalledOnce();
   });
 });

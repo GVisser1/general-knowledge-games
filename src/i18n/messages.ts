@@ -77,8 +77,13 @@ export type Messages = {
     question: (country: string) => string;
     mapLabel: string;
     spotOn: (country: string) => string;
+    /** The country was in the question, so these point to where it lights up instead of naming the answer. */
+    skipped: (country: string) => string;
+    outOfGuesses: (country: string) => string;
     /** Where the country lies from a missed click; the direction is one of `game.directions`. */
     missDirection: (distanceKm: string, direction: string) => string;
+    /** The same when the short way there goes over the edge of the map, so the distance doesn't match the direction. */
+    missOverEdge: (distanceKm: string, direction: string) => string;
     mapHint: string;
   };
 };
@@ -178,7 +183,11 @@ export const MESSAGES: Record<Language, Messages> = {
       question: (country) => `Where is ${country}?`,
       mapLabel: "World map, click where the country is",
       spotOn: (country) => `Spot on, that's ${country}!`,
+      skipped: (country) => `Skipped: the map shows ${country}.`,
+      outOfGuesses: (country) => `Out of guesses: the map shows ${country}.`,
       missDirection: (distanceKm, direction) => `${distanceKm} km off, it lies to the ${direction}`,
+      missOverEdge: (distanceKm, direction) =>
+        `${distanceKm} km off over the edge of the map, so look to the ${direction}`,
       mapHint: "Scroll or pinch to zoom, drag to move the map.",
     },
   },
@@ -277,7 +286,11 @@ export const MESSAGES: Record<Language, Messages> = {
       question: (country) => `Waar ligt ${country}?`,
       mapLabel: "Wereldkaart, klik waar het land ligt",
       spotOn: (country) => `Precies goed, dat is ${country}!`,
+      skipped: (country) => `Overgeslagen: de kaart toont ${country}.`,
+      outOfGuesses: (country) => `Geen pogingen meer: de kaart toont ${country}.`,
       missDirection: (distanceKm, direction) => `${distanceKm} km ernaast, het ligt naar het ${direction}`,
+      missOverEdge: (distanceKm, direction) =>
+        `${distanceKm} km ernaast over de rand van de kaart, dus zoek naar het ${direction}`,
       mapHint: "Scroll of knijp om te zoomen, sleep om de kaart te verschuiven.",
     },
   },

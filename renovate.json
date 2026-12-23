@@ -1,71 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices", ":rebaseStalePrs"],
-  "timezone": "Europe/Amsterdam",
-  "schedule": ["before 6am on monday"],
-  "labels": ["dependencies"],
-  "commitMessagePrefix": "{{#if isMajor}}Major{{else}}{{#if isMinor}}Minor{{else}}{{#if isPatch}}Patch{{else}}Update{{/if}}{{/if}}{{/if}}",
-  "platformAutomerge": false,
-  "vulnerabilityAlerts": {
-    "labels": ["security"]
-  },
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["before 6am on monday"]
-  },
+  "extends": ["github>GVisser1/renovate"],
   "packageRules": [
-    {
-      "matchUpdateTypes": ["pin", "pinDigest"],
-      "enabled": false
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["dependencies"],
-      "groupName": "production dependencies",
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["devDependencies"],
-      "groupName": "development dependencies",
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "minimumReleaseAge": "3 days",
-      "automerge": false
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "14 days",
-      "automerge": false
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "groupName": "github-actions",
-      "addLabels": ["github-actions"],
-      "minimumReleaseAge": "7 days",
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": false
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "14 days",
-      "automerge": false
-    },
     {
       "description": "The TanStack Router package and its build plugin are released together, so they update in one PR.",
       "matchPackageNames": ["@tanstack/react-router", "@tanstack/router-plugin"],
       "groupName": "tanstack router"
-    },
-    {
-      "description": "The vite and vitest overrides in pnpm-workspace.yaml must match vite-plus, so they share one release age: https://github.com/voidzero-dev/vite-plus/issues/2356",
-      "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-*", "vitest"],
-      "groupName": "vite-plus",
-      "minimumReleaseAge": "3 days"
     }
   ]
 }
